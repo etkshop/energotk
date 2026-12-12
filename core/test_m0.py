@@ -79,6 +79,6 @@ def test_actor(rf):
 @pytest.mark.django_db(transaction=True)
 def test_migration_roundtrip():
     call_command("migrate", "core", "zero", interactive=False)
-    call_command("migrate", "core", interactive=False)
+    call_command("migrate", interactive=False)
     m.Thread.objects.create()
     assert m.Action.objects.filter(entity="core_thread").exists()
