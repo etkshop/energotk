@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!core/
+!manage.py
+!pytest.ini
+!ruff.toml
+**/__pycache__

@@ -1,0 +1,34 @@
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    PGHOST: db
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run sh start.sh}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  init:
+    <<: *app
+    depends_on:
+      db: {condition: service_healthy}
+    command: sh -ec "python manage.py migrate && python manage.py seed"
+  web:
+    <<: *app
+    depends_on:
+      init: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8000:8000"]
+    command: python manage.py runserver 0.0.0.0:8000 --noreload
+  worker:
+    <<: *app
+    depends_on:
+      init: {condition: service_completed_successfully}
+    command: python manage.py worker
+volumes:
+  data:
