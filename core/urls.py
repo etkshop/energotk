@@ -1,13 +1,17 @@
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
-from django.views.generic import TemplateView
 
 from statements.views import review
 
+from .demo import demo
+from .views import confirm, inbox
+
 urlpatterns = [
+    path("demo/", demo, name="demo"),
+    path("merge/<int:pk>/", confirm, name="merge"),
     path("login/", LoginView.as_view(template_name="login.html")),
     path("statements/", review, name="statements"),
     path("logout/", LogoutView.as_view()),
-    path("", login_required(TemplateView.as_view(template_name="inbox.html"))),
+    path("", inbox),
+    path("thread/<int:pk>/", inbox, name="thread"),
 ]

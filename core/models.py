@@ -14,6 +14,7 @@ class Thread(m.Model):
 
 
 class Message(m.Model):
+    conflict = m.BooleanField(default=False)
     thread = m.ForeignKey(Thread, m.PROTECT)
     message_id = m.TextField(blank=True)
     digest = m.CharField(max_length=64, unique=True)
@@ -91,3 +92,35 @@ class Job(m.Model):
     kind = m.TextField()
     payload = m.JSONField(default=dict)
     status = m.TextField(default="pending", db_index=True)
+
+
+class ThreadKey(m.Model):
+    identifier = m.TextField(unique=True)
+    thread = m.ForeignKey(Thread, m.CASCADE)
+
+
+class Delivery(m.Model):
+    message = m.ForeignKey(Message, m.CASCADE)
+    mailbox = m.TextField()
+    folder = m.TextField()
+    uidvalidity = m.PositiveBigIntegerField()
+    uid = m.PositiveBigIntegerField()
+
+    class Meta:
+        unique_together = ("mailbox", "folder", "uidvalidity", "uid", "message")
+
+
+class RegionAssignment(m.Model):
+    user = m.ForeignKey(User, m.CASCADE)
+    region = m.TextField()
+
+    class Meta:
+        unique_together = ("user", "region")
+
+
+class MergeRequest(m.Model):
+    left = m.ForeignKey(Thread, m.CASCADE, related_name="left_requests")
+    right = m.ForeignKey(Thread, m.CASCADE, related_name="right_requests")
+
+    class Meta:
+        unique_together = ("left", "right")

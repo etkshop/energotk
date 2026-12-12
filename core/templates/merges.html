@@ -1,0 +1,7 @@
+{% for pair in merges %}
+<form method="post" action="{% url 'merge' pair.pk %}">{% csrf_token %}
+<p>Объединить переписки? Все счета перейдут в выбранную ветку. Сохранится клиент выбранной ветки.</p>
+{% with t=pair.left other=pair.right %}{% include "candidate.html" %}{% endwith %}
+{% with t=pair.right other=pair.left %}{% include "candidate.html" %}{% endwith %}
+</form>
+{% endfor %}
