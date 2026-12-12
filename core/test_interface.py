@@ -22,3 +22,17 @@ def test_personal_flags(client):
     client.force_login(first)
     client.post("/demo/", {**data, "active": "0"})
     assert "done" not in client.get("/demo/").context["marks"]["1"]
+
+
+@pytest.mark.django_db
+def test_reply(client, monkeypatch):
+    from . import demo
+    from .models import UIState
+
+    user = User.objects.create_user("test")
+    client.force_login(user)
+    for flag in demo.FLAGS:
+        client.post("/demo/", {"row": "1", "flag": flag, "active": "1"})
+    monkeypatch.setitem(demo.LATEST, "1", "reply")
+    assert client.get("/demo/").context["marks"]["1"] == ["star"]
+    assert UIState.objects.get(user=user).state["bells"] == ["message-1"]

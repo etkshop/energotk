@@ -3,8 +3,8 @@ const rows = all('.row'), articles = all('article'), marks = JSON.parse($('#mark
 const panel = $('aside'), dialog = $('dialog'), input = $('dialog input')
 let selected = rows[0], opened = null, queue = 'all', choice = 0, saving = Promise.resolve()
 const marked = (row, key) => marks[row.dataset.id]?.includes(key)
-const matches = (row,q) => q === 'all' || (q === '1' ? marked(row,'wait') :
-    q === 'bell' ? marked(row,'bell') : row.dataset.q === q)
+const matches = (row,q) => q === 'all' || (q === 'bell' ? marked(row,'bell') :
+    !marked(row,'done') && (q === '1' ? marked(row,'wait') : row.dataset.q === q))
 const visible = () => rows.filter(r => !r.hidden)
 function select(row) {
     selected = row
@@ -65,9 +65,11 @@ function mark(row,flag,advance=false) {
     if(active) flags.add(flag)
     else flags.delete(flag)
     marks[id] = [...flags]
+    const index = visible().indexOf(row)
     paint()
+    if(row.hidden) select(visible()[index] || visible().at(-1))
     if(advance) {
-        move(1)
+        if(!row.hidden) move(1)
         if(opened) openRow(selected)
     }
     saving = saving.then(async () => {

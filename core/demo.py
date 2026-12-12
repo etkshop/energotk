@@ -77,30 +77,50 @@ def initial():
     return {str(i): ["wait"] for i, row in enumerate(ROWS, 1) if row[4] == 1}
 
 
+LATEST = {str(i): f"message-{i}" for i in range(1, len(ROWS) + 1)}
+
+
 @login_required
 @require_http_methods(["GET", "POST"])
 @transaction.atomic
 def demo(request):
+    state, _ = UIState.objects.select_for_update().get_or_create(user=request.user)
+    marks = state.state.setdefault("demo", initial())
+    bells = set(state.state.get("bells", []))
+    seen = state.state.setdefault("demo_latest", {})
+    changed = False
+    for row, message in LATEST.items():
+        flags = marks.get(row, [])
+        if "bell" in flags:
+            bells.add(seen.get(row, message))
+            flags.remove("bell")
+            changed = True
+        if seen.get(row) != message:
+            if row in seen:
+                marks[row] = sorted(set(flags) - {"wait", "done"})
+            seen[row] = message
+            changed = True
     if request.method == "POST":
         row, flag, active = (request.POST.get(k) for k in ("row", "flag", "active"))
-        if (
-            row not in {str(i) for i in range(1, len(ROWS) + 1)}
-            or flag not in FLAGS
-            or active not in ("0", "1")
-        ):
+        if row not in LATEST or flag not in FLAGS or active not in ("0", "1"):
             return HttpResponseBadRequest()
-        state, _ = UIState.objects.select_for_update().get_or_create(user=request.user)
-        marks = state.state.setdefault("demo", initial())
         values = set(marks.get(row, []))
+        target, key = (bells, LATEST[row]) if flag == "bell" else (values, flag)
         if active == "1":
-            values.add(flag)
+            target.add(key)
         else:
-            values.discard(flag)
+            target.discard(key)
         marks[row] = sorted(values)
+        changed = True
+    if changed:
+        state.state["bells"] = sorted(bells)
         state.save(update_fields=["state"])
-        return JsonResponse({"flags": marks[row]})
-    state = UIState.objects.filter(user=request.user).first()
-    marks = state.state.get("demo", initial()) if state else initial()
+    display = {k: list(v) for k, v in marks.items()}
+    for key, message in LATEST.items():
+        if message in bells:
+            display.setdefault(key, []).append("bell")
+    if request.method == "POST":
+        return JsonResponse({"flags": display[row]})
     return render(
-        request, "demo.html", dict(rows=ROWS, flags=FLAGS, queues=QUEUES, marks=marks)
+        request, "demo.html", dict(rows=ROWS, flags=FLAGS, queues=QUEUES, marks=display)
     )
