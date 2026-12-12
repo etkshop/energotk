@@ -1,0 +1,85 @@
+from decimal import Decimal
+
+from django import forms
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_http_methods
+
+from core.models import Allocation, Invoice, Payment
+
+from .matching import balance, outstanding, suggestions
+from .models import Rejection
+
+
+class Decision(forms.Form):
+    action = forms.ChoiceField(
+        choices=[("confirm", ""), ("reject", ""), ("manual", "")]
+    )
+    payment = forms.IntegerField(min_value=1)
+    invoice = forms.IntegerField(min_value=1)
+    remaining = forms.DecimalField(max_digits=18, decimal_places=2)
+    amount = forms.DecimalField(
+        max_digits=18, decimal_places=2, min_value=Decimal("0.01"), required=False
+    )
+
+
+@transaction.atomic
+def decide(request):
+    form = Decision(request.POST)
+    if not form.is_valid():
+        return HttpResponseBadRequest("Проверьте выбор счёта и сумму.")
+    data = form.cleaned_data
+    payment = get_object_or_404(Payment.objects.select_for_update(), pk=data["payment"])
+    invoice = get_object_or_404(Invoice.objects.select_for_update(), pk=data["invoice"])
+    current = balance(payment)
+    reason, choices = suggestions(payment)
+    action = data["action"]
+    if (
+        current <= 0
+        or data["remaining"] != current
+        or (action != "manual" and invoice not in choices)
+    ):
+        return HttpResponseBadRequest("Обновите таблицу и проверьте остаток.")
+    if action == "reject":
+        Rejection.objects.get_or_create(
+            payment=payment, invoice=invoice, defaults={"user": request.user}
+        )
+    else:
+        amount = data["amount"]
+        available = next(
+            (i.total - i.paid for i in outstanding() if i == invoice), Decimal(0)
+        )
+        if not amount or amount > min(current, available):
+            return HttpResponseBadRequest(
+                "Сумма должна быть в пределах обоих остатков."
+            )
+        Allocation.objects.create(
+            payment=payment,
+            invoice=invoice,
+            amount=amount,
+            reason="Ручной выбор" if action == "manual" else reason,
+            confirmed_by=request.user,
+        )
+    return redirect("statements")
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def review(request):
+    if request.method == "POST":
+        return decide(request)
+    invoices = outstanding()
+    payments = list(
+        Payment.objects.select_related("statementrow")
+        .prefetch_related("allocation_set__invoice")
+        .order_by("-paid_on", "pk")
+    )
+    for payment in payments:
+        payment.left = balance(payment)
+        if payment.left > 0:
+            payment.reason, payment.candidates = suggestions(payment, invoices)
+    return render(
+        request, "statements.html", dict(payments=payments, invoices=invoices)
+    )

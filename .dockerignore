@@ -1,6 +1,8 @@
 *
 !requirements.txt
 !core/
+!statements/
+!samples/statements/example.xlsx
 !manage.py
 !pytest.ini
 !ruff.toml
