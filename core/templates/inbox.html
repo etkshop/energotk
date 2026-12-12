@@ -36,7 +36,7 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 <svg viewBox="0 0 24 24"><title>Настройки</title><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
 <form action="/logout/" method="post">{% csrf_token %}<button title="Выйти" aria-label="Выйти">↪</button></form>
 </nav>
-<section><header>Входящие <small>Переписок · {{ threads|length }}</small></header>
+<section><header>Входящие <a href="/demo/">Демо M3</a> <small>Переписок · {{ threads|length }}</small></header>
 <div class="scroll">{% include "merges.html" %}{% for t in threads %}
 <a data-thread="{{ t.pk }}" href="{% url 'thread' t.pk %}" {% if current.pk == t.pk %}aria-current="page"{% endif %}>
 <b>{% if t.warning %}⚠ Конфликт версий {% endif %}{{ t.size }}</b><small>{{ t.last|date:"d.m.Y H:i" }}</small>
