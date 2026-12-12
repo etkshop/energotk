@@ -1,0 +1,56 @@
+from django.contrib.auth.decorators import login_required
+from django.contrib.postgres.aggregates import BoolOr
+from django.db import connection, transaction
+from django.db.models import Count, F, OuterRef
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from .mail import merge_threads
+from .models import MergeRequest, Message, Thread
+
+
+@login_required
+def inbox(request, pk=None):
+    order = F("sent_at").desc(nulls_last=True)
+    latest = Message.objects.filter(thread_id=OuterRef("pk")).order_by(order, "-id")
+    threads = (
+        Thread.objects.annotate(
+            size=Count("message"),
+            warning=BoolOr("message__conflict"),
+            subject=latest.values("subject")[:1],
+            sender=latest.values("sender")[:1],
+            last=latest.values("sent_at")[:1],
+        )
+        .filter(size__gt=0)
+        .order_by(F("last").desc(nulls_last=True), "-id")
+    )
+    current = get_object_or_404(Thread, pk=pk) if pk else None
+    messages = current.message_set.order_by("sent_at", "id") if current else []
+    return render(
+        request,
+        "inbox.html",
+        dict(
+            merges=MergeRequest.objects.all(),
+            threads=threads,
+            messages=messages,
+            current=current,
+        ),
+    )
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def confirm(request, pk):
+    with connection.cursor() as cur:
+        cur.execute("SELECT pg_advisory_xact_lock(11001)")
+    pair = get_object_or_404(MergeRequest, pk=pk)
+    candidates = (pair.left, pair.right)
+    for keep in candidates:
+        if str(keep.pk) == request.POST.get("keep") and (
+            keep.client_id or not any(t.client_id for t in candidates)
+        ):
+            merge_threads(keep.pk, {pair.left_id, pair.right_id} - {keep.pk})
+            return redirect("thread", pk=keep.pk)
+    return HttpResponseBadRequest()

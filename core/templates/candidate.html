@@ -1,0 +1,2 @@
+<a href="{% url 'thread' t.pk %}">№ {{ t.pk }} · {{ t.client.name }} {% for invoice in t.invoice_set.all %} Счёт {{ invoice.number }}{% endfor %}</a>
+{% if t.client_id or not other.client_id %}<button style="width:auto" name="keep" value="{{ t.pk }}">Подтвердить объединение в № {{ t.pk }}</button>{% endif %}
