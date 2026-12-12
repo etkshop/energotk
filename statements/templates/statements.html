@@ -32,7 +32,7 @@ strong{color:#946117}b{font-size:17px}
 <button name="action" value="manual">Подтвердить</button></form></details></td></tr>
 {% for i in p.candidates %}
 <tr><td><b>№ {{ i.number }}</b><br>{{ i.client.name }}<small>Оплачено {{ i.paid }} из {{ i.total }} ₽</small></td>
-<td>{% if p.candidates|length > 1 %}Неоднозначно{% elif p.reason == "Номер счёта" and i.client.inn == p.payer_inn %}Высокая{% else %}Нужна проверка{% endif %}<small>{{ p.reason }}</small>{% if i.client.inn != p.payer_inn %}<br><strong>ИНН отличается</strong>{% endif %}</td>
+<td>{% if p.candidates|length > 1 %}Неоднозначно{% elif p.reason == "Номер счёта" and i.client.inn == p.payer_inn %}Совпали номер и ИНН{% else %}Нужна проверка{% endif %}<small>{{ p.reason }}</small>{% if i.client.inn != p.payer_inn %}<br><strong>ИНН отличается</strong>{% endif %}</td>
 <td><form method="post">{% csrf_token %}
 <input type="hidden" name="payment" value="{{ p.pk }}"><input type="hidden" name="invoice" value="{{ i.pk }}">
 <input type="hidden" name="remaining" value="{{ p.left|unlocalize }}">
