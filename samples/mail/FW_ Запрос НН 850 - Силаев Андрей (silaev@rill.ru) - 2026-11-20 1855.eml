@@ -1,0 +1,447 @@
+Return-Path: <silaev@rill.ru>
+Delivered-To: sales@energotk.ru
+Received: from jino.ru
+	by srv52-mx-st.jino.ru with LMTP id iB/lGChRAGvEfQAAJ95iew
+	for <sales@energotk.ru>; Fri, 20 Nov 2026 16:54:48 +0300
+Received: from send105.i.mail.ru (send105.i.mail.ru [89.221.237.200])
+	by jino.ru (Postfix) with ESMTPS id DADEA3C02BA
+	for <sales@energotk.ru>; Fri, 20 Nov 2026 16:54:47 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rill.ru;
+	s=mailru; h=Content-Type:MIME-Version:Message-ID:Date:Subject:In-Reply-To:
+	References:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
+	X-Cloud-Ids:Disposition-Notification-To;
+	bh=nKM+2RcXLTfiF49f5WXvnid3BcPDLsExbEaUCqyaebw=; t=1795182928; x=1795272928; 
+	b=K2L/ab6fOe/9VAlh8ESHf0PFNdKmi5oaZvJ40YEZfQirzdxG6aK7stMtTN4/OZ1ekZSncdeqhvF
+	aNNk7pMm370i94EIIuOQlvjgq0wYbyZSLf6ogz7ZkKThsdye8Ufg2J9Ct7X5Idp34CpJAnyu8BqJl
+	Kn9YO8us7ThCXagfxOA=;
+Received: by exim-smtp-canary-10-7cf57c478c-ttrjk with esmtpa (envelope-from <silaev@rill.ru>)
+	id 1xUP5K-000000000Yq-3JsE
+	for sales@energotk.ru; Fri, 20 Nov 2026 16:55:27 +0300
+From: =?koi8-r?B?88nMwcXXIOHOxNLFyg==?= <silaev@rill.ru>
+To: =?koi8-r?B?J+HMxcvTwc7E0iD7xdfexc7Lzyc=?= <sales@energotk.ru>
+References: 
+In-Reply-To: 
+Subject: =?koi8-r?B?Rlc6IPrB0NLP0yDu7iA4NTA=?=
+Date: Fri, 20 Nov 2026 16:55:26 +0300
+Message-ID: <00bf01dd78f6$cbe5b5e0$63b121a0$@rill.ru>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_00C0_01DD790F.F1370C90"
+X-Mailer: Microsoft Outlook 14.0
+Thread-Index: AQEFPSXIhfYwwg6PCq3FKEFbsr1YGbjnczPw
+Content-Language: ru
+Authentication-Results: exim-smtp-canary-10-7cf57c478c-ttrjk; auth=pass smtp.auth=silaev@rill.ru smtp.mailfrom=silaev@rill.ru
+X-Mailru-Src: smtp
+X-7564579A: 646B95376F6C166E
+X-77F55803: 4F1203BC0FB41BD9749DDC91F62168F9658D84BEBD437EA29C0AEE028D296AF9182A05F53808504048025E58DD73E5DF3DE06ABAFEAF6705296732A34CD430A4FE41681707FA0653377EF39409332766
+X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE789066434B85BF7C7EA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637B5CA1D80C25210868638F802B75D45FF914D58D5BE9E6BC1A93B80C6DEB9DEE97C6FB206A91F05B23807C752F304364D2E070BE324C7D3C46E8F122BA1E9D7B1F6B57BC7E64490611E7FA7ABCAF51C92176DF2183F8FC7C0A3E989B1926288338941B15DA834481F9449624AB7ADAF37BA3038C0950A5D36D5E8D9A59859A8B6E3A028A264FFF66376E601842F6C81A1F004C906525384303E02D724532EE2C3F43C7A68FF6260569E8FC8737B5C2249EC8D19AE6D49635B68655334FD4449CB9ECD01F8117BC8BEAAAE862A0553A39223F8577A6DFFEA7C0B02670E5FEECA50C4224003CC83647689D4C264860C145E
+X-C1DE0DAB: 0D63561A33F958A5940609C9707D2D795002B1117B3ED6968A1301D20EB777C0E772F934B9BCD185823CB91A9FED034534781492E4B8EEAD74207B34A79F3760BDAD6C7F3747799A
+X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34C77DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659874E4202DF3473D36972779E1CA64E921C6328CAC84A764EFA52A5957A3BBC9558BB879EBB96CC0FB8341EE9D5BE9A0A1B7A702CC8E9F7C0F907615FF4360C9A2B3FFD7E330FF5AB52EE4E5D9E54FDA44C41F94D744909CE3CC37888D8B87D67932CDF59EFC81F0ECC2E138FFB4ACBED
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWHlyW2tYhmLenNR0l9D9uPM=
+X-Mailru-Sender: E07556DB1B6C3B23DB473CB39E447892736CD38DBB4D78783DE06ABAFEAF6705296732A34CD430A46FA35EADE8FD784D0FAC95B3B342DB21C77752E0C033A69EE1E6B3D57D49239159DF3733700D66BE2D246E2F32DBFDB767EA787935ED9F1B
+X-Mras: Ok
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_00C0_01DD790F.F1370C90
+Content-Type: text/plain;
+	charset="koi8-r"
+Content-Transfer-Encoding: base64
+
+68/HxMEgz9bJxMHU2CDP1NfF1D8NCg0KIA0KDQpGcm9tOiDzyczBxdcg4c7E0sXKIFttYWlsdG86
+c2lsYWV2QHJpbGwucnVdIA0KU2VudDogVHVlc2RheSwgTm92ZW1iZXIgMTcsIDIwMjYgMTE6MDQg
+QU0NClRvOiAn4czFy9PBzsTSIPvF197FzsvPJw0KU3ViamVjdDog+sHQ0s/TIO7uIDg1MA0KDQog
+DQoNCuTPwtLZyiDExc7YLg0KDQrw0s/b1SDr8CDTIMPFzs/KIMkg09LPy8HNySDQz9PUwdfLyToN
+Cg0KDQrwL9ANCg0K68/EDQoNCu7Byc3Fzs/Xwc7JxQ0KDQrtwdLLwQ0KDQr0xcjOyd7F08vJxSDI
+wdLBy9TF0snT1MnLyQ0KDQrlxC4gydrNLg0KDQrrz8wt188NCg0KDQoyMw0KDQoyNzU2MDINCg0K
+/MzFy9TSz83Bx87J1A0KDQr87enzMzEwMA0KDQpVPTM4MPcsIDUwLzYw58MsIMTJwdDB2s/OINLB
+ws/eycgg1MXN0MXSwdTV0iDP1CAtNDBDIMTPICs0MEMNCg0K+/QNCg0KMQ0KDQoNCjI0DQoNCjI3
+NTYwMw0KDQr8zMXL1NLPzcHHzsnUDQoNCvzt6fM1MTAwDQoNClU9Mzgw9ywgNTAvNjDnwywg0sHC
+z97B0SDUxc3QxdLB1NXSwSDP1CAtNDBDIMTPICs0MEMNCg0K+/QNCg0KMQ0KDQoNCjI5DQoNCjUx
+Mjg4Nw0KDQr8zMXL1NLPzcHHzsnUIMvPzM/Ez97Oz8fPINTP0s3P2sENCg0K6fbt9yA2ODQ0MzIu
+MDAzDQoNCu7PzcnOwczYztnKIMjPxCDRy8/S0SAyNc3NLCDOz83JzsHM2M7PxSDU0cfP18/FINXT
+yczJxSDw9yA0MCU9NjDuLA0KVc7PzT0zODD3LCA1MOfDLCAxMjAg18vMwN7FzsnKINcg3sHTLCBJ
+zs/NPTAsNTbhLCDLzMHT0yDOwcfSxdfP09TPysvP09TJIEINCg0K+/QNCg0KMQ0KDQoNCjMwDQoN
+CjI4NzI2NA0KDQr8zMXL1NLPzcHHzsnUDQoNCvzt5C0yMTIw8yD1Mw0KDQozODD3LCA1MOfDDQoN
+Cvv0DQoNCjENCg0KIA0KDQogDQoNCvMg9dfB1sXOycXNLA0KDQrzyczBxdcg4c7E0sXKDQoNCvPQ
+xcPJwczJ09Qg7+308w0KDQrv7+8gPPTw7yA88unsPiAoxy4g88HOy9Qt8MXUxdLC1dLHKQ0KDQrp
+7u4gNzgzOTUwNDQyOA0KDQpodHRwIDxodHRwOi8vd3d3LnJpbGwucnUvPiA6Ly93d3cucmlsbC5y
+dQ0KDQrywcIuINTFzC46ICs3ICg4MTIpIDMwNS0zNS04OCDEz8IuIDI3MQ0KDQpFLW1haWw6IHNp
+bGFldiA8bWFpbHRvOnNpbGFldkByaWxsLnJ1PiBAcmlsbC5ydQ0KDQogDQoNCg==
+
+------=_NextPart_000_00C0_01DD790F.F1370C90
+Content-Type: text/html;
+	charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:x=3D"urn:schemas-microsoft-com:office:excel" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><meta =
+http-equiv=3DContent-Type content=3D"text/html; charset=3Dkoi8-r"><meta =
+name=3DGenerator content=3D"Microsoft Word 14 (filtered =
+medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+span.EmailStyle18
+	{mso-style-type:personal-reply;
+	font-family:"Calibri","sans-serif";
+	color:#1F497D;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DRU link=3Dblue =
+vlink=3Dpurple><div class=3DWordSection1><p class=3DMsoNormal><span =
+style=3D'color:#1F497D'>=EB=CF=C7=C4=C1 =CF=D6=C9=C4=C1=D4=D8 =
+=CF=D4=D7=C5=D4?</span><u><span style=3D'font-family:"Times New =
+Roman","serif";color:#1F497D;mso-fareast-language:RU'><o:p></o:p></span><=
+/u></p><p class=3DMsoNormal><span =
+style=3D'color:#1F497D'><o:p>&nbsp;</o:p></span></p><div><div =
+style=3D'border:none;border-top:solid #B5C4DF 1.0pt;padding:3.0pt 0cm =
+0cm 0cm'><p class=3DMsoNormal><b><span =
+style=3D'font-size:10.0pt;font-family:"Tahoma","sans-serif";mso-fareast-l=
+anguage:RU'>From:</span></b><span =
+style=3D'font-size:10.0pt;font-family:"Tahoma","sans-serif";mso-fareast-l=
+anguage:RU'> =F3=C9=CC=C1=C5=D7 =E1=CE=C4=D2=C5=CA =
+[mailto:silaev@rill.ru] <br><b>Sent:</b> Tuesday, November 17, 2026 =
+11:04 AM<br><b>To:</b> '=E1=CC=C5=CB=D3=C1=CE=C4=D2 =
+=FB=C5=D7=DE=C5=CE=CB=CF'<br><b>Subject:</b> =FA=C1=D0=D2=CF=D3 =EE=EE =
+850<o:p></o:p></span></p></div></div><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p =
+class=3DMsoNormal>=E4=CF=C2=D2=D9=CA =C4=C5=CE=D8.<o:p></o:p></p><p =
+class=3DMsoNormal>=F0=D2=CF=DB=D5 =EB=F0 =D3 =C3=C5=CE=CF=CA =C9 =
+=D3=D2=CF=CB=C1=CD=C9 =D0=CF=D3=D4=C1=D7=CB=C9:<o:p></o:p></p><table =
+class=3DMsoNormalTable border=3D0 cellspacing=3D0 cellpadding=3D0 =
+width=3D623 =
+style=3D'width:467.5pt;margin-left:-1.15pt;border-collapse:collapse'><tr =
+style=3D'height:36.0pt'><td width=3D34 =
+style=3D'width:25.75pt;border:solid windowtext =
+1.0pt;background:#A6A6A6;padding:0cm 5.4pt 0cm 5.4pt;height:36.0pt'><p =
+class=3DMsoNormal align=3Dcenter style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=F0/=D0<o:p></o:p></span></b></p>=
+</td><td width=3D53 style=3D'width:39.95pt;border:solid windowtext =
+1.0pt;border-left:none;background:#A6A6A6;padding:0cm 5.4pt 0cm =
+5.4pt;height:36.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=EB=CF=C4<o:p></o:p></span></b></=
+p></td><td width=3D136 style=3D'width:101.65pt;border:solid windowtext =
+1.0pt;border-left:none;background:#A6A6A6;padding:0cm 5.4pt 0cm =
+5.4pt;height:36.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=EE=C1=C9=CD=C5=CE=CF=D7=C1=CE=C9=
+=C5<o:p></o:p></span></b></p></td><td width=3D82 =
+style=3D'width:61.75pt;border:solid windowtext =
+1.0pt;border-left:none;background:#A6A6A6;padding:0cm 5.4pt 0cm =
+5.4pt;height:36.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=ED=C1=D2=CB=C1<o:p></o:p></span>=
+</b></p></td><td width=3D235 style=3D'width:176.5pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#A6A6A6;padding:0cm 5.4pt =
+0cm 5.4pt;height:36.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=F4=C5=C8=CE=C9=DE=C5=D3=CB=C9=C5=
+ =
+=C8=C1=D2=C1=CB=D4=C5=D2=C9=D3=D4=C9=CB=C9<o:p></o:p></span></b></p></td>=
+<td width=3D44 style=3D'width:32.75pt;border:solid windowtext =
+1.0pt;border-left:none;background:#A6A6A6;padding:0cm 5.4pt 0cm =
+5.4pt;height:36.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=E5=C4. =
+=C9=DA=CD.<o:p></o:p></span></b></p></td><td width=3D39 =
+style=3D'width:29.15pt;border:solid windowtext =
+1.0pt;border-left:none;background:#A6A6A6;padding:0cm 5.4pt 0cm =
+5.4pt;height:36.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><b><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=EB=CF=CC-=D7=CF<o:p></o:p></span=
+></b></p></td></tr><tr style=3D'height:26.05pt'><td width=3D34 =
+style=3D'width:25.75pt;border:solid windowtext =
+1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:26.05pt'><p =
+class=3DMsoNormal align=3Dcenter style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>23<o:p></o:p></span></p></td><td =
+width=3D53 =
+style=3D'width:39.95pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:26.05pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>275602<o:p></o:p></span></p></td>=
+<td width=3D136 =
+style=3D'width:101.65pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:26.05pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=CC=C5=CB=D4=D2=CF=CD=C1=C7=CE=
+=C9=D4<o:p></o:p></span></p></td><td width=3D82 =
+style=3D'width:61.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:26.05pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=ED=E9=F33100<o:p></o:p></span=
+></p></td><td width=3D235 =
+style=3D'width:176.5pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:26.05pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>U=3D380=F7, 50/60=E7=C3, =
+=C4=C9=C1=D0=C1=DA=CF=CE =D2=C1=C2=CF=DE=C9=C8 =
+=D4=C5=CD=D0=C5=D2=C1=D4=D5=D2 =CF=D4 -40C =C4=CF =
++40C<o:p></o:p></span></p></td><td width=3D44 =
+style=3D'width:32.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:26.05pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FB=F4<o:p></o:p></span></p></td>=
+<td width=3D39 =
+style=3D'width:29.15pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:26.05pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>1<o:p></o:p></span></p></td></tr>=
+<tr style=3D'height:20.75pt'><td width=3D34 =
+style=3D'width:25.75pt;border:solid windowtext =
+1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:20.75pt'><p =
+class=3DMsoNormal align=3Dcenter style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>24<o:p></o:p></span></p></td><td =
+width=3D53 =
+style=3D'width:39.95pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:20.75pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>275603<o:p></o:p></span></p></td>=
+<td width=3D136 =
+style=3D'width:101.65pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:20.75pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=CC=C5=CB=D4=D2=CF=CD=C1=C7=CE=
+=C9=D4<o:p></o:p></span></p></td><td width=3D82 =
+style=3D'width:61.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:20.75pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=ED=E9=F35100<o:p></o:p></span=
+></p></td><td width=3D235 =
+style=3D'width:176.5pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:20.75pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>U=3D380=F7, 50/60=E7=C3, =
+=D2=C1=C2=CF=DE=C1=D1 =D4=C5=CD=D0=C5=D2=C1=D4=D5=D2=C1 =CF=D4 -40C =
+=C4=CF +40C<o:p></o:p></span></p></td><td width=3D44 =
+style=3D'width:32.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:20.75pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FB=F4<o:p></o:p></span></p></td>=
+<td width=3D39 =
+style=3D'width:29.15pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:20.75pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>1<o:p></o:p></span></p></td></tr>=
+<tr style=3D'height:48.7pt'><td width=3D34 =
+style=3D'width:25.75pt;border:solid windowtext =
+1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:48.7pt'><p =
+class=3DMsoNormal align=3Dcenter style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>29<o:p></o:p></span></p></td><td =
+width=3D53 =
+style=3D'width:39.95pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:48.7pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>512887<o:p></o:p></span></p></td>=
+<td width=3D136 =
+style=3D'width:101.65pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:48.7pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=CC=C5=CB=D4=D2=CF=CD=C1=C7=CE=
+=C9=D4 =CB=CF=CC=CF=C4=CF=DE=CE=CF=C7=CF =
+=D4=CF=D2=CD=CF=DA=C1<o:p></o:p></span></p></td><td width=3D82 =
+style=3D'width:61.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:48.7pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=E9=F6=ED=F7 =
+684432.003<o:p></o:p></span></p></td><td width=3D235 =
+style=3D'width:176.5pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:48.7pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=EE=CF=CD=C9=CE=C1=CC=D8=CE=D9=CA=
+ =C8=CF=C4 =D1=CB=CF=D2=D1 25=CD=CD, =CE=CF=CD=C9=CE=C1=CC=D8=CE=CF=C5 =
+=D4=D1=C7=CF=D7=CF=C5 =D5=D3=C9=CC=C9=C5 =F0=F7 40%=3D60=EE, =
+U=CE=CF=CD=3D380=F7, 50=E7=C3, 120 =D7=CB=CC=C0=DE=C5=CE=C9=CA =D7 =
+=DE=C1=D3, I=CE=CF=CD=3D0,56=E1, =CB=CC=C1=D3=D3 =
+=CE=C1=C7=D2=C5=D7=CF=D3=D4=CF=CA=CB=CF=D3=D4=C9 =
+B<o:p></o:p></span></p></td><td width=3D44 =
+style=3D'width:32.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:48.7pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FB=F4<o:p></o:p></span></p></td>=
+<td width=3D39 =
+style=3D'width:29.15pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:48.7pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>1<o:p></o:p></span></p></td></tr>=
+<tr style=3D'height:25.35pt'><td width=3D34 =
+style=3D'width:25.75pt;border:solid windowtext =
+1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:25.35pt'><p =
+class=3DMsoNormal align=3Dcenter style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>30<o:p></o:p></span></p></td><td =
+width=3D53 =
+style=3D'width:39.95pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:25.35pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>287264<o:p></o:p></span></p></td>=
+<td width=3D136 =
+style=3D'width:101.65pt;border-top:none;border-left:none;border-bottom:so=
+lid windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:25.35pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=CC=C5=CB=D4=D2=CF=CD=C1=C7=CE=
+=C9=D4<o:p></o:p></span></p></td><td width=3D82 =
+style=3D'width:61.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:25.35pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FC=ED=E4-2120=F3 =
+=F53<o:p></o:p></span></p></td><td width=3D235 =
+style=3D'width:176.5pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:25.35pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>380=F7, =
+50=E7=C3<o:p></o:p></span></p></td><td width=3D44 =
+style=3D'width:32.75pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:25.35pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=FB=F4<o:p></o:p></span></p></td>=
+<td width=3D39 =
+style=3D'width:29.15pt;border-top:none;border-left:none;border-bottom:sol=
+id windowtext 1.0pt;border-right:solid windowtext 1.0pt;padding:0cm =
+5.4pt 0cm 5.4pt;height:25.35pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>1<o:p></o:p></span></p></td></tr>=
+</table><p class=3DMsoNormal><o:p>&nbsp;</o:p></p><p =
+class=3DMsoNormal><span style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'><o:p>&nbsp;</o:p></span></p><p =
+class=3DMsoNormal><span style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=F3 =
+=F5=D7=C1=D6=C5=CE=C9=C5=CD,<o:p></o:p></span></p><p =
+class=3DMsoNormal><span style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=F3=C9=CC=C1=C5=D7 =
+=E1=CE=C4=D2=C5=CA<o:p></o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=F3=D0=C5=C3=C9=C1=CC=C9=D3=D4 =
+=EF=ED=F4=F3<o:p></o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-family:"Times New Roman","serif"'>=EF=EF=EF =
+&laquo;=F4=F0=EF &laquo;=F2=E9=EC&raquo; (=C7. =
+=F3=C1=CE=CB=D4-=F0=C5=D4=C5=D2=C2=D5=D2=C7)<o:p></o:p></span></p><p =
+class=3DMsoNormal><span style=3D'font-family:"Times New =
+Roman","serif"'>=E9=EE=EE 7839504428<o:p></o:p></span></p><p =
+class=3DMsoNormal><span lang=3DEN-US style=3D'font-family:"Times New =
+Roman","serif";color:#1F497D;position:relative;top:9.0pt;mso-text-raise:-=
+9.0pt;mso-fareast-language:RU'><a href=3D"http://www.rill.ru/">http<span =
+lang=3DRU>://</span>www<span lang=3DRU>.</span>rill<span =
+lang=3DRU>.</span>ru</a></span><span style=3D'font-family:"Times New =
+Roman","serif";color:#1F497D;mso-fareast-language:RU'><o:p></o:p></span><=
+/p><p class=3DMsoNormal><span style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>=F2=C1=C2. =D4=C5=CC.: +7 (812) =
+305-35-88 =C4=CF=C2. 271<o:p></o:p></span></p><p class=3DMsoNormal><span =
+lang=3DEN-US style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>E</span><span =
+style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>-</span><span lang=3DEN-US =
+style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>mail</span><span =
+style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'>: </span><u><span lang=3DEN-US =
+style=3D'font-family:"Times New =
+Roman","serif";mso-fareast-language:RU'><a =
+href=3D"mailto:silaev@rill.ru">silaev<span lang=3DRU>@</span>rill<span =
+lang=3DRU>.</span>ru</a></span></u><u><span style=3D'font-family:"Times =
+New Roman","serif";mso-fareast-language:RU'><o:p></o:p></span></u></p><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p></div></body></html>
+------=_NextPart_000_00C0_01DD790F.F1370C90--
+

@@ -1,0 +1,748 @@
+Return-Path: <mg111@eltrus.ru>
+Delivered-To: sales@energotk.ru
+Received: from jino.ru
+	by srv52-mx-st.jino.ru with LMTP id wJOuIARCCWusLQAAJ95iew
+	for <sales@energotk.ru>; Fri, 27 Nov 2026 11:40:36 +0300
+Received: from smtp-out7.jino.ru (smtp-out7.jino.ru [81.177.141.182])
+	by jino.ru (Postfix) with ESMTPS id 5F4883C00FE
+	for <sales@energotk.ru>; Fri, 27 Nov 2026 11:40:36 +0300 (MSK)
+Received: from Eltechmg111 (unknown [94.19.205.65])
+	(Authenticated sender: mg111@eltrus.ru)
+	by smtp-out7.jino.ru (Postfix) with ESMTPA id 5590137807C2
+	for <sales@energotk.ru>; Fri, 27 Nov 2026 11:41:16 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltrus.ru; s=dkim;
+	t=1795768876;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Sx2w26gqVmpDFpFwWVQlc5Kzy5LLTF5JM24G5PewcAs=;
+	b=QagAzFO6Fv8A3jIEdzw+rG3HD1zRcx7D62DbChdrTgicXTnvkd/Ea2e+YtfTSK3QZrF0Q9
+	bsGAOnd3L6Dg4J/9ypXtGdrRTD+q+Agiwvbxh+MFfGKY9ZvlUyjmLv60agmp/9yRvha/4X
+	1sZRPzxoKRYdNNr4FP3bDH8z9bjeHeazFYJBSOAcjzxcpVX+Y/7HSQVHnDlA15pSVW9+dr
+	Oj70pCiTwnGeQJy+o8n2N0XlMXuvU4PEM+kXV2XY6Fm/ZO3ZoxQCik+xNTtbqXFO22Ixe0
+	BoRcwjrHHMS4OoXPcdgEV6krxr3h2oDRgdnwkuCYtOfYsgp2a6gIRivNsGmiiA==
+From: =?UTF-8?B?0KHQtdGA0LPQtdC5ICjQntCe0J4gItCt0LvRgtC10YUiKQ==?= <mg111@eltrus.ru>
+To: =?UTF-8?B?J9Co0LXQstGH0LXQvdC60L4g0JDQu9C10LrRgdCw0L3QtNGAJw==?= <sales@energotk.ru>
+References: <018301dd7d81$bb02f7d0$3108e770$@eltrus.ru> <6b7e3f1e-6a00-4621-bac4-ca6c6f975e0d@energotk.ru> <013201dd7e45$87a73b70$96f5b250$@eltrus.ru> <666e68c2-3cce-4977-b6cb-1437575889b6@energotk.ru>
+In-Reply-To: <666e68c2-3cce-4977-b6cb-1437575889b6@energotk.ru>
+Subject: =?UTF-8?B?UkU6IEZXOiDQt9Cw0L/RgNC+0YEg0YHRh9C10YLQsCDQrdC70YLQtdGF?=
+Date: Fri, 27 Nov 2026 11:41:03 +0300
+Message-ID: <01de01dd7e4b$09326ed0$1b974c70$@eltrus.ru>
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	boundary="----=_NextPart_000_01DF_01DD7E64.2E7FA6D0"
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQGZYbfgxdCQ+9zuNzHk60ImE14cdgGJK/LAA17qo74CU6GcyLeP9KtA
+Content-Language: ru
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_01DF_01DD7E64.2E7FA6D0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_001_01E0_01DD7E64.2E8217D0"
+
+
+------=_NextPart_001_01E0_01DD7E64.2E8217D0
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+0JTQvtCx0YDRi9C5INC00LXQvdGMLCDQkNC70LXQutGB0LDQvdC00YAhDQoNCiANCg0KIA0KDQrQ
+odC/0LDRgdC40LHQviwg0YHQtdC50YfQsNGBINC+0L/Qu9Cw0YfQuNCy0LDQtdC8DQoNCtCe0YfQ
+tdC90Ywg0L/RgNC+0YjRgyDQktCw0YEg0YHQtdCz0L7QtNC90Y8g0L7RgtCz0YDRg9C30LjRgtGM
+INGC0L4g0YfRgtC+INCyINC90LDQu9C40YfQuNC4DQoNCiANCg0K0YHQv9Cw0YHQuNCx0L4NCg0K
+IA0KDQrQoSDRg9Cy0LDQttC10L3QuNC10LwsINCh0LXRgNCz0LXQuQ0KIA0KDQogDQrQotC10Lsu
+OiArIDcgKDgyMDIpIDQ5LTAyLTc5INC00L7QsS4gMTExDQrQpNCw0LrRgTogKyA3ICg4MjAyKSA0
+OS0wMi03OSDQtNC+0LEuIDEwMQ0K0JzQvtCxLjogKyA3ICg5MjEpIDA1NjctNzQ3DQogPG1haWx0
+bzptZzExMUBlbHRydXMucnU+IG1nMTExQGVsdHJ1cy5ydSAgICA8aHR0cDovL3d3dy5lbHRydXMu
+cnUvPiB3d3cuZWx0cnVzLnJ1DQogDQoNCg0KDQogDQoNCkZyb206INCo0LXQstGH0LXQvdC60L4g
+0JDQu9C10LrRgdCw0L3QtNGAIDxzYWxlc0BlbmVyZ290ay5ydT4gDQpTZW50OiBGcmlkYXksIE5v
+dmVtYmVyIDI3LCAyMDI2IDExOjEyIEFNDQpUbzog0KHQtdGA0LPQtdC5ICjQntCe0J4gItCt0LvR
+gtC10YUiKSA8bWcxMTFAZWx0cnVzLnJ1Pg0KU3ViamVjdDogUmU6IEZXOiDQt9Cw0L/RgNC+0YEg
+0YHRh9C10YLQsCDQrdC70YLQtdGFDQoNCiANCg0KIA0KDQoNCuKaoSDQrdC90LXRgNCz0L7QotC1
+0YXQmtC+0LzQv9C70LXQutGCINC/0YDQvtC80YvRiNC70LXQvdC90YvQtSDQutC+0LzQv9C+0L3Q
+tdC90YLRiyANCg0K8J+MkCAgPGh0dHBzOi8vZW5lcmdvdGsucnU+IGVuZXJnb3RrLnJ1IA0KDQri
+mpnvuI8g0J/RgNC+0LTRg9C60YbQuNGPDQoNCiA8aHR0cHM6Ly9lbmVyZ290ay5ydS9hY3Rpb252
+aWV3ZHluYW1pY3BhZ2UvMWEvPiDQotC+0YDQvNC+0LfQsCDQotCa0JMg4oCiICA8aHR0cHM6Ly9l
+bmVyZ290ay5ydS9hY3Rpb252aWV3ZHluYW1pY3BhZ2UvcHVza2F0ZWxpLWVsZWt0cm9tYWduaXRu
+eWUvPiDQn9GD0YHQutCw0YLQtdC70Lgg4oCiICA8aHR0cHM6Ly9lbmVyZ290ay5ydS9hY3Rpb252
+aWV3ZHluYW1pY3BhZ2UvNWEvdmlrbC1rdS8+INCa0L7QvdC10YfQvdGL0LUg0LLRi9C60LvRjtGH
+0LDRgtC10LvQuCArINC80L3QvtCz0L7QtSDQtNGA0YPQs9C+0LUgDQoNCiAgX19fX18gIA0KDQrQ
+ktCw0Ygg0LzQtdC90LXQtNC20LXRgCDQqNC10LLRh9C10L3QutC+INCQ0LvQtdC60YHQsNC90LTR
+gCANCg0K8J+TniAgPHRlbDorNzk1MTExMDY4Mzk+ICs3IDk1MSAxMTAgNjggMzkgDQoNCuKaoSDQ
+rdCi0Jog4oCUINC90LDQtNGR0LbQvdC+0YHRgtGMINC4INGB0LXRgNCy0LjRgSANCg0KMjcuMTEu
+MjAyNiAxMzowMSwg0KHQtdGA0LPQtdC5ICjQntCe0J4gItCt0LvRgtC10YUiKSDQv9C40YjQtdGC
+Og0KDQrQlNC+0LHRgNGL0Lkg0LTQtdC90YwsINCQ0LvQtdC60YHQsNC90LTRgCENCg0K0J/RgNC+
+0YjRgyDQktCw0YEg0LTQvtCx0LDQstC40YLRjCDQsiDRgdGH0LXRgiDQtdGJ0LUgDQoNCtCS0Jot
+MjAwLdCR0KAtMTEtNjfQozItMjIg0LIg0LrQvtC70LjRh9C10YHRgtCy0LUgNSDRiNGCLg0KDQog
+DQoNCtCX0LDRgNCw0L3QtdC1INCx0LvQsNCz0L7QtNCw0YDRjg0KDQogDQoNCiANCg0K0KEg0YPQ
+stCw0LbQtdC90LjQtdC8LCDQodC10YDQs9C10LkNCiANCg0KIA0K0KLQtdC7LjogKyA3ICg4MjAy
+KSA0OS0wMi03OSDQtNC+0LEuIDExMQ0K0KTQsNC60YE6ICsgNyAoODIwMikgNDktMDItNzkg0LTQ
+vtCxLiAxMDENCtCc0L7QsS46ICsgNyAoOTIxKSAwNTY3LTc0Nw0KIDxtYWlsdG86bWcxMTFAZWx0
+cnVzLnJ1PiBtZzExMUBlbHRydXMucnUgICAgPGh0dHA6Ly93d3cuZWx0cnVzLnJ1Lz4gd3d3LmVs
+dHJ1cy5ydQ0KIA0KDQoNCg0KDQogDQoNCkZyb206INCo0LXQstGH0LXQvdC60L4g0JDQu9C10LrR
+gdCw0L3QtNGAICA8bWFpbHRvOnNhbGVzQGVuZXJnb3RrLnJ1PiA8c2FsZXNAZW5lcmdvdGsucnU+
+IA0KU2VudDogRnJpZGF5LCBOb3ZlbWJlciAyNywgMjAyNiAxMDozOCBBTQ0KVG86INCh0LXRgNCz
+0LXQuSAo0J7QntCeICLQrdC70YLQtdGFIikgIDxtYWlsdG86bWcxMTFAZWx0cnVzLnJ1PiA8bWcx
+MTFAZWx0cnVzLnJ1Pg0KU3ViamVjdDogUmU6IEZXOiDQt9Cw0L/RgNC+0YEg0YHRh9C10YLQsCDQ
+rdC70YLQtdGFDQoNCiANCg0K0JTQvtCx0YDQvtCz0L4g0LTQvdGPIQ0KDQrQmtC+0L3RgtCw0LrR
+gtGLINCa0KLQn9CSLTYyMyDQsdGD0LTRg9GCINCyINC90LDQu9C40YfQuNC4INC/0YDQuNC80LXR
+gNC90L4g0YfQtdGA0LXQtyAyINC90LXQtNC10LvQuC4NCtCS0YHQtSDQvtGB0YLQsNC70YzQvdC+
+0LUg0LIg0L3QsNC70LjRh9C40LguDQrQmtC+0L3RgtCw0LrRgtC+0YDRiyDQuCDQs9C40LHQutC4
+0LUg0YHQvtC10LTQuNC90LXQvdC40Y8g0L/QvtC00LvQtdC20LDRgiDQvNCw0YDQutC40YDQvtCy
+0LrQtSDQp9CXLg0KDQrQodC/0LDRgdC40LHQviENCg0KDQrimqEg0K3QvdC10YDQs9C+0KLQtdGF
+0JrQvtC80L/Qu9C10LrRgiDQv9GA0L7QvNGL0YjQu9C10L3QvdGL0LUg0LrQvtC80L/QvtC90LXQ
+vdGC0YsgDQoNCvCfjJAgIDxodHRwczovL2VuZXJnb3RrLnJ1PiBlbmVyZ290ay5ydSANCg0K4pqZ
+77iPINCf0YDQvtC00YPQutGG0LjRjw0KDQogPGh0dHBzOi8vZW5lcmdvdGsucnUvYWN0aW9udmll
+d2R5bmFtaWNwYWdlLzFhLz4g0KLQvtGA0LzQvtC30LAg0KLQmtCTIOKAoiAgPGh0dHBzOi8vZW5l
+cmdvdGsucnUvYWN0aW9udmlld2R5bmFtaWNwYWdlL3B1c2thdGVsaS1lbGVrdHJvbWFnbml0bnll
+Lz4g0J/Rg9GB0LrQsNGC0LXQu9C4IOKAoiAgPGh0dHBzOi8vZW5lcmdvdGsucnUvYWN0aW9udmll
+d2R5bmFtaWNwYWdlLzVhL3Zpa2wta3UvPiDQmtC+0L3QtdGH0L3Ri9C1INCy0YvQutC70Y7Rh9Cw
+0YLQtdC70LggKyDQvNC90L7Qs9C+0LUg0LTRgNGD0LPQvtC1IA0KDQogIF9fX19fICANCg0K0JLQ
+sNGIINC80LXQvdC10LTQttC10YAg0KjQtdCy0YfQtdC90LrQviDQkNC70LXQutGB0LDQvdC00YAg
+DQoNCvCfk54gIDx0ZWw6Kzc5NTExMTA2ODM5PiArNyA5NTEgMTEwIDY4IDM5IA0KDQrimqEg0K3Q
+otCaIOKAlCDQvdCw0LTRkdC20L3QvtGB0YLRjCDQuCDRgdC10YDQstC40YEgDQoNCjI2LjExLjIw
+MjYgMTM6NDAsINCh0LXRgNCz0LXQuSAo0J7QntCeICLQrdC70YLQtdGFIikg0L/QuNGI0LXRgjoN
+Cg0KIA0KDQrQlNC+0LHRgNGL0Lkg0LTQtdC90YwsINCQ0LvQtdC60YHQsNC90LTRgCENCg0KIA0K
+DQrQn9GA0L7RiNGDINCS0LDRgSDQstGL0YHRgtCw0LLQuNGC0Ywg0YHRh9C10YIg0L3QsCANCg0K
+0JLQoy0xNTDQnCDQozIg0LIg0LrQvtC70LjRh9C10YHRgtCy0LUgMSDRiNGCLg0KDQrQktCjLTI1
+MNCcINCjMiDQsiDQutC+0LvQuNGH0LXRgdGC0LLQtSAyINGI0YIuDQoNCtCa0KMtNzAxINCjMiDQ
+siDQutC+0LvQuNGH0LXRgdGC0LLQtSAyINGI0YIuDQoNCtCa0L7QvdGC0LDQutGCINC90LXQv9C+
+0LTQstC40LbQvdGL0Lkg0JrQotCf0JItNjIzLdCjMyDQuiDQmtCi0J/Qki02MjMg0LIg0LrQvtC7
+0LjRh9C10YHRgtCy0LUgMjAwINGI0YIuDQoNCtCh0L7QtdC00LjQvdC40YLQtdC70Ywg0JPQoS0w
+Mzkg0Log0JrQotCf0JItNjIzINCyINC60L7Qu9C40YfQtdGB0YLQstC1IDIzINGI0YIuDQoNCtCa
+0L7QvdGC0LDQutGC0L7RgCDQmtCiLTYwMjPQkSDQo9Cl0JszINCQ0KEzODDQkiAxNjDQkCgyKSDQ
+siDQutC+0LvQuNGH0LXRgdGC0LLQtSAyINGI0YIuDQoNCiANCg0K0JfQsNGA0LDQvdC10LUg0LHQ
+u9Cw0LPQvtC00LDRgNGODQoNCiANCg0K0KEg0YPQstCw0LbQtdC90LjQtdC8LA0KDQogDQoNCiAN
+CtCX0YPRhdC80LDQvSDQodC10YDQs9C10Lkg0JHQvtGA0LjRgdC+0LLQuNGHDQoNCtCc0LXQvdC1
+0LTQttC10YAg0J7QntCeIMKr0K3Qu9GC0LXRhcK7DQoNCtCi0LXQuy46ICs3ICg4MjAyKSA0OS0w
+Mi03OSAgINC00L7QsS4gMTExDQrQpNCw0LrRgTogKzcgKDgyMDIpIDQ5LTAyLTc5ICAgINC00L7Q
+sS4gMTAxDQrQnNC+0LEuOiArNyAoOTIxKSAwNTY3LTc0Nw0KIDxtYWlsdG86bWcxMTFAZWx0cnVz
+LnJ1PiBtZzExMUBlbHRydXMucnUgICB3d3cuZWx0cnVzLnJ1IDxodHRwOi8vd3d3LmVsdHJ1cy5y
+dS8+IA0KIA0KDQogDQoNCg==
+
+------=_NextPart_001_01E0_01DD7E64.2E8217D0
+Content-Type: text/html;
+	charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><meta =
+http-equiv=3DContent-Type content=3D"text/html; charset=3Dutf-8"><meta =
+name=3DGenerator content=3D"Microsoft Word 15 (filtered medium)"><!--[if =
+!mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:"Segoe UI Emoji";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+span.EmailStyle19
+	{mso-style-type:personal-reply;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+--></style></head><body lang=3DRU link=3Dblue vlink=3Dpurple =
+style=3D'word-wrap:break-word'><div class=3DWordSection1><p =
+class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=94=D0=BE=D0=B1=D1=80=D1=8B=D0=B9 =
+=D0=B4=D0=B5=D0=BD=D1=8C, =
+=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80!<o:p></o:p></span>=
+</p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE, =
+=D1=81=D0=B5=D0=B9=D1=87=D0=B0=D1=81 =
+=D0=BE=D0=BF=D0=BB=D0=B0=D1=87=D0=B8=D0=B2=D0=B0=D0=B5=D0=BC<o:p></o:p></=
+span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=9E=D1=87=D0=B5=D0=BD=D1=8C =
+=D0=BF=D1=80=D0=BE=D1=88=D1=83 =D0=92=D0=B0=D1=81 =
+=D1=81=D0=B5=D0=B3=D0=BE=D0=B4=D0=BD=D1=8F =
+=D0=BE=D1=82=D0=B3=D1=80=D1=83=D0=B7=D0=B8=D1=82=D1=8C =D1=82=D0=BE =
+=D1=87=D1=82=D0=BE =D0=B2 =
+=D0=BD=D0=B0=D0=BB=D0=B8=D1=87=D0=B8=D0=B8<o:p></o:p></span></p><p =
+class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D1=81=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE<o:p></o:p></span=
+></p><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></p><div><p =
+class=3DMsoNormal><i><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:#003600'=
+>=D0=A1 =D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC, =
+=D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9<br></span></i><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:black'>&=
+nbsp;<br><img width=3D469 height=3D79 =
+style=3D'width:4.8854in;height:.8229in' id=3D"_x0000_i1030" =
+src=3D"cid:image001.jpg@01DD7E64.2DBB1E50"><br>&nbsp;<br></span><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:#003600'=
+>=D0=A2=D0=B5=D0=BB.: + 7 (8202) 49-02-79 =D0=B4=D0=BE=D0=B1. =
+111<br>=D0=A4=D0=B0=D0=BA=D1=81: + 7 (8202) 49-02-79 =D0=B4=D0=BE=D0=B1. =
+101<br>=D0=9C=D0=BE=D0=B1.: + 7 (921) 0567-747<br><a =
+href=3D"mailto:mg111@eltrus.ru"><span =
+style=3D'color:#0070C0'>mg111@eltrus.ru</span></a>=C2=A0 =C2=A0<a =
+href=3D"http://www.eltrus.ru/"><span =
+style=3D'color:#0563C1'>www.eltrus.ru</span></a><br></span><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:black'>&=
+nbsp;<br><br></span><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'><o:p></o:p></=
+span></p></div><p class=3DMsoNormal><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></p><div><div =
+style=3D'border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm'><p class=3DMsoNormal><b><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>From:</span><=
+/b><span style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'> =
+=D0=A8=D0=B5=D0=B2=D1=87=D0=B5=D0=BD=D0=BA=D0=BE =
+=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80 =
+&lt;sales@energotk.ru&gt; <br><b>Sent:</b> Friday, November 27, 2026 =
+11:12 AM<br><b>To:</b> =D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9 =
+(=D0=9E=D0=9E=D0=9E &quot;=D0=AD=D0=BB=D1=82=D0=B5=D1=85&quot;) =
+&lt;mg111@eltrus.ru&gt;<br><b>Subject:</b> Re: FW: =
+=D0=B7=D0=B0=D0=BF=D1=80=D0=BE=D1=81 =D1=81=D1=87=D0=B5=D1=82=D0=B0 =
+=D0=AD=D0=BB=D1=82=D0=B5=D1=85<o:p></o:p></span></p></div></div><p =
+class=3DMsoNormal><o:p>&nbsp;</o:p></p><p><o:p>&nbsp;</o:p></p><div><tabl=
+e class=3DMsoNormalTable border=3D0 cellspacing=3D0 cellpadding=3D0 =
+style=3D'max-width:375.0pt'><tr><td style=3D'border:solid #E2E8F0 =
+1.0pt;background:#FEFEFE;padding:9.0pt 10.5pt 9.0pt =
+10.5pt;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.03)'><div =
+style=3D'margin-bottom:4.5pt'><p class=3DMsoNormal><b><span =
+style=3D'font-family:"Segoe UI =
+Emoji",sans-serif;color:#0B3B5F'>=E2=9A=A1</span></b><b><span =
+style=3D'font-family:"Segoe UI",sans-serif;color:#0B3B5F'> =
+=D0=AD=D0=BD=D0=B5=D1=80=D0=B3=D0=BE=D0=A2=D0=B5=D1=85=D0=9A=D0=BE=D0=BC=D0=
+=BF=D0=BB=D0=B5=D0=BA=D1=82</span></b><span style=3D'font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> </span><span =
+style=3D'font-size:8.5pt;font-family:"Segoe =
+UI",sans-serif;color:#6C86A3'>=D0=BF=D1=80=D0=BE=D0=BC=D1=8B=D1=88=D0=BB=D0=
+=B5=D0=BD=D0=BD=D1=8B=D0=B5 =
+=D0=BA=D0=BE=D0=BC=D0=BF=D0=BE=D0=BD=D0=B5=D0=BD=D1=82=D1=8B</span><span =
+style=3D'font-family:"Segoe UI",sans-serif;color:#1F2D3D'> =
+<o:p></o:p></span></p></div><div style=3D'margin-bottom:6.0pt'><p =
+class=3DMsoNormal><span style=3D'font-size:9.0pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#1F2D3D;background:#EFF3F8'>&#127760;</span><span=
+ style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D;background:#EFF3F8'> <a =
+href=3D"https://energotk.ru" target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>energotk.ru</span></a> =
+</span><span style=3D'font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'><o:p></o:p></span></p></div><div =
+style=3D'border:none;border-left:solid #FF8C42 1.5pt;padding:0cm 0cm 0cm =
+8.0pt;margin-bottom:6.0pt'><div style=3D'margin-bottom:3.0pt'><p =
+class=3DMsoNormal><span style=3D'font-size:8.5pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#4A627A;text-transform:uppercase;letter-spacing:.=
+4pt'>=E2=9A=99=EF=B8=8F</span><span =
+style=3D'font-size:8.5pt;font-family:"Segoe =
+UI",sans-serif;color:#4A627A;text-transform:uppercase;letter-spacing:.4pt=
+'> =
+=D0=9F=D1=80=D0=BE=D0=B4=D1=83=D0=BA=D1=86=D0=B8=D1=8F<o:p></o:p></span><=
+/p></div><div><p class=3DMsoNormal><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'><a =
+href=3D"https://energotk.ru/actionviewdynamicpage/1a/" =
+target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>=D0=A2=D0=BE=D1=80=D0=BC=D0=BE=
+=D0=B7=D0=B0 =D0=A2=D0=9A=D0=93</span></a> </span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#B9C6D4'>=E2=80=A2</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <a =
+href=3D"https://energotk.ru/actionviewdynamicpage/puskateli-elektromagnit=
+nye/" target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>=D0=9F=D1=83=D1=81=D0=BA=D0=B0=
+=D1=82=D0=B5=D0=BB=D0=B8</span></a> </span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#B9C6D4'>=E2=80=A2</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <a =
+href=3D"https://energotk.ru/actionviewdynamicpage/5a/vikl-ku/" =
+target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>=D0=9A=D0=BE=D0=BD=D0=B5=D1=87=
+=D0=BD=D1=8B=D0=B5 =
+=D0=B2=D1=8B=D0=BA=D0=BB=D1=8E=D1=87=D0=B0=D1=82=D0=B5=D0=BB=D0=B8</span>=
+</a> </span><span style=3D'font-size:8.5pt;font-family:"Segoe =
+UI",sans-serif;color:#64748B;background:#F4F7FB'>+ =
+=D0=BC=D0=BD=D0=BE=D0=B3=D0=BE=D0=B5 =
+=D0=B4=D1=80=D1=83=D0=B3=D0=BE=D0=B5</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <o:p></o:p></span></p></div></div><div =
+class=3DMsoNormal align=3Dcenter =
+style=3D'mso-margin-top-alt:4.5pt;margin-right:0cm;margin-bottom:6.0pt;ma=
+rgin-left:0cm;text-align:center'><span style=3D'font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'><hr size=3D1 width=3D"100%" =
+align=3Dcenter></span></div><div><div><p class=3DMsoNormal><b><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1E3B4F'>=D0=92=D0=B0=D1=88 =
+=D0=BC=D0=B5=D0=BD=D0=B5=D0=B4=D0=B6=D0=B5=D1=80</span></b><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> </span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#0B3B5F'>=D0=A8=D0=B5=D0=B2=D1=87=D0=B5=D0=BD=D0=BA=D0=
+=BE =D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <o:p></o:p></span></p></div><div><p =
+class=3DMsoNormal><span style=3D'font-size:9.0pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#1F2D3D'>&#128222;</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <a href=3D"tel:+79511106839"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>+7 951 110 68 39</span></a> =
+<o:p></o:p></span></p></div></div><div =
+style=3D'border:none;border-top:solid #EDF2F7 1.0pt;padding:5.0pt 0cm =
+0cm 0cm;margin-top:6.0pt'><p class=3DMsoNormal><span =
+style=3D'font-size:7.0pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#94A9C2'>=E2=9A=A1</span><span =
+style=3D'font-size:7.0pt;font-family:"Segoe =
+UI",sans-serif;color:#94A9C2'> =D0=AD=D0=A2=D0=9A =E2=80=94 =
+=D0=BD=D0=B0=D0=B4=D1=91=D0=B6=D0=BD=D0=BE=D1=81=D1=82=D1=8C =D0=B8 =
+=D1=81=D0=B5=D1=80=D0=B2=D0=B8=D1=81 =
+<o:p></o:p></span></p></div></td></tr></table></div><div><p =
+class=3DMsoNormal>27.11.2026 13:01, =D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9 =
+(=D0=9E=D0=9E=D0=9E &quot;=D0=AD=D0=BB=D1=82=D0=B5=D1=85&quot;) =
+=D0=BF=D0=B8=D1=88=D0=B5=D1=82:<o:p></o:p></p></div><blockquote =
+style=3D'margin-top:5.0pt;margin-bottom:5.0pt'><div><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=94=D0=BE=D0=B1=D1=80=D1=8B=D0=B9 =
+=D0=B4=D0=B5=D0=BD=D1=8C, =
+=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80!</span><o:p></o:p>=
+</p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=9F=D1=80=D0=BE=D1=88=D1=83 =D0=92=D0=B0=D1=81 =
+=D0=B4=D0=BE=D0=B1=D0=B0=D0=B2=D0=B8=D1=82=D1=8C =D0=B2 =
+=D1=81=D1=87=D0=B5=D1=82 =D0=B5=D1=89=D0=B5 </span><o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=92=D0=9A-200-=D0=91=D0=A0-11-67=D0=A32-22 =D0=B2 =
+=D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 5 =
+=D1=88=D1=82.</span><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>&nbsp;</span><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=97=D0=B0=D1=80=D0=B0=D0=BD=D0=B5=D0=B5 =
+=D0=B1=D0=BB=D0=B0=D0=B3=D0=BE=D0=B4=D0=B0=D1=80=D1=8E</span><o:p></o:p><=
+/p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>&nbsp;</span><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>&nbsp;</span><o:p></o:p></p><div><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><i><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:#003600'=
+>=D0=A1 =D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC, =
+=D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9<br></span></i><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:black'>&=
+nbsp;<br><img border=3D0 width=3D469 height=3D79 =
+style=3D'width:4.8854in;height:.8229in' =
+id=3D"=D0=A0=D0=B8=D1=81=D1=83=D0=BD=D0=BE=D0=BA_x0020_1" =
+src=3D"cid:image001.jpg@01DD7E64.2DBB1E50"><br>&nbsp;<br></span><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:#003600'=
+>=D0=A2=D0=B5=D0=BB.: + 7 (8202) 49-02-79 =D0=B4=D0=BE=D0=B1. =
+111<br>=D0=A4=D0=B0=D0=BA=D1=81: + 7 (8202) 49-02-79 =D0=B4=D0=BE=D0=B1. =
+101<br>=D0=9C=D0=BE=D0=B1.: + 7 (921) 0567-747<br><a =
+href=3D"mailto:mg111@eltrus.ru"><span =
+style=3D'color:#0070C0'>mg111@eltrus.ru</span></a>&nbsp; &nbsp;<a =
+href=3D"http://www.eltrus.ru/"><span =
+style=3D'color:#0563C1'>www.eltrus.ru</span></a><br></span><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;color:black'>&=
+nbsp;<br><br><br></span><o:p></o:p></p></div><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>&nbsp;</span><o:p></o:p></p><div><div =
+style=3D'border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm'><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><b><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>From:</span><=
+/b><span style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'> =
+=D0=A8=D0=B5=D0=B2=D1=87=D0=B5=D0=BD=D0=BA=D0=BE =
+=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80 <a =
+href=3D"mailto:sales@energotk.ru">&lt;sales@energotk.ru&gt;</a> =
+<br><b>Sent:</b> Friday, November 27, 2026 10:38 AM<br><b>To:</b> =
+=D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9 (=D0=9E=D0=9E=D0=9E =
+&quot;=D0=AD=D0=BB=D1=82=D0=B5=D1=85&quot;) <a =
+href=3D"mailto:mg111@eltrus.ru">&lt;mg111@eltrus.ru&gt;</a><br><b>Subject=
+:</b> Re: FW: =D0=B7=D0=B0=D0=BF=D1=80=D0=BE=D1=81 =
+=D1=81=D1=87=D0=B5=D1=82=D0=B0 =
+=D0=AD=D0=BB=D1=82=D0=B5=D1=85</span><o:p></o:p></p></div></div><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>&nbsp;<o:p><=
+/o:p></p><p>=D0=94=D0=BE=D0=B1=D1=80=D0=BE=D0=B3=D0=BE =
+=D0=B4=D0=BD=D1=8F!<o:p></o:p></p><p>=D0=9A=D0=BE=D0=BD=D1=82=D0=B0=D0=BA=
+=D1=82=D1=8B =D0=9A=D0=A2=D0=9F=D0=92-623 =D0=B1=D1=83=D0=B4=D1=83=D1=82 =
+=D0=B2 =D0=BD=D0=B0=D0=BB=D0=B8=D1=87=D0=B8=D0=B8 =
+=D0=BF=D1=80=D0=B8=D0=BC=D0=B5=D1=80=D0=BD=D0=BE =
+=D1=87=D0=B5=D1=80=D0=B5=D0=B7 2 =
+=D0=BD=D0=B5=D0=B4=D0=B5=D0=BB=D0=B8.<br>=D0=92=D1=81=D0=B5 =
+=D0=BE=D1=81=D1=82=D0=B0=D0=BB=D1=8C=D0=BD=D0=BE=D0=B5 =D0=B2 =
+=D0=BD=D0=B0=D0=BB=D0=B8=D1=87=D0=B8=D0=B8.<br>=D0=9A=D0=BE=D0=BD=D1=82=D0=
+=B0=D0=BA=D1=82=D0=BE=D1=80=D1=8B =D0=B8 =
+=D0=B3=D0=B8=D0=B1=D0=BA=D0=B8=D0=B5 =
+=D1=81=D0=BE=D0=B5=D0=B4=D0=B8=D0=BD=D0=B5=D0=BD=D0=B8=D1=8F =
+=D0=BF=D0=BE=D0=B4=D0=BB=D0=B5=D0=B6=D0=B0=D1=82 =
+=D0=BC=D0=B0=D1=80=D0=BA=D0=B8=D1=80=D0=BE=D0=B2=D0=BA=D0=B5 =
+=D0=A7=D0=97.<o:p></o:p></p><p>=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE=
+!<o:p></o:p></p><div><table class=3DMsoNormalTable border=3D0 =
+cellspacing=3D0 cellpadding=3D0 style=3D'max-width:375.0pt'><tr><td =
+style=3D'border:solid #E2E8F0 1.0pt;background:#FEFEFE;padding:9.0pt =
+10.5pt 9.0pt 10.5pt;border-radius:16px;box-shadow:0 2px 8px =
+rgba(0,0,0,0.03)'><div style=3D'margin-bottom:4.5pt'><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><b><span =
+style=3D'font-family:"Segoe UI =
+Emoji",sans-serif;color:#0B3B5F'>=E2=9A=A1</span></b><b><span =
+style=3D'font-family:"Segoe UI",sans-serif;color:#0B3B5F'> =
+=D0=AD=D0=BD=D0=B5=D1=80=D0=B3=D0=BE=D0=A2=D0=B5=D1=85=D0=9A=D0=BE=D0=BC=D0=
+=BF=D0=BB=D0=B5=D0=BA=D1=82</span></b><span style=3D'font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> </span><span =
+style=3D'font-size:8.5pt;font-family:"Segoe =
+UI",sans-serif;color:#6C86A3'>=D0=BF=D1=80=D0=BE=D0=BC=D1=8B=D1=88=D0=BB=D0=
+=B5=D0=BD=D0=BD=D1=8B=D0=B5 =
+=D0=BA=D0=BE=D0=BC=D0=BF=D0=BE=D0=BD=D0=B5=D0=BD=D1=82=D1=8B</span><span =
+style=3D'font-family:"Segoe UI",sans-serif;color:#1F2D3D'> =
+</span><o:p></o:p></p></div><div style=3D'margin-bottom:6.0pt'><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:9.0pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#1F2D3D;background:#EFF3F8'>&#127760;</span><span=
+ style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D;background:#EFF3F8'> <a =
+href=3D"https://energotk.ru" target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>energotk.ru</span></a> =
+</span><o:p></o:p></p></div><div style=3D'border:none;border-left:solid =
+#FF8C42 1.5pt;padding:0cm 0cm 0cm 8.0pt;margin-bottom:6.0pt'><div =
+style=3D'margin-bottom:3.0pt'><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:8.5pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#4A627A;text-transform:uppercase;letter-spacing:.=
+4pt'>=E2=9A=99=EF=B8=8F</span><span =
+style=3D'font-size:8.5pt;font-family:"Segoe =
+UI",sans-serif;color:#4A627A;text-transform:uppercase;letter-spacing:.4pt=
+'> =
+=D0=9F=D1=80=D0=BE=D0=B4=D1=83=D0=BA=D1=86=D0=B8=D1=8F</span><o:p></o:p><=
+/p></div><div><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'><a =
+href=3D"https://energotk.ru/actionviewdynamicpage/1a/" =
+target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>=D0=A2=D0=BE=D1=80=D0=BC=D0=BE=
+=D0=B7=D0=B0 =D0=A2=D0=9A=D0=93</span></a> </span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#B9C6D4'>=E2=80=A2</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <a =
+href=3D"https://energotk.ru/actionviewdynamicpage/puskateli-elektromagnit=
+nye/" target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>=D0=9F=D1=83=D1=81=D0=BA=D0=B0=
+=D1=82=D0=B5=D0=BB=D0=B8</span></a> </span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#B9C6D4'>=E2=80=A2</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <a =
+href=3D"https://energotk.ru/actionviewdynamicpage/5a/vikl-ku/" =
+target=3D"_blank"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>=D0=9A=D0=BE=D0=BD=D0=B5=D1=87=
+=D0=BD=D1=8B=D0=B5 =
+=D0=B2=D1=8B=D0=BA=D0=BB=D1=8E=D1=87=D0=B0=D1=82=D0=B5=D0=BB=D0=B8</span>=
+</a> </span><span style=3D'font-size:8.5pt;font-family:"Segoe =
+UI",sans-serif;color:#64748B;background:#F4F7FB'>+ =
+=D0=BC=D0=BD=D0=BE=D0=B3=D0=BE=D0=B5 =
+=D0=B4=D1=80=D1=83=D0=B3=D0=BE=D0=B5</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> </span><o:p></o:p></p></div></div><div =
+style=3D'margin-top:4.5pt;margin-bottom:6.0pt'><div class=3DMsoNormal =
+align=3Dcenter style=3D'text-align:center'><span =
+style=3D'font-family:"Segoe UI",sans-serif;color:#1F2D3D'><hr size=3D1 =
+width=3D"100%" align=3Dcenter></span></div></div><div><div><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><b><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1E3B4F'>=D0=92=D0=B0=D1=88 =
+=D0=BC=D0=B5=D0=BD=D0=B5=D0=B4=D0=B6=D0=B5=D1=80</span></b><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> </span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#0B3B5F'>=D0=A8=D0=B5=D0=B2=D1=87=D0=B5=D0=BD=D0=BA=D0=
+=BE =D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> </span><o:p></o:p></p></div><div><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:9.0pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#1F2D3D'>&#128222;</span><span =
+style=3D'font-size:9.0pt;font-family:"Segoe =
+UI",sans-serif;color:#1F2D3D'> <a href=3D"tel:+79511106839"><span =
+style=3D'color:#1E6F9F;text-decoration:none'>+7 951 110 68 39</span></a> =
+</span><o:p></o:p></p></div></div><div =
+style=3D'border:none;border-top:solid #EDF2F7 1.0pt;padding:5.0pt 0cm =
+0cm 0cm;margin-top:6.0pt'><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'font-size:7.0pt;font-family:"Segoe UI =
+Emoji",sans-serif;color:#94A9C2'>=E2=9A=A1</span><span =
+style=3D'font-size:7.0pt;font-family:"Segoe =
+UI",sans-serif;color:#94A9C2'> =D0=AD=D0=A2=D0=9A =E2=80=94 =
+=D0=BD=D0=B0=D0=B4=D1=91=D0=B6=D0=BD=D0=BE=D1=81=D1=82=D1=8C =D0=B8 =
+=D1=81=D0=B5=D1=80=D0=B2=D0=B8=D1=81 =
+</span><o:p></o:p></p></div></td></tr></table></div><div><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>26.11.2026 =
+13:40, =D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9 (=D0=9E=D0=9E=D0=9E =
+&quot;=D0=AD=D0=BB=D1=82=D0=B5=D1=85&quot;) =
+=D0=BF=D0=B8=D1=88=D0=B5=D1=82:<o:p></o:p></p></div><blockquote =
+style=3D'margin-top:5.0pt;margin-bottom:5.0pt'><div><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>&nbsp;<o:p><=
+/o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=94=D0=BE=
+=D0=B1=D1=80=D1=8B=D0=B9 =D0=B4=D0=B5=D0=BD=D1=8C, =
+=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80!<o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>&nbsp;<o:p><=
+/o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=9F=D1=80=
+=D0=BE=D1=88=D1=83 =D0=92=D0=B0=D1=81 =
+=D0=B2=D1=8B=D1=81=D1=82=D0=B0=D0=B2=D0=B8=D1=82=D1=8C =
+=D1=81=D1=87=D0=B5=D1=82 =D0=BD=D0=B0 <o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=92=D0=A3=
+-<span lang=3DEN-US>150</span>=D0=9C =D0=A32 =D0=B2 =
+=D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 <span =
+lang=3DEN-US>1</span> =D1=88=D1=82.<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=92=D0=A3=
+-250=D0=9C =D0=A32 =D0=B2 =
+=D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 2 =
+=D1=88=D1=82.<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=9A=D0=A3=
+-701 =D0=A32 =D0=B2 =
+=D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 2 =
+=D1=88=D1=82.<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=9A=D0=BE=
+=D0=BD=D1=82=D0=B0=D0=BA=D1=82 =
+=D0=BD=D0=B5=D0=BF=D0=BE=D0=B4=D0=B2=D0=B8=D0=B6=D0=BD=D1=8B=D0=B9 =
+=D0=9A=D0=A2=D0=9F=D0=92-623-=D0=A33 =D0=BA =D0=9A=D0=A2=D0=9F=D0=92-623 =
+=D0=B2 =D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 200 =
+=D1=88=D1=82.<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=A1=D0=BE=
+=D0=B5=D0=B4=D0=B8=D0=BD=D0=B8=D1=82=D0=B5=D0=BB=D1=8C =D0=93=D0=A1-039 =
+=D0=BA =D0=9A=D0=A2=D0=9F=D0=92-623 =D0=B2 =
+=D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 23 =
+=D1=88=D1=82.<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=9A=D0=BE=
+=D0=BD=D1=82=D0=B0=D0=BA=D1=82=D0=BE=D1=80 =D0=9A=D0=A2-6023=D0=91 =
+=D0=A3=D0=A5=D0=9B3 =D0=90=D0=A1380=D0=92 160=D0=90(2) =D0=B2 =
+=D0=BA=D0=BE=D0=BB=D0=B8=D1=87=D0=B5=D1=81=D1=82=D0=B2=D0=B5 2 =
+=D1=88=D1=82.<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>&nbsp;<o:p><=
+/o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>=D0=97=D0=B0=
+=D1=80=D0=B0=D0=BD=D0=B5=D0=B5 =
+=D0=B1=D0=BB=D0=B0=D0=B3=D0=BE=D0=B4=D0=B0=D1=80=D1=8E<o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>&nbsp;<o:p><=
+/o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><i><span =
+style=3D'color:#003600'>=D0=A1 =
+=D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC,</span></i><o:p></=
+o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><span =
+style=3D'color:black'>&nbsp;<br><img border=3D0 width=3D469 height=3D79 =
+style=3D'width:4.8854in;height:.8229in' =
+id=3D"=D0=A0=D0=B8=D1=81=D1=83=D0=BD=D0=BE=D0=BA_x0020_1743284270" =
+src=3D"cid:image001.jpg@01DD7E64.2DBB1E50"><br>&nbsp;<br></span><i><span =
+style=3D'color:#003600'>=D0=97=D1=83=D1=85=D0=BC=D0=B0=D0=BD =
+=D0=A1=D0=B5=D1=80=D0=B3=D0=B5=D0=B9 =
+=D0=91=D0=BE=D1=80=D0=B8=D1=81=D0=BE=D0=B2=D0=B8=D1=87</span></i><o:p></o=
+:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;margin-bottom:12.0pt'><i><span =
+style=3D'color:#003600'>=D0=9C=D0=B5=D0=BD=D0=B5=D0=B4=D0=B6=D0=B5=D1=80 =
+=D0=9E=D0=9E=D0=9E =
+=C2=AB=D0=AD=D0=BB=D1=82=D0=B5=D1=85=C2=BB</span></i><o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;margin-bottom:12.0pt'><span =
+style=3D'color:#003600'>=D0=A2=D0=B5=D0=BB.: +7 (8202) 49-02-79 =
+&nbsp;&nbsp;=D0=B4=D0=BE=D0=B1. 111<br>=D0=A4=D0=B0=D0=BA=D1=81: +7 =
+(8202) 49-02-79&nbsp; &nbsp;&nbsp;=D0=B4=D0=BE=D0=B1. =
+101<br>=D0=9C=D0=BE=D0=B1.: +7 (921) 0567-747<br></span><a =
+href=3D"mailto:mg111@eltrus.ru"><span =
+style=3D'color:#0070C0'>mg111@eltrus.ru</span></a><span =
+style=3D'color:#003600'>&nbsp; &nbsp;</span><a =
+href=3D"http://www.eltrus.ru/">www.eltrus.ru</a><span =
+style=3D'color:#003600'><br></span><span =
+style=3D'color:black'>&nbsp;</span><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'>&nbsp;<o:p><=
+/o:p></p></div></blockquote></div></blockquote></div></body></html>
+------=_NextPart_001_01E0_01DD7E64.2E8217D0--
+
+------=_NextPart_000_01DF_01DD7E64.2E7FA6D0
+Content-Type: image/jpeg;
+	name="image001.jpg"
+Content-Transfer-Encoding: base64
+Content-ID: <image001.jpg@01DD7E64.2DBB1E50>
+
+/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMg
+IyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCABPAdUDASIA
+AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
+AAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3
+ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWm
+p6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
+AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSEx
+BhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElK
+U1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3
+uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2Giiu
+c8d69eeG/DT32nRRy3HmpGodSwwepwKTdiW7K50RGagneOBd00iRj1dgv868F1Hxv41v4mklubyC
+ADnyIfKUD6gZ/WuaW8nup991PLM5P3pHLH9azdS3QxlXVrpH02MSDMZDj1U5pjLjqK8ItrMX8cbx
+XrWcyDHmK5XcOwOKvpJ4p09c2XiSSRR0Vp936NmsZ4ylCXLN2ZzvMKMXyzdmeykVGRXOeBPE1x4h
+06eLUQg1CzYLKU4Ein7rY7dCD9K6YiulNNXR2RkpK6IzSVDfX9rp0XmXk6Qqem48n6DvWBP470yN
+iIY7ib3ChR+tZzqwh8TMalenT0lI6WlBrkD8QbcH/jxlx/virlh440q8mWKRpLZ2OAZR8ufqOn41
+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
+
+------=_NextPart_000_01DF_01DD7E64.2E7FA6D0--
+

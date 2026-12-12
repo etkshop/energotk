@@ -1,0 +1,44 @@
+Return-Path: <serg@fprofil.ru>
+Delivered-To: sales@energotk.ru
+Received: from jino.ru
+	by srv52-mx-st.jino.ru with LMTP id eLuvJlyNCGs4BAAAJ95iew
+	for <sales@energotk.ru>; Thu, 26 Nov 2026 22:49:48 +0300
+Received: from forward105d.mail.yandex.net (forward105d.mail.yandex.net [51.250.60.165])
+	by jino.ru (Postfix) with ESMTPS id 3FB783C018E
+	for <sales@energotk.ru>; Thu, 26 Nov 2026 22:49:48 +0300 (MSK)
+Received: from mail-nwsmtp-smtp-production-main-93 (mail-nwsmtp-smtp-production-main-93.yp-c.yandex.net)
+	by forward105d.mail.yandex.net (postfix) with ESMTPS id 5629A100065
+	for <sales@energotk.ru>; Thu, 26 Nov 2026 22:50:28 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-93 with ESMTPSA id RooMrtQb6a60-fWTmz9VH;
+	Thu, 26 Nov 2026 22:50:28 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fprofil.ru; s=mail;
+	t=1795722628; bh=DO6LB8ZbqTjVgmY1KTSg3RIGllM0tZ594+lfWk4HOtI=;
+	h=Subject:From:To:Date:Message-ID;
+	b=FJN68vRPAlAS81NiGp3IZBoYS4uBLomZNQ5zuLoy6IXdcNa7X6k/vmP0LS5LMwbI8
+	 FJ6yva3yHKOGT7JMnABrb6AxnJg57OZZcYi9v4QpqTYJqy/tUxHdqcOMI1ToRx0KvA
+	 fEgMogaUse50D01LGHJ1VLWBmjeuUT0r3hL0JSCs=
+Authentication-Results: mail-nwsmtp-smtp-production-main-93; dkim=pass header.i=@fprofil.ru
+Message-ID: <6de77ccc-5233-4349-8afc-757d8a59d6b5@fprofil.ru>
+Date: Thu, 26 Nov 2026 22:50:27 +0300
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: ru
+To: =?UTF-8?B?0KjQtdCy0YfQtdC90LrQviDQkNC70LXQutGB0LDQvdC00YA=?=
+ <sales@energotk.ru>
+From: =?UTF-8?B?0KHQtdGA0LPQtdC5INCg0LDRh9C40YXQuNC9?= <serg@fprofil.ru>
+Subject: =?UTF-8?B?0LfQsNC/0YDQvtGBINCt0JLQo9CRLTIsMA==?=
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+Александр, добрый день!
+Пожалуйста, подскажите цену и срок поставки.
+
+Электроконвектор ЭВУБ-2,0 (2,0 кВт/220В т/регулятор, IP20) УТ-00000769 - 
+5 шт.
+
+-- 
+С уважением, Рачихин Сергей
+ООО "Финанспрофиль"
++79214136121
+

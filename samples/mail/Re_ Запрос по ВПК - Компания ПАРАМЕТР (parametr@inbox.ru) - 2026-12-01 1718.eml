@@ -1,0 +1,715 @@
+Return-Path: <parametr@inbox.ru>
+Delivered-To: sales@energotk.ru
+Received: from jino.ru
+	by srv52-mx-st.jino.ru with LMTP id EDZkI/q6Dmv+jAAAJ95iew
+	for <sales@energotk.ru>; Tue, 01 Dec 2026 15:18:02 +0300
+Received: from send196.i.mail.ru (send196.i.mail.ru [95.163.59.35])
+	by jino.ru (Postfix) with ESMTPS id 242C93C0EBD
+	for <sales@energotk.ru>; Tue,  1 Dec 2026 15:18:02 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=inbox.ru;
+	s=mail4; h=Content-Type:MIME-Version:References:In-Reply-To:Subject:To:
+	Message-ID:From:Date:From:Sender:Reply-To:To:Cc:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
+	X-Cloud-Ids:Disposition-Notification-To;
+	bh=+0KU6XCyFmzW2ruNLYcqM2hHYBCFlJIC22/zNp2vE64=; t=1796127522; x=1796217522; 
+	b=PSaXzYAf9cFRXn43PhUc2teCI8z9k7l1Ze/T8aS3+X8BVYJ93VDzSkBW/sYo33RvI3EZ3ykNUkA
+	EaD67EhNq+mJQuw1sE2f6eFvRan5l1u1BRMJuv8XZ/zMwMz5By1on5/QUQ8+OtjIv4Nuo0SERrnvc
+	qG2CXxYC5E4J/zIn7Azoz0F5AYbNjEX071zMpYT6dfOdNbFbKo1zpKErekOi17HswFeDF4O48s43X
+	SJAOXskKYEB2UXTqhOdnKUWgW1tNpS9tJOkfmhfjbPtSpAPosJavx163Fvhnv729w4RTSLQjuN0EE
+	OXmFQRXgUtMhm1IvyekTdJV5BrP8k7TZiUNA==;
+Received: by exim-smtp-558c69478d-d7gtq with esmtpa (envelope-from <parametr@inbox.ru>)
+	id 1xYMoj-000000000Jc-0WY0
+	for sales@energotk.ru; Tue, 01 Dec 2026 15:18:41 +0300
+Date: Tue, 1 Dec 2026 15:18:40 +0300
+From: =?utf-8?B?0JrQvtC80L/QsNC90LjRjyDQn9CQ0KDQkNCc0JXQotCg?= <parametr@inbox.ru>
+Message-ID: <62959866.20261201151840@inbox.ru>
+To: =?utf-8?B?0KjQtdCy0YfQtdC90LrQviDQkNC70LXQutGB0LDQvdC00YA=?= <sales@energotk.ru>
+Subject: =?utf-8?B?UmU6INCX0LDQv9GA0L7RgSDQv9C+INCS0J/Qmg==?=
+In-Reply-To: <d0e486ce-eeb8-44ec-9f07-1e151b219ee1@energotk.ru>
+References: <8510313858.20261127121013@inbox.ru> <d0e486ce-eeb8-44ec-9f07-1e151b219ee1@energotk.ru>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="----------09706016F1973CDA6"
+Authentication-Results: exim-smtp-558c69478d-d7gtq; auth=pass smtp.auth=parametr@inbox.ru smtp.mailfrom=parametr@inbox.ru
+X-Mailru-Src: smtp
+X-4EC0790: 10
+X-7564579A: B8F34718100C35BD
+X-77F55803: 4F1203BC0FB41BD9D70A5F1A44F40AC4984B02CC9DA0F8A0E2091737D616347F182A05F538085040CA2C127B7987984D3DE06ABAFEAF67054BAA2410BB67FEECA1D698BD88E6268AB29C363144AC6B32
+X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE7BC08626EA5717D14EA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637593A495287F97D338638F802B75D45FF914D58D5BE9E6BC1A93B80C6DEB9DEE97C6FB206A91F05B2A5A54F2CD2E664182E070BE324C7D3C48B6B304C0A4094F9BB0A4F435E46E6718B35066C979671628AA50765F790063783E00425F71A4181389733CBF5DBD5E9D5E8D9A59859A8B64854413538E1713FCC7F00164DA146DA6F5DAA56C3B73B237318B6A418E8EAB8090A508E0FED6299176DF2183F8FC7C098F20EE13D97131ECD04E86FAF290E2DB606B96278B59C421DD303D21008E29813377AFFFEAFD269A417C69337E82CC2E827F84554CEF50127C277FBC8AE2E8BA83251EDC214901ED5E8D9A59859A8B6B1CFA6D474D4A6A4089D37D7C0E48F6C5571747095F342E88FB05168BE4CE3AF
+X-C1DE0DAB: 0D63561A33F958A500A3BC9614043E585002B1117B3ED69638EF1B16FDEB2CAC4869453249F34FA4823CB91A9FED034534781492E4B8EEAD9F68E8F4EDE74A9DBDAD6C7F3747799A
+X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34CAB70F9BE574AE9C625B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659190E081ADB95D91077CCFB289ECF0061712B635F08854EE8AEAA282871DE5DBDBA63B87E8B691CDCB8341EE9D5BE9A0A895E5D99B85303FD6E77371ED9B9E810BCB36ADDEBF2D94F52EE4E5D9E54FDA44C41F94D744909CE565204C42CD7A80D463438871166F6D58815B87D7EC76CB9
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWFb8YtVf+F3xe+eya20PhEY=
+X-Mailru-Sender: B688B8B2DEFA0221A563B82A5A9DFC9DA931860C3682220CB951B70A5BD4BD8EEB3BA1C8E13E36993CD95BDAFD65CBB21BED5F2CC99215A03DDE9B364B0DF289FF2332F4F063390A1BE96DBAF4D557C50D4ABDE8C577C2ED
+X-Mras: Ok
+
+------------09706016F1973CDA6
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+=D0=97=D0=B4=D1=80=D0=B0=D0=B2=D1=81=D1=82=D0=B2=D1=83=D0=B9=D1=82=D0=B5.
+=C2=A0
+=D0=A1=D0=B4=D0=B5=D0=BB=D0=B0=D0=B9=D1=82=D0=B5 =D0=BF=D0=BE=D0=B6=D0=B0=
+=D0=BB=D1=83=D0=B9=D1=81=D1=82=D0=B0 =D1=81=D1=87=D0=B5=D1=82 =D0=BD=D0=B0 =
+=D0=98=D0=9F =D0=97=D0=BE=D0=BB=D0=BE=D1=82=D0=B0=D1=80=D0=B5=D0=B2:
+=C2=A0
+- =D0=92=D0=9F=D0=9A-2112=C2=A0 =D1=85=C2=A0 65=D1=88=D1=82.
+=C2=A0
+=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE.
+
+
+=C2=A0
+----------------------------------------------------------------------------
+=D0=A1 =D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC, =D0=9A=D0=BE=
+=D0=BC=D0=BF=D0=B0=D0=BD=D0=B8=D1=8F =D0=9F=D0=90=D0=A0=D0=90=D0=9C=D0=95=
+=D0=A2=D0=A0, =D0=B3. =D0=A1=D0=B0=D0=BD=D0=BA=D1=82-=D0=9F=D0=B5=D1=82=D0=
+=B5=D1=80=D0=B1=D1=83=D1=80=D0=B3
+=D0=98=D0=9F =D0=97=D0=BE=D0=BB=D0=BE=D1=82=D0=B0=D1=80=D0=B5=D0=B2 =D0=AE=
+=D1=80=D0=B8=D0=B9 =D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80=
+=D0=BE=D0=B2=D0=B8=D1=87, =D0=98=D0=9D=D0=9D 782704403151
+=C2=A0
+=D0=AD=D0=94=D0=9E: 2AE54B5F2E5-B1E6-4C61-924C-71930BB99DAF
+=C2=A0
++7 (995) 605-5-605, +7 (921) 955-0-439 (Max / WhatsApp)
+=C2=A0www.SpbPostavka.ru=C2=A0=C2=A0 =C2=A0www.SpbMufta.ru
+---------------------------------------------------------------------------=
+-=C2=A0=C2=A0
+=C2=A0
+=C2=A0
+
+=C2=A0
+=C2=A0
+=D0=92=D1=8B =D0=BF=D0=B8=D1=81=D0=B0=D0=BB=D0=B8 27 =D0=BD=D0=BE=D1=8F=D0=
+=B1=D1=80=D1=8F 2026 =D0=B3., 12:19:49:
+
+
+> =D0=94=D0=BE=D0=B1=D1=80=D0=BE=D0=B3=D0=BE =D0=B4=D0=BD=D1=8F!
+> =D0=9F=D0=BE 520=D1=80\=D1=88=D1=82 =D1=81 =D0=9D=D0=94=D0=A1.
+> =D0=92 =D0=BD=D0=B0=D0=BB=D0=B8=D1=87=D0=B8=D0=B8.
+> =D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE!
+> =E2=9A=A1 =D0=AD=D0=BD=D0=B5=D1=80=D0=B3=D0=BE=D0=A2=D0=B5=D1=85=D0=9A=D0=
+=BE=D0=BC=D0=BF=D0=BB=D0=B5=D0=BA=D1=82 =D0=BF=D1=80=D0=BE=D0=BC=D1=8B=D1=
+=88=D0=BB=D0=B5=D0=BD=D0=BD=D1=8B=D0=B5 =D0=BA=D0=BE=D0=BC=D0=BF=D0=BE=D0=
+=BD=D0=B5=D0=BD=D1=82=D1=8B
+> =F0=9F=8C=90 energotk.ru
+> =E2=9A=99=EF=B8=8F =D0=9F=D1=80=D0=BE=D0=B4=D1=83=D0=BA=D1=86=D0=B8=D1=8F
+> =D0=A2=D0=BE=D1=80=D0=BC=D0=BE=D0=B7=D0=B0 =D0=A2=D0=9A=D0=93 =E2=80=A2 =
+=D0=9F=D1=83=D1=81=D0=BA=D0=B0=D1=82=D0=B5=D0=BB=D0=B8 =E2=80=A2 =D0=9A=D0=
+=BE=D0=BD=D0=B5=D1=87=D0=BD=D1=8B=D0=B5 =D0=B2=D1=8B=D0=BA=D0=BB=D1=8E=D1=
+=87=D0=B0=D1=82=D0=B5=D0=BB=D0=B8 + =D0=BC=D0=BD=D0=BE=D0=B3=D0=BE=D0=B5 =
+=D0=B4=D1=80=D1=83=D0=B3=D0=BE=D0=B5
+> =D0=92=D0=B0=D1=88 =D0=BC=D0=B5=D0=BD=D0=B5=D0=B4=D0=B6=D0=B5=D1=80 =D0=
+=A8=D0=B5=D0=B2=D1=87=D0=B5=D0=BD=D0=BA=D0=BE =D0=90=D0=BB=D0=B5=D0=BA=D1=
+=81=D0=B0=D0=BD=D0=B4=D1=80
+> =F0=9F=93=9E +7 951 110
+> 68 39
+> =E2=9A=A1 =D0=AD=D0=A2=D0=9A =E2=80=94 =D0=BD=D0=B0=D0=B4=D1=91=D0=B6=D0=
+=BD=D0=BE=D1=81=D1=82=D1=8C =D0=B8 =D1=81=D0=B5=D1=80=D0=B2=D0=B8=D1=81
+> 27.11.2026 14:10, =D0=9A=D0=BE=D0=BC=D0=BF=D0=B0=D0=BD=D0=B8=D1=8F =D0=9F=
+=D0=90=D0=A0=D0=90=D0=9C=D0=95=D0=A2=D0=A0 =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+>> =D0=97=D0=B4=D1=80=D0=B0=D0=B2=D1=81=D1=82=D0=B2=D1=83=D0=B9=D1=82=D0=B5.
+
+>> =D0=9F=D0=BE=D0=B4=D1=81=D0=BA=D0=B0=D0=B6=D0=B8=D1=82=D0=B5 =D0=BF=D0=
+=BE =D1=86=D0=B5=D0=BD=D0=B5 =D0=B8 =D0=BD=D0=B0=D0=BB=D0=B8=D1=87=D0=B8=D1=
+=8E:
+>> =C2=A0
+>> - =D0=92=D0=9F=D0=9A-2112=C2=A0 =D1=85=C2=A0 65=D1=88=D1=82
+>> =C2=A0
+>> =D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE.
+
+
+
+>> ------------------------------------------------------------------------=
+----
+>> =D0=A1 =D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC, =D0=9A=D0=
+=BE=D0=BC=D0=BF=D0=B0=D0=BD=D0=B8=D1=8F =D0=9F=D0=90=D0=A0=D0=90=D0=9C=D0=
+=95=D0=A2=D0=A0, =D0=B3. =D0=A1=D0=B0=D0=BD=D0=BA=D1=82-=D0=9F=D0=B5=D1=82=
+=D0=B5=D1=80=D0=B1=D1=83=D1=80=D0=B3
+>> =D0=98=D0=9F =D0=97=D0=BE=D0=BB=D0=BE=D1=82=D0=B0=D1=80=D0=B5=D0=B2 =D0=
+=AE=D1=80=D0=B8=D0=B9 =D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=
+=80=D0=BE=D0=B2=D0=B8=D1=87, =D0=98=D0=9D=D0=9D 782704403151
+>> =C2=A0
+>> =D0=AD=D0=94=D0=9E: 2AE54B5F2E5-B1E6-4C61-924C-71930BB99DAF
+>> =C2=A0
+>> +7 (995) 605-5-605, +7 (921) 955-0-439 (Max / WhatsApp)
+>> =C2=A0 www.SpbPostavka.ru=C2=A0=C2=A0 =C2=A0www.SpbMufta.ru
+>> ------------------------------------------------------------------------=
+----=C2=A0
+>> =C2=A0=C2=A0=C2=A0
+=C2=A0
+------------09706016F1973CDA6
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head>
+
+                                                                           =
+                            =20
+   =20
+          <style type=3D"text/css" data-title=3D"rt_noDelete">
+    blockquote.rt {
+    margin: 0 0 15px;
+    border-left: 4px solid #81c784;
+    padding: 0 0 0 12px;
+    display: block;
+    }
+    p { margin: 0 0 0 0 }
+.email-signature {font-family:"Calibri"; font-size: 9pt; font-style: italic=
+; font-weight: normal; text-decoration: none; }
+    </style></head><body>
+<span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><=
+span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><s=
+pan style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New =
+Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'T=
+imes New Roman';font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><spa=
+n style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tah=
+oma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"color: =
+#000000">=D0=97=D0=B4=D1=80=D0=B0=D0=B2=D1=81=D1=82=D0=B2=D1=83=D0=B9=D1=82=
+=D0=B5.</span></span></span></span></span></span></span></span></span></spa=
+n></span><p><span style=3D" font-family:'consolas'; font-size: 10pt; color:=
+ #0000ff;"><span style=3D" font-family:'consolas'; font-size: 10pt; color: =
+#0000ff;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:=
+ 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"fo=
+nt-family:'Times New Roman';font-size:11pt;"><span style=3D"font-family: 'T=
+ahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-=
+family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span styl=
+e=3D"color: #000000">&nbsp;</span></span></span></span></span></span></span=
+></span></span></span></span></p><p><span style=3D" font-family:'consolas';=
+ font-size: 10pt; color: #0000ff;"><span style=3D" font-family:'consolas'; =
+font-size: 10pt; color: #0000ff;"><span style=3D"font-family: 'Tahoma'"><sp=
+an style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Ta=
+homa'"><span style=3D"font-family:'Times New Roman';font-size:11pt;"><span =
+style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roma=
+n'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Time=
+s New Roman'"><span style=3D"color: #000000">=D0=A1=D0=B4=D0=B5=D0=BB=D0=B0=
+=D0=B9=D1=82=D0=B5 =D0=BF=D0=BE=D0=B6=D0=B0=D0=BB=D1=83=D0=B9=D1=81=D1=82=
+=D0=B0 =D1=81=D1=87=D0=B5=D1=82 =D0=BD=D0=B0 =D0=98=D0=9F =D0=97=D0=BE=D0=
+=BB=D0=BE=D1=82=D0=B0=D1=80=D0=B5=D0=B2:</span></span></span></span></span>=
+</span></span></span></span></span></span></p><p><span style=3D" font-famil=
+y:'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D" font-family=
+:'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D"font-family: =
+'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"fon=
+t-family: 'Tahoma'"><span style=3D"font-family:'Times New Roman';font-size:=
+11pt;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'T=
+imes New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-=
+family: 'Times New Roman'"><span style=3D"color: #000000">&nbsp;</span></sp=
+an></span></span></span></span></span></span></span></span></span></p><p><s=
+pan style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><sp=
+an style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Ro=
+man'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'Tim=
+es New Roman';font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><span =
+style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahom=
+a'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"color: #0=
+00000">- =D0=92=D0=9F=D0=9A-2112&nbsp; =D1=85&nbsp; 65=D1=88=D1=82.</span><=
+/span></span></span></span></span></span></span></span></span></span></p><p=
+><span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;">=
+<span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><=
+span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New=
+ Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'=
+Times New Roman';font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><sp=
+an style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Ta=
+homa'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"color:=
+ #000000">&nbsp;</span></span></span></span></span></span></span></span></s=
+pan></span></span></p><p><span style=3D" font-family:'consolas'; font-size:=
+ 10pt; color: #0000ff;"><span style=3D" font-family:'consolas'; font-size: =
+10pt; color: #0000ff;"><span style=3D"font-family: 'Tahoma'"><span style=3D=
+"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><spa=
+n style=3D"font-family:'Times New Roman';font-size:11pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'"><span style=3D"color: #000000">=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=
+=BE.</span></span></span></span></span></span></span></span></span></span><=
+/span><span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000=
+ff;"><span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000f=
+f;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Time=
+s New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-fam=
+ily:'Times New Roman';font-size:11pt;"><span style=3D"font-family: 'Tahoma'=
+"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-family=
+: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"c=
+olor: #000000"><br/></span></span></span></span></span></span></span></span=
+></span></span></span><span style=3D" font-family:'consolas'; font-size: 10=
+pt; color: #0000ff;"><span style=3D" font-family:'consolas'; font-size: 10p=
+t; color: #0000ff;"><span style=3D"font-family: 'Tahoma'"><span style=3D"fo=
+nt-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span s=
+tyle=3D"font-family:'Times New Roman';font-size:11pt;"><span style=3D"font-=
+family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span styl=
+e=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'">=
+<span style=3D"color: #000000"></span></span></span></span></span></span></=
+span></span></span></span></span><span style=3D" font-family:'consolas'; fo=
+nt-size: 10pt; color: #0000ff;"><span style=3D" font-family:'consolas'; fon=
+t-size: 10pt; color: #0000ff;"><span style=3D"font-family: 'Tahoma'"><span =
+style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahom=
+a'"><span style=3D"font-family:'Times New Roman';font-size:11pt;"><span sty=
+le=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"=
+><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times N=
+ew Roman'"><span style=3D"color: #000000"><br/></span></span></span></span>=
+</span></span></span></span></span></span></span><span style=3D" font-famil=
+y:'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D" font-family=
+:'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D"font-family: =
+'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"fon=
+t-family: 'Tahoma'"><span style=3D"font-family:'Times New Roman';font-size:=
+11pt;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'T=
+imes New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-=
+family: 'Times New Roman'"><span style=3D"color: #000000"><br/></span></spa=
+n></span></span></span></span></span></span></span></span></span><span styl=
+e=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><span style=
+=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><span style=
+=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><=
+span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'Times New =
+Roman';font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><span style=
+=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><=
+span style=3D"font-family: 'Times New Roman'"><span style=3D"color: #000000=
+"><i>&nbsp;</i></span></span></span></span></span></span></span></span></sp=
+an></span></span><span style=3D" font-family:'consolas'; font-size: 10pt; c=
+olor: #0000ff;"></span></p><p><span style=3D" font-family:'consolas'; font-=
+size: 10pt; color: #0000ff;"><span style=3D"font-family: 'Tahoma'"><span st=
+yle=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'=
+"><span style=3D"font-family:'Times New Roman';font-size:11pt;"><span style=
+=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><=
+span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New=
+ Roman'"><span style=3D"color: #000000"><span style=3D" font-family:'consol=
+as'; font-size: 10pt; color: #0000ff;"><span style=3D"font-family: 'Tahoma'=
+"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-family=
+: 'Tahoma'"><span style=3D"font-family:'Times New Roman';font-size:11pt;"><=
+span style=3D"font-family:calibri;"><span style=3D"font-family: 'Tahoma'"><=
+span style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: '=
+Tahoma'"><span style=3D"font-family:'Times New Roman';"><span style=3D"colo=
+r: #000000;font-size:10pt;"><i><span style=3D"font-family:'Times New Roman'=
+;">-----------</span></i><i><span style=3D"font-family:'Times New Roman';">=
+-----------------------------------------------------------------</span></i=
+></span></span></span></span></span></span></span></span></span></span></sp=
+an></span></span></span></span></span></span></span></span></span></span><s=
+pan style=3D"font-family:consolas;color: #0000ff;font-size:10pt;"><span sty=
+le=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"=
+><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'Times Ne=
+w Roman';"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family=
+: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"f=
+ont-family: 'Times New Roman'"><span style=3D"color: #000000"><br/></span><=
+/span></span></span></span></span></span></span></span></span><span style=
+=3D"font-family:consolas;color: #0000ff;font-size:10pt;"><span style=3D"col=
+or: #969696;"><i><span style=3D"font-family: 'Tahoma'"><span style=3D"font-=
+family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span styl=
+e=3D"font-family: 'Times New Roman'"><span style=3D"color: #000000"><span s=
+tyle=3D"color: #808080"><span style=3D"color: #333333"><span style=3D"color=
+: #808080"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family=
+: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"f=
+ont-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span =
+style=3D"font-family: 'Times New Roman'">=D0=A1 =D1=83=D0=B2=D0=B0=D0=B6=D0=
+=B5=D0=BD=D0=B8=D0=B5=D0=BC, =D0=9A=D0=BE=D0=BC=D0=BF=D0=B0=D0=BD=D0=B8=D1=
+=8F =D0=9F=D0=90=D0=A0=D0=90=D0=9C=D0=95=D0=A2=D0=A0, =D0=B3. =D0=A1=D0=B0=
+=D0=BD=D0=BA=D1=82-=D0=9F=D0=B5=D1=82=D0=B5=D1=80=D0=B1=D1=83=D1=80=D0=B3<b=
+r/>=D0=98=D0=9F =D0=97=D0=BE=D0=BB=D0=BE=D1=82=D0=B0=D1=80=D0=B5=D0=B2 =D0=
+=AE=D1=80=D0=B8=D0=B9 =D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=
+=80=D0=BE=D0=B2=D0=B8=D1=87, =D0=98=D0=9D=D0=9D 782704403151</span></span><=
+/span></span></span></span></span></span></span></span><span style=3D"font-=
+family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span styl=
+e=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'">=
+<br/><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Tim=
+es New Roman'">&nbsp;<br/></span></span></span></span></span></span><span s=
+tyle=3D"color: #339966"><span style=3D"font-family:'Times New Roman';">=D0=
+=AD=D0=94=D0=9E: 2AE54B5F2E5-B1E6-4C61-924C-71930BB99DAF</span></span></spa=
+n></span></span></span></i></span></span><span style=3D" font-family:'conso=
+las'; font-size: 10pt; color: #0000ff;"></span></p><span style=3D" font-fam=
+ily:'consolas'; font-size: 10pt; color: #0000ff;"><p style=3D"font-size:10p=
+t;"><span style=3D"font-family:calibri;"><span style=3D"color: #969696;"><i=
+><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'Times Ne=
+w Roman';">&nbsp;</span></span></i></span></span><span style=3D"font-family=
+:calibri;"><span style=3D"color: #969696;"><i><span style=3D"font-family: '=
+Tahoma'"><span style=3D"font-family: 'Times New Roman'"><br/></span></span>=
+</i></span></span></p></span><span style=3D" font-family:'consolas'; font-s=
+ize: 10pt; color: #0000ff;"><span style=3D" font-family:'consolas'; font-si=
+ze: 10pt; color: #0000ff;"><p></p></span></span><span style=3D" font-family=
+:'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D"font-family:c=
+onsolas;color: #0000ff;font-size:10pt;"><p style=3D""><span style=3D"font-f=
+amily:calibri;"><span style=3D"color: #808080;"><i><span style=3D"font-fami=
+ly: 'Tahoma'"><span style=3D"font-family:'Times New Roman';"><span style=3D=
+"background-color: #ffffff;">+7 (995) 605-5-605, </span></span></span></i><=
+/span></span><span style=3D"font-family:calibri;"><span style=3D"color: #80=
+8080;"><i><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:=
+'Times New Roman';"><span style=3D"background-color: #ffffff;"><span style=
+=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'">+=
+7 (921) 955-0-439 (Max / WhatsApp)<br/>&nbsp;</span></span></span></span></=
+span></i></span></span><span style=3D"font-family: 'Times New Roman'"><br/>=
+</span></p></span></span><span style=3D" font-family:'consolas'; font-size:=
+ 10pt; color: #0000ff;"><span style=3D" font-family:'consolas'; font-size: =
+10pt; color: #0000ff;"><p style=3D"font-size:11pt;"><span style=3D"font-fam=
+ily:calibri;"><span style=3D"color: #969696;"><i><span style=3D"font-family=
+: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'">
+</span></span></i></span></span></p></span></span><span style=3D" font-fami=
+ly:'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D"font-family=
+:consolas;color: #0000ff;font-size:10pt;"><span style=3D"font-family:consol=
+as;color: #0000ff;"><a href=3D"http://www.SpbPostavka.ru" style=3D"font-fam=
+ily:calibri;font-style:Italic;"><span style=3D"font-family:'Times New Roman=
+';"><span style=3D"font-style:normal"><i><span style=3D"text-decoration:non=
+e"><u>www.SpbPostavka.ru</u></span></i></span></span></a></span><span style=
+=3D"font-family:consolas;color: #0000ff;"><span style=3D"font-family:'Times=
+ New Roman';"><i>&nbsp;</i></span></span><span style=3D"font-family:consola=
+s;color: #0000ff;"><span style=3D"font-family:'Times New Roman';"><i>&nbsp;=
+ </i></span></span><span style=3D"font-family:consolas;color: #0000ff;"><i>=
+<span style=3D"font-family:'Times New Roman';"><span style=3D"text-decorati=
+on:none">&nbsp;</span></span></i></span><span style=3D"font-family:consolas=
+;color: #0000ff;"><a href=3D"http://www.SpbMufta.ru" style=3D"font-family:c=
+alibri;font-style:Italic;"><span style=3D"font-family:'Times New Roman';"><=
+span style=3D"font-style:normal"><i><span style=3D"text-decoration:none"><u=
+>www.SpbMufta.ru</u></span></i></span></span></a></span><br/></span></span>=
+<span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><=
+span style=3D"font-family:consolas;color: #0000ff;font-size:10pt;"><span st=
+yle=3D"font-family:calibri;"><span style=3D"font-family: 'Tahoma'"><span st=
+yle=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'=
+"><span style=3D"font-family:'Times New Roman';"><span style=3D"color: #000=
+000"><i><span style=3D"font-family:consolas;color: #0000ff;"><span style=3D=
+"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'Times New Rom=
+an';"><span style=3D"font-family:calibri;"><span style=3D"font-family: 'Tah=
+oma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-fa=
+mily: 'Tahoma'"><span style=3D"font-family:'Times New Roman';"><span style=
+=3D"color: #000000"><i><span style=3D"font-family:'Times New Roman';">-----=
+------</span></i><i><span style=3D"font-family:'Times New Roman';">--------=
+---------------------------------------------------------</span></i></span>=
+</span></span></span></span></span></span></span></span></span></span><span=
+ style=3D"font-family:'Times New Roman';">&nbsp;</span></i></span></span></=
+span></span></span></span></span></span><span style=3D" font-family:'consol=
+as'; font-size: 10pt; color: #0000ff;"><span style=3D"font-family:consolas;=
+color: #0000ff;font-size:10pt;"><span style=3D"font-family:'Times New Roman=
+';"><i>&nbsp;</i></span></span></span><span style=3D" font-family:'consolas=
+'; font-size: 10pt; color: #0000ff;"><br/></span><span style=3D" font-famil=
+y:'consolas'; font-size: 10pt; color: #0000ff;"><i>&nbsp;</i></span><span s=
+tyle=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><br/></s=
+pan><span style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff=
+;"><i>&nbsp;</i></span><span style=3D" font-family:'consolas'; font-size: 1=
+0pt; color: #0000ff;"><hr style=3D"height: 2px; color : #000000;  backgroun=
+d-color : #000000; border-width : 0px;"/></span><span style=3D" font-family=
+:'consolas'; font-size: 10pt; color: #0000ff;"><br/></span><span style=3D" =
+font-family:'consolas'; font-size: 10pt; color: #0000ff;"><br/></span><span=
+ style=3D" font-family:'consolas'; font-size: 10pt; color: #0000ff;"><i>&nb=
+sp;</i></span><span style=3D" font-family:'consolas'; font-size: 10pt; colo=
+r: #0000ff;"><br/></span><span style=3D" font-family:'consolas'; font-size:=
+ 10pt; color: #0000ff;"><i>&nbsp;</i></span><p><span style=3D" font-family:=
+'consolas'; font-size: 10pt; color: #0000ff;"><span style=3D" font-size: 9p=
+t; color: #800000;">=D0=92=D1=8B =D0=BF=D0=B8=D1=81=D0=B0=D0=BB=D0=B8 27 =
+=D0=BD=D0=BE=D1=8F=D0=B1=D1=80=D1=8F 2026 =D0=B3., 12:19:49:<br/></span></s=
+pan></p><p><span style=3D" font-family:'consolas'; font-size: 10pt; color: =
+#0000ff;"><span style=3D" font-size: 9pt; color: #800000;">
+</span></span><span style=3D" font-family:'consolas'; font-size: 10pt; colo=
+r: #0000ff;"><span style=3D" font-size: 9pt; color: #800000;"><br/></span><=
+/span></p><span style=3D" font-family:'consolas'; font-size: 10pt; color: #=
+0000ff;"><span style=3D" font-size: 9pt; color: #800000;"><br/>
+<p></p><blockquote class=3D"rt">
+    <p>=D0=94=D0=BE=D0=B1=D1=80=D0=BE=D0=B3=D0=BE =D0=B4=D0=BD=D1=8F!</p>
+    <p>=D0=9F=D0=BE 520=D1=80\=D1=88=D1=82 =D1=81 =D0=9D=D0=94=D0=A1.<br/>
+      =D0=92 =D0=BD=D0=B0=D0=BB=D0=B8=D1=87=D0=B8=D0=B8.</p>
+    <p>=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE!</p>
+    <div class=3D"moz-signature">
+      <!-- =D0=A2=D0=B0=D0=B1=D0=BB=D0=B8=D1=86=D0=B0 =D0=BF=D0=BE=D0=B4=D0=
+=BF=D0=B8=D1=81=D0=B8 =D0=B1=D0=B5=D0=B7 =D1=86=D0=B5=D0=BD=D1=82=D1=80=D0=
+=B8=D1=80=D0=BE=D0=B2=D0=B0=D0=BD=D0=B8=D1=8F =E2=80=94 =D0=B2=D1=8B=D1=80=
+=D0=B0=D0=B2=D0=BD=D0=B8=D0=B2=D0=B0=D0=BD=D0=B8=D0=B5 =D0=BF=D0=BE =D0=BB=
+=D0=B5=D0=B2=D0=BE=D0=BC=D1=83 =D0=BA=D1=80=D0=B0=D1=8E -->
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"max-=
+width:500px; width:100%; font-family: 'Segoe UI', 'Arial', sans-serif; colo=
+r:#1f2d3d; text-align:left;" width=3D"100%">
+        <tbody>
+          <tr>
+            <td style=3D"padding:12px 14px 12px 14px; background-color:#fef=
+efe; border:1px solid #e2e8f0; border-radius:16px; box-shadow:0 2px 8px rgb=
+a(0,0,0,0.03);">
+              <!-- =D0=92=D0=B5=D1=80=D1=85=D0=BD=D1=8F=D1=8F =D1=81=D1=82=
+=D1=80=D0=BE=D0=BA=D0=B0: =D0=BD=D0=B0=D0=B7=D0=B2=D0=B0=D0=BD=D0=B8=D0=B5 =
+=D0=BA=D0=BE=D0=BC=D0=BF=D0=B0=D0=BD=D0=B8=D0=B8 + =D0=B8=D0=BA=D0=BE=D0=BD=
+=D0=BA=D0=B0 -->
+              <div style=3D"margin-bottom:6px;"> <span style=3D"font-size:1=
+6px; font-weight:700; color:#0b3b5f;">=E2=9A=A1
+                  =D0=AD=D0=BD=D0=B5=D1=80=D0=B3=D0=BE=D0=A2=D0=B5=D1=85=D0=
+=9A=D0=BE=D0=BC=D0=BF=D0=BB=D0=B5=D0=BA=D1=82</span> <span style=3D"font-si=
+ze:11px; color:#6c86a3; margin-left:8px;">=D0=BF=D1=80=D0=BE=D0=BC=D1=8B=D1=
+=88=D0=BB=D0=B5=D0=BD=D0=BD=D1=8B=D0=B5
+                  =D0=BA=D0=BE=D0=BC=D0=BF=D0=BE=D0=BD=D0=B5=D0=BD=D1=82=D1=
+=8B</span> </div>
+              <!-- =D0=A1=D1=81=D1=8B=D0=BB=D0=BA=D0=B0 =D0=BD=D0=B0 =D1=81=
+=D0=B0=D0=B9=D1=82 (=D0=BA=D0=BE=D0=BC=D0=BF=D0=B0=D0=BA=D1=82=D0=BD=D1=8B=
+=D0=B9 =D1=87=D0=B8=D0=BF) -->
+              <div style=3D"margin-bottom:8px;"> <span style=3D"display:inl=
+ine-block; background-color:#eff3f8; padding:3px 10px; border-radius:30px; =
+font-size:12px;">
+                  &#x01F310; <a href=3D"https://energotk.ru" rel=3D"noopene=
+r noreferrer" style=3D"color:#1e6f9f; text-decoration:none; font-weight:500=
+;" target=3D"_blank">energotk.ru</a>
+                </span> </div>
+              <!-- =D0=A1=D1=82=D1=80=D0=BE=D0=BA=D0=B0 =D1=81 =D0=BF=D1=80=
+=D0=BE=D0=B4=D1=83=D0=BA=D1=82=D0=B0=D0=BC=D0=B8: =D1=82=D1=80=D0=B8 =D1=81=
+=D1=81=D1=8B=D0=BB=D0=BA=D0=B8 + "=D0=B8 =D0=BC=D0=BD=D0=BE=D0=B3=D0=BE=D0=
+=B5 =D0=B4=D1=80=D1=83=D0=B3=D0=BE=D0=B5" -->
+              <div style=3D"margin-bottom:8px; border-left:2px solid #ff8c4=
+2; padding-left:10px;">
+                <div style=3D"font-size:11px; text-transform:uppercase; let=
+ter-spacing:0.5px; color:#4a627a; margin-bottom:4px;">=E2=9A=99=EF=B8=8F
+                  =D0=9F=D1=80=D0=BE=D0=B4=D1=83=D0=BA=D1=86=D0=B8=D1=8F</d=
+iv>
+                <div style=3D"font-size:12px; line-height:1.45;"> <a href=
+=3D"https://energotk.ru/actionviewdynamicpage/1a/" style=3D"color:#1e6f9f; =
+text-decoration:none;" target=3D"_blank">=D0=A2=D0=BE=D1=80=D0=BC=D0=BE=D0=
+=B7=D0=B0
+                    =D0=A2=D0=9A=D0=93</a> <span style=3D"margin:0 4px; col=
+or:#b9c6d4;">=E2=80=A2</span>
+                  <a href=3D"https://energotk.ru/actionviewdynamicpage/pusk=
+ateli-elektromagnitnye/" style=3D"color:#1e6f9f; text-decoration:none;" tar=
+get=3D"_blank">=D0=9F=D1=83=D1=81=D0=BA=D0=B0=D1=82=D0=B5=D0=BB=D0=B8</a>
+                  <span style=3D"margin:0 4px; color:#b9c6d4;">=E2=80=A2</s=
+pan> <a href=3D"https://energotk.ru/actionviewdynamicpage/5a/vikl-ku/" styl=
+e=3D"color:#1e6f9f; text-decoration:none;" target=3D"_blank">=D0=9A=D0=BE=
+=D0=BD=D0=B5=D1=87=D0=BD=D1=8B=D0=B5
+                    =D0=B2=D1=8B=D0=BA=D0=BB=D1=8E=D1=87=D0=B0=D1=82=D0=B5=
+=D0=BB=D0=B8</a> <span style=3D"margin-left:5px; font-size:11px; color:#647=
+48b; background:#f4f7fb; padding:1px 6px; border-radius:20px;">+
+                    =D0=BC=D0=BD=D0=BE=D0=B3=D0=BE=D0=B5 =D0=B4=D1=80=D1=83=
+=D0=B3=D0=BE=D0=B5</span> </div>
+              </div>
+              <!-- =D0=A0=D0=B0=D0=B7=D0=B4=D0=B5=D0=BB=D0=B8=D1=82=D0=B5=
+=D0=BB=D1=8C -->
+              <hr style=3D"border:0; height:1px; background:#e4eaf2; margin=
+:6px 0 8px 0;"/>
+              <!-- =D0=91=D0=BB=D0=BE=D0=BA =D0=BC=D0=B5=D0=BD=D0=B5=D0=B4=
+=D0=B6=D0=B5=D1=80=D0=B0 =D0=B8 =D1=82=D0=B5=D0=BB=D0=B5=D1=84=D0=BE=D0=BD=
+=D0=B0 =E2=80=94 =D0=B2 =D0=BE=D0=B4=D0=BD=D1=83 =D1=81=D1=82=D1=80=D0=BE=
+=D0=BA=D1=83 -->
+              <div style=3D"display:flex; flex-wrap:wrap; align-items:cente=
+r; justify-content:space-between; gap:6px; font-size:12px;">
+                <div> <span style=3D"font-weight:600; color:#1e3b4f;">=D0=
+=92=D0=B0=D1=88
+                    =D0=BC=D0=B5=D0=BD=D0=B5=D0=B4=D0=B6=D0=B5=D1=80</span>=
+ <span style=3D"margin-left:6px; color:#0b3b5f;">=D0=A8=D0=B5=D0=B2=D1=87=
+=D0=B5=D0=BD=D0=BA=D0=BE
+                    =D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80<=
+/span> </div>
+                <div style=3D"white-space:nowrap;"> &#x01F4DE; <a href=3D"t=
+el:+79511106839" style=3D"color:#1e6f9f; text-decoration:none; font-weight:=
+500;">+7 951 110
+                    68 39</a> </div>
+              </div>
+              <!-- =D0=9D=D0=B8=D0=B6=D0=BD=D1=8F=D1=8F =D0=BC=D0=B8=D0=BD=
+=D0=B8-=D0=BF=D0=BE=D0=B4=D0=BF=D0=B8=D1=81=D1=8C -->
+              <div style=3D"margin-top:8px; font-size:9px; color:#94a9c2; b=
+order-top:1px solid #edf2f7; padding-top:6px;">
+                =E2=9A=A1 =D0=AD=D0=A2=D0=9A =E2=80=94 =D0=BD=D0=B0=D0=B4=
+=D1=91=D0=B6=D0=BD=D0=BE=D1=81=D1=82=D1=8C =D0=B8 =D1=81=D0=B5=D1=80=D0=B2=
+=D0=B8=D1=81 </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class=3D"moz-cite-prefix">27.11.2026 14:10, =D0=9A=D0=BE=D0=BC=D0=
+=BF=D0=B0=D0=BD=D0=B8=D1=8F =D0=9F=D0=90=D0=A0=D0=90=D0=9C=D0=95=D0=A2=D0=
+=A0
+      =D0=BF=D0=B8=D1=88=D0=B5=D1=82:<br/>
+    </div>
+    <blockquote cite=3D"mid:8510313858.20261127121013@inbox.ru" type=3D"cit=
+e">
+      <meta http-equiv=3D"Content-Type" content=3D"text/html;"/>
+      <meta charset=3D"utf-8" content=3D"IE=3D9; IE=3D8; IE=3D7; IE=3DEDGE"=
+ http-equiv=3D"X-UA-Compatible"/>
+      <style data-title=3D"rt_noDelete" type=3D"text/css">@scope { blockquo=
+te.rt {
+    margin: 0 0 15px;
+    border-left: 4px solid #81c784;
+    padding: 0 0 0 12px;
+    display: block;
+    }p { margin: 0 0 0 0 }.email-signature {font-family:"Calibri"; font-siz=
+e: 9pt; font-style: italic; font-weight: normal; text-decoration: none; } }=
+</style>
+      <span style=3D"font-family: 'Times New Roman'"><span style=3D"font-fa=
+mily:calibri;font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><span s=
+tyle=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma=
+'"><span style=3D"font-family: 'Times New Roman'"></span></span></span></sp=
+an></span></span><span style=3D"font-family:'Times New Roman';color: #0000f=
+f;font-size:12pt;"></span><span style=3D"font-family:calibri;font-size:11pt=
+;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times=
+ New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-fami=
+ly: 'Times New Roman'"><span style=3D"font-family:calibri;font-size:11pt;">=
+<span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times Ne=
+w Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:=
+ 'Times New Roman'">=D0=97=D0=B4=D1=80=D0=B0=D0=B2=D1=81=D1=82=D0=B2=D1=83=
+=D0=B9=D1=82=D0=B5.<br/>
+                          <br/>
+                          =D0=9F=D0=BE=D0=B4=D1=81=D0=BA=D0=B0=D0=B6=D0=B8=
+=D1=82=D0=B5 =D0=BF=D0=BE =D1=86=D0=B5=D0=BD=D0=B5 =D0=B8 =D0=BD=D0=B0=D0=
+=BB=D0=B8=D1=87=D0=B8=D1=8E:</span></span></span></span></span></span></spa=
+n></span></span></span>
+      <p><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D=
+"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Ro=
+man'"><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'">&nbsp;</span></span></span></span></span></span></span></span></span></s=
+pan></p>
+      <p><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D=
+"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Ro=
+man'"><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'">-
+                            =D0=92=D0=9F=D0=9A-2112&nbsp; =D1=85&nbsp; 65=
+=D1=88=D1=82</span></span></span></span></span></span></span></span></span>=
+</span></p>
+      <p><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D=
+"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Ro=
+man'"><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'">&nbsp;</span></span></span></span></span></span></span></span></span></s=
+pan></p>
+      <p><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D=
+"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Ro=
+man'"><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'">=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE.<br/>
+                          </span></span></span></span></span></span></span>=
+</span></span></span><span style=3D"font-family:calibri;font-size:11pt;"><s=
+pan style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New =
+Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: '=
+Times New Roman'"><span style=3D"font-family:calibri;font-size:11pt;"><span=
+ style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Rom=
+an'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Tim=
+es New Roman'"></span></span></span></span></span></span></span></span></sp=
+an></span><span style=3D"font-family:calibri;font-size:11pt;"><span style=
+=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><=
+span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New=
+ Roman'"><span style=3D"font-family:calibri;font-size:11pt;"><span style=3D=
+"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><spa=
+n style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Ro=
+man'"><span style=3D"font-family:calibri;font-size:10pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'"><span style=3D"font-family:calibri;"><span style=3D"font-family: 'Tahoma=
+'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-famil=
+y: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><i><br/>
+                                                  <br/>
+                                                  <br/>
+---------------------------------------------------------------------------=
+-</i></span></span></span></span></span></span></span></span></span></span>=
+</span></span></span></span></span></span></span></span></span></span><span=
+ style=3D"font-family:calibri;font-size:11pt;"><span style=3D"font-family: =
+'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"fon=
+t-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span st=
+yle=3D"font-family:calibri;font-size:11pt;"><span style=3D"font-family: 'Ta=
+homa'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-f=
+amily: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=
+=3D"font-size:10pt;"><br/>
+                            </span></span></span></span></span></span></spa=
+n></span></span></span></span><span style=3D"font-family:calibri;font-size:=
+11pt;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'T=
+imes New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-=
+family: 'Times New Roman'"><span style=3D"font-family:calibri;font-size:11p=
+t;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Time=
+s New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-fam=
+ily: 'Times New Roman'">
+                          </span></span></span></span></span></span></span>=
+</span></span></span><span style=3D"font-family:calibri;font-size:11pt;"><s=
+pan style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New =
+Roman'"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: '=
+Times New Roman'"><span style=3D"font-family:calibri;font-size:11pt;"><span=
+ style=3D"color: #969696;font-size:10pt;"><i><span style=3D"font-family: 'T=
+ahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"font-=
+family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span styl=
+e=3D"color: #000000"><span style=3D"color: #808080"><span style=3D"color: #=
+333333"><span style=3D"color: #808080">=D0=A1
+                                        =D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=
+=BD=D0=B8=D0=B5=D0=BC, =D0=9A=D0=BE=D0=BC=D0=BF=D0=B0=D0=BD=D0=B8=D1=8F =D0=
+=9F=D0=90=D0=A0=D0=90=D0=9C=D0=95=D0=A2=D0=A0, =D0=B3.
+                                        =D0=A1=D0=B0=D0=BD=D0=BA=D1=82-=D0=
+=9F=D0=B5=D1=82=D0=B5=D1=80=D0=B1=D1=83=D1=80=D0=B3<br/>
+                                        =D0=98=D0=9F =D0=97=D0=BE=D0=BB=D0=
+=BE=D1=82=D0=B0=D1=80=D0=B5=D0=B2 =D0=AE=D1=80=D0=B8=D0=B9 =D0=90=D0=BB=D0=
+=B5=D0=BA=D1=81=D0=B0=D0=BD=D0=B4=D1=80=D0=BE=D0=B2=D0=B8=D1=87,
+                                        =D0=98=D0=9D=D0=9D 782704403151</sp=
+an></span></span></span><br/>
+                                &nbsp;<br/>
+                                <span style=3D"color: #339966">=D0=AD=D0=94=
+=D0=9E:
+                                  2AE54B5F2E5-B1E6-4C61-924C-71930BB99DAF</=
+span></span></span></span></span></i></span></span></span></span></span></s=
+pan></span><span style=3D"font-family:calibri;font-size:11pt;"><span style=
+=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><=
+span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New=
+ Roman'"></span></span></span></span></span></p>
+      <p style=3D"font-size:10pt;"><span style=3D"font-family:calibri;"><sp=
+an style=3D"color: #969696;"><i><span style=3D"font-family: 'Tahoma'"><span=
+ style=3D"font-family:'Times New Roman';">&nbsp;</span></span></i></span></=
+span><span style=3D"font-family:calibri;"><span style=3D"color: #969696;"><=
+i><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times =
+New Roman'"><br/>
+                </span></span></i></span></span></p>
+      <span style=3D"font-family:calibri;font-size:11pt;"><span style=3D"fo=
+nt-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span s=
+tyle=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman=
+'"></span></span></span></span></span><span style=3D"font-family:calibri;fo=
+nt-size:11pt;"><span style=3D"font-family: 'Tahoma'"><span style=3D"font-fa=
+mily: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span style=
+=3D"font-family: 'Times New Roman'">
+                <p style=3D"font-size:10pt;"><span style=3D"font-family:cal=
+ibri;"><span style=3D"color: #808080;"><i><span style=3D"font-family: 'Taho=
+ma'"><span style=3D"font-family:'Times New Roman';"><span style=3D"backgrou=
+nd-color: #ffffff;">+7
+                              (995) 605-5-605, </span></span></span></i></s=
+pan></span><span style=3D"font-family:calibri;"><span style=3D"color: #8080=
+80;"><i><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family:'T=
+imes New Roman';"><span style=3D"background-color: #ffffff;">+7
+                              (921) 955-0-439 (Max / WhatsApp)<br/>
+                              &nbsp;</span></span></span></i></span></span>=
+<span style=3D"color: #969696;"><i><span style=3D"font-family: 'Tahoma'"><s=
+pan style=3D"font-family: 'Times New Roman'"><br/>
+                        </span></span></i></span><span style=3D"color: #969=
+696;"><i><span style=3D"font-family: 'Tahoma'"><span style=3D"font-family: =
+'Times New Roman'">
+                        </span></span></i></span></p>
+              </span></span></span></span></span><span style=3D"font-family=
+:calibri;font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><span style=
+=3D"font-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><=
+span style=3D"font-family: 'Times New Roman'"><span style=3D"font-family:'T=
+imes New Roman';font-size:10pt;"><span style=3D"font-family:consolas;color:=
+ #0000ff;"><a href=3D"http://www.SpbPostavka.ru" moz-do-not-send=3D"true" s=
+tyle=3D"font-family:calibri;font-style:Italic;"><span style=3D"font-family:=
+'Times New Roman';"><span style=3D"font-style:normal"><i><span style=3D"tex=
+t-decoration:none"><u>www.SpbPostavka.ru</u></span></i></span></span></a></=
+span><span style=3D"font-family:consolas;color: #0000ff;"><span style=3D"fo=
+nt-family:'Times New Roman';"><i>&nbsp;</i></span></span><span style=3D"fon=
+t-family:consolas;color: #0000ff;"><span style=3D"font-family:'Times New Ro=
+man';"><i>&nbsp; </i></span></span><span style=3D"font-family:consolas;colo=
+r: #0000ff;"><i><span style=3D"font-family:'Times New Roman';"><span style=
+=3D"text-decoration:none">&nbsp;</span></span></i></span><span style=3D"fon=
+t-family:consolas;color: #0000ff;"><a href=3D"http://www.SpbMufta.ru" moz-d=
+o-not-send=3D"true" style=3D"font-family:calibri;font-style:Italic;"><span =
+style=3D"font-family:'Times New Roman';"><span style=3D"font-style:normal">=
+<i><span style=3D"text-decoration:none"><u>www.SpbMufta.ru</u></span></i></=
+span></span></a></span><br/>
+                  <span style=3D"font-family:calibri;"><span style=3D"font-=
+family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span styl=
+e=3D"font-family: 'Tahoma'"><span style=3D"font-family: 'Times New Roman'">=
+<span style=3D"font-family:calibri;"><span style=3D"font-family: 'Tahoma'">=
+<span style=3D"font-family: 'Times New Roman'"><span style=3D"font-family: =
+'Tahoma'"><span style=3D"font-family: 'Times New Roman'"><span style=3D"fon=
+t-family:calibri;"><span style=3D"font-family: 'Tahoma'"><span style=3D"fon=
+t-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span st=
+yle=3D"font-family: 'Times New Roman'"><i>---------------------------------=
+-------------------------------------------</i></span></span></span></span>=
+</span></span></span></span></span></span></span></span></span></span></spa=
+n></span></span></span></span></span></span><span style=3D"font-family:cali=
+bri;font-size:11pt;"><span style=3D"font-family: 'Tahoma'"><span style=3D"f=
+ont-family: 'Times New Roman'"><span style=3D"font-family: 'Tahoma'"><span =
+style=3D"font-family: 'Times New Roman'"><span style=3D"font-size:10pt;">&n=
+bsp;</span></span></span></span></span></span>
+      <p>&nbsp;&nbsp;</p>
+    </blockquote>
+  </blockquote></span></span><span style=3D" font-family:'consolas'; font-s=
+ize: 10pt; color: #0000ff;"><span style=3D" font-size: 9pt; color: #800000;=
+"><span style=3D" color: #000000;">&nbsp;</span></span></span><p>&nbsp;</p>=
+</body></html>
+------------09706016F1973CDA6--
+

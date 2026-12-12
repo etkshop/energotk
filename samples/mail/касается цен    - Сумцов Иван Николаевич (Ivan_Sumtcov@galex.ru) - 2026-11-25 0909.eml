@@ -1,0 +1,1442 @@
+Return-Path: <Ivan_Sumtcov@galex.ru>
+Delivered-To: sales@energotk.ru
+Received: from jino.ru
+	by srv52-mx-st.jino.ru with LMTP id ULbJDLFfBmsHTwAAJ95iew
+	for <sales@energotk.ru>; Wed, 25 Nov 2026 07:10:25 +0300
+Received: from relay.galex.ru (relay.galex.ru [82.200.44.225])
+	by jino.ru (Postfix) with ESMTPS id 620793C018A
+	for <sales@energotk.ru>; Wed, 25 Nov 2026 07:10:24 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=galex.ru; i=@galex.ru; q=dns/txt; s=glx;
+  t=1795579864; x=1827115864;
+  h=from:to:subject:date:message-id:references:in-reply-to:
+   mime-version;
+  bh=uHi1hinsztC3QURGJqF72obmTvhSniRSkbjaRbgAeBQ=;
+  b=tSlS517A72xhokVVTP8EHoCCsPA4HsyUC5c+P5f38u0JxZH8ES66CzX9
+   SX3P6vymp7h085H3tfFuZbJV5jy0C7UT7mhXPupY5S0Q0lus3/T0G7hj0
+   pqnKc+pfYDFE2oE+w99r1kGnYYpB3slRUp6URmGcp1wtP5/jQRAXJHgMg
+   9ZLvDPpkGIqWy7jONxI9HNHfA1rcK7G4jYPHBXzzV6LK1IC0khxlgAX0l
+   lnY3tqdVg6VQe/FNA91tQ+pNi4u+4pxHT4p/ZhEaiaZ4LwPkuAZySkT3H
+   bh3S2i/tdO1QY0wv8TLrGX89WUrhJUKKzgxzByJxKuMjHz235BwJqyXsL
+   g==;
+X-CSE-ConnectionGUID: gS/SwyVJTQi9ZWYR8qvCUw==
+X-CSE-MsgGUID: f0Qxc6bARZu6KaXK/MwxUw==
+X-IronPort-AV: E=Sophos;i="6.27,232,1786986000"; 
+   d="xml'?rels'?scan'208,217,72,48";a="1415648"
+Received: from unknown (HELO GLX-MBX1.glx.local) ([10.10.2.31])
+  by relay.galex.ru with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Nov 2026 11:09:23 +0700
+Received: from GLX-MBX2.glx.local (10.10.2.32) by GLX-MBX2.glx.local
+ (10.10.2.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.37; Wed, 25 Nov
+ 2026 11:09:23 +0700
+Received: from GLX-MBX2.glx.local ([fe80::d16c:48ae:a758:b5a8]) by
+ GLX-MBX2.glx.local ([fe80::d16c:48ae:a758:b5a8%3]) with mapi id
+ 15.02.1748.037; Wed, 25 Nov 2026 11:09:23 +0700
+From: =?koi8-r?B?89XNw8/XIOnXwc4g7snLz8zBxdfJ3g==?= <Ivan_Sumtcov@galex.ru>
+To: =?koi8-r?B?+8XX3sXOy88g4czFy9PBzsTS?= <sales@energotk.ru>
+Subject: =?koi8-r?B?y8HTwcXU09Egw8XOICAg?=
+Thread-Topic: =?koi8-r?B?y8HTwcXU09Egw8XOICAg?=
+Thread-Index: AdzXuBWBgp/uSFwvRaa6fyCXJtgCSwDvH9SAAAAMZBAACjJxMABdoskAAZQbV0AA/tYJkACRHeeAAKLLUZAAJGr7oCP0WqOQ
+Date: Wed, 25 Nov 2026 04:09:23 +0000
+Message-ID: <d8580539e5944da78552bd8031c1aae8@galex.ru>
+References: <48e00cdf7f704a749d0c5b2e242f9682@galex.ru>
+ <1c8c4b955413426a86b3caaba83b6e77@galex.ru>
+ <73fb2f72e9494c008cd0e0ded90c2a73@galex.ru>
+ <c4ba708103e245f5be75e787559a25f9@galex.ru>
+ <2e3ba4d78278494cb8720f8c97197c1b@galex.ru>
+ <1798c70a945047798e8057812caa277d@galex.ru>
+ <095be7e4ab464227a93ee0c2fd56e8c9@galex.ru>
+ <9b4438d3e60e44238f8d5c1180e977be@galex.ru>
+ <3a3c431eadf7440b87ee2b619dc8b116@galex.ru>
+ <10253b08b24946c88a103dd74d90819f@galex.ru>
+In-Reply-To: <10253b08b24946c88a103dd74d90819f@galex.ru>
+Accept-Language: ru-RU, en-US
+Content-Language: ru-RU
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator:
+x-originating-ip: [10.10.10.22]
+Content-Type: multipart/mixed;
+	boundary="_004_d8580539e5944da78552bd8031c1aae8galexru_"
+MIME-Version: 1.0
+
+--_004_d8580539e5944da78552bd8031c1aae8galexru_
+Content-Type: multipart/alternative;
+	boundary="_000_d8580539e5944da78552bd8031c1aae8galexru_"
+
+--_000_d8580539e5944da78552bd8031c1aae8galexru_
+Content-Type: text/plain; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+
+=E4=CF=C2=D2=D9=CA =C4=C5=CE=D8,
+
+=E9=CE=D4=C5=D2=C5=D3=D5=C5=D4 =D7=CF=DA=CD=CF=D6=CE=CF=D3=D4=D8 =D0=D2=C9=
+=CF=C2=D2=C5=D4=C5=CE=C9=D1 =D5 =F7=C1=D3 =D4=CF=D7=C1=D2=C1:
+
+  1.  =F4=CF=CB=CF=D0=D2=C9=C5=CD=CE=C9=CB =F4=EB-9=E1-1=ED =F52 - 66 =DB=
+=D4.;
+  2.  =F4=CF=CB=CF=D0=D2=C9=C5=CD=CE=C9=CB =F4=EB-3=F7-1=ED =F52 - 24 =DB=
+=D4.
+
+
+=F0=D2=C9 =D0=CF=CC=CF=D6=C9=D4=C5=CC=D8=CE=CF=CD =CF=D4=D7=C5=D4=C5 =D3=CF=
+=CF=C2=DD=C9=D4=C5 =C3=C5=CE=D5 =C9 =D3=D2=CF=CB =D0=CF=D3=D4=C1=D7=CB=C9.
+
+=F3 =D5=D7=C1=D6=C5=CE=C9=C5=CD, =E9=D7=C1=CE =F3=D5=CD=C3=CF=D7
+=F3=D0=C5=C3=C9=C1=CC=C9=D3=D4 =D3=C5=CB=D4=CF=D2=C1 =DA=C1=CB=D5=D0=CF=CB =
+=EF=EF=EF "=EE=F4=E3 =E7=C1=CC=DC=CB=D3"
+656056, =F2=CF=D3=D3=C9=D1, =C7. =E2=C1=D2=CE=C1=D5=CC, =D0=CC. =E2=C1=D7=
+=C1=D2=C9=CE=C1, 2
+=F4=C5=CC/=C6=C1=CB=D3.: (3852) 501-665 (=C4=CF=C2.1032)
++7-913-271-1885
+ICQ IS_1885
+Ivan_Sumtcov@galex.ru<mailto:Ivan_Sumtcov@galex.ru>
+
+
+--_000_d8580539e5944da78552bd8031c1aae8galexru_
+Content-Type: text/html; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dkoi8-r">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Gulim;
+	panose-1:2 11 6 0 0 1 1 1 1 1;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:"\@Gulim";
+	panose-1:2 11 6 0 0 1 1 1 1 1;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;
+	mso-fareast-language:EN-US;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{mso-style-priority:34;
+	margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:36.0pt;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;
+	mso-fareast-language:EN-US;}
+p.msonormal0, li.msonormal0, div.msonormal0
+	{mso-style-name:msonormal;
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	font-size:12.0pt;
+	font-family:"Gulim",serif;
+	mso-fareast-language:KO;}
+span.EmailStyle19
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle20
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle21
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle22
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle23
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle24
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle25
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle26
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle27
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle28
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle29
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle30
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle31
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle32
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle33
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle34
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle35
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle36
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle37
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle38
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle39
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle40
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle41
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle42
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle43
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle44
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle45
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle46
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle47
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle48
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle49
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle50
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle51
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle52
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle53
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle54
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle55
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle56
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle57
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle58
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle59
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle60
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle61
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle62
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle63
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle64
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle65
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle66
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle67
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle68
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle69
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle70
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle71
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle72
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle73
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle74
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle75
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle76
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle77
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle78
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle79
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle80
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle81
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle82
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle83
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle84
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle85
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle86
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle87
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle88
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle89
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle90
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle91
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle92
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle93
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle94
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle95
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle96
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle97
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle98
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle99
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle100
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle101
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle102
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle103
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle104
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle105
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle106
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle107
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle108
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle109
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle110
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle111
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle112
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle113
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle114
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle115
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle116
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle117
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle118
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle119
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle120
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle121
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle122
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle123
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle124
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle125
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle126
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle127
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle128
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle129
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle130
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle131
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle132
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle133
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle134
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle135
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle136
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle137
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle138
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle139
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle140
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle141
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle142
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle143
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle144
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle145
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle146
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle147
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle148
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle149
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle150
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle151
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle152
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle153
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle154
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle155
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle156
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle157
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle158
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle159
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle160
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle161
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle162
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle163
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle164
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle165
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle166
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle167
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle168
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle169
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle170
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle171
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle172
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle173
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle174
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle175
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle176
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle177
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle178
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle179
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle180
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle181
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle182
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle183
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle184
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle185
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle186
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle187
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle188
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle189
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle190
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle191
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle192
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle193
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle194
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle195
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle196
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle197
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle198
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle199
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle200
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle201
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle202
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle203
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle204
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle205
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle206
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle207
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle208
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle209
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle210
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle211
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle212
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle213
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle214
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle215
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle216
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle217
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle218
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle219
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle220
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle221
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle222
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle223
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle224
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle225
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle226
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle227
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle228
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle229
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle230
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle231
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle232
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle233
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle234
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle235
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle236
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle237
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle238
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle239
+	{mso-style-type:personal;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.EmailStyle240
+	{mso-style-type:personal-reply;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+/* List Definitions */
+@list l0
+	{mso-list-id:733162633;
+	mso-list-template-ids:1676853860;}
+@list l1
+	{mso-list-id:1589726123;
+	mso-list-type:hybrid;
+	mso-list-template-ids:1119412792 68747281 68747289 68747291 68747279 68747=
+289 68747291 68747279 68747289 68747291;}
+@list l1:level1
+	{mso-level-text:"%1\)";
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level2
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level3
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l1:level4
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level5
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level6
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+@list l1:level7
+	{mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level8
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	text-indent:-18.0pt;}
+@list l1:level9
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:none;
+	mso-level-number-position:right;
+	text-indent:-9.0pt;}
+ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"RU" link=3D"#0563C1" vlink=3D"#954F72">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal">=E4=CF=C2=D2=D9=CA =C4=C5=CE=D8,<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">=E9=CE=D4=C5=D2=C5=D3=D5=C5=D4 =D7=CF=DA=CD=CF=D6=CE=
+=CF=D3=D4=D8 =D0=D2=C9=CF=C2=D2=C5=D4=C5=CE=C9=D1 =D5 =F7=C1=D3 =D4=CF=D7=
+=C1=D2=C1:<o:p></o:p></p>
+<ol style=3D"margin-top:0cm" start=3D"1" type=3D"1">
+<li class=3D"MsoListParagraph" style=3D"margin-left:0cm;mso-list:l1 level1 =
+lfo3">=F4=CF=CB=CF=D0=D2=C9=C5=CD=CE=C9=CB =F4=EB-9=E1-1=ED =F52 - 66 =DB=
+=D4.;<o:p></o:p></li><li class=3D"MsoListParagraph" style=3D"margin-left:0c=
+m;mso-list:l1 level1 lfo3">=F4=CF=CB=CF=D0=D2=C9=C5=CD=CE=C9=CB =F4=EB-3=F7=
+-1=ED =F52 &#8211; 24 =DB=D4.<o:p></o:p></li></ol>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal">=F0=D2=C9 =D0=CF=CC=CF=D6=C9=D4=C5=CC=D8=CE=CF=CD =
+=CF=D4=D7=C5=D4=C5 =D3=CF=CF=C2=DD=C9=D4=C5 =C3=C5=CE=D5 =C9 =D3=D2=CF=CB =
+=D0=CF=D3=D4=C1=D7=CB=C9.<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><i><span style=3D"font-family:&quot;Cambria&quot;,se=
+rif;color:black;mso-fareast-language:RU">=F3 =D5=D7=C1=D6=C5=CE=C9=C5=CD, =
+=E9=D7=C1=CE =F3=D5=CD=C3=CF=D7<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span style=3D"font-family:&quot;Cambria&quot;,se=
+rif;color:black;mso-fareast-language:RU">=F3=D0=C5=C3=C9=C1=CC=C9=D3=D4 =D3=
+=C5=CB=D4=CF=D2=C1 =DA=C1=CB=D5=D0=CF=CB =EF=EF=EF &quot;=EE=F4=E3 =E7=C1=
+=CC=DC=CB=D3&quot;<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span style=3D"font-family:&quot;Cambria&quot;,se=
+rif;color:black;mso-fareast-language:RU">656056, =F2=CF=D3=D3=C9=D1, =C7. =
+=E2=C1=D2=CE=C1=D5=CC, =D0=CC. =E2=C1=D7=C1=D2=C9=CE=C1, 2
+<o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><i><span style=3D"font-family:&quot;Cambria&quot;,se=
+rif;color:black;mso-fareast-language:RU">=F4=C5=CC/=C6=C1=CB=D3.: (3852) 50=
+1-665 (=C4=CF=C2.10</span></i><i><span style=3D"font-family:&quot;Cambria&q=
+uot;,serif;mso-fareast-language:RU">32<span style=3D"color:black">)<o:p></o=
+:p></span></span></i></p>
+<p class=3D"MsoNormal"><i><span style=3D"font-family:&quot;Cambria&quot;,se=
+rif;color:black;mso-fareast-language:RU">&#43;7-913-271-1885<o:p></o:p></sp=
+an></i></p>
+<p class=3D"MsoNormal"><i><span style=3D"font-family:&quot;Cambria&quot;,se=
+rif;color:black;mso-fareast-language:RU">ICQ IS_1885<o:p></o:p></span></i><=
+/p>
+<p class=3D"MsoNormal"><a href=3D"mailto:Ivan_Sumtcov@galex.ru"><i><span st=
+yle=3D"font-family:&quot;Cambria&quot;,serif;mso-fareast-language:RU">Ivan_=
+Sumtcov@galex.ru</span></i></a><i><span style=3D"font-family:&quot;Cambria&=
+quot;,serif;color:black;mso-fareast-language:RU"><o:p></o:p></span></i></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+</body>
+</html>
+
+--_000_d8580539e5944da78552bd8031c1aae8galexru_--
+
+--_004_d8580539e5944da78552bd8031c1aae8galexru_
+Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document;
+	name="=?koi8-r?B?68HS1M/ey8Egz9LHwc7J2sHDyckg58HM3MvT68/NLmRvY3g=?="
+Content-Description: =?koi8-r?B?68HS1M/ey8Egz9LHwc7J2sHDyckg58HM3MvT68/NLmRvY3g=?=
+Content-Disposition: attachment;
+	filename="=?koi8-r?B?68HS1M/ey8Egz9LHwc7J2sHDyckg58HM3MvT68/NLmRvY3g=?=";
+	size=14948; creation-date="Fri, 03 Apr 2026 03:25:44 GMT";
+	modification-date="Fri, 03 Apr 2026 03:25:44 GMT"
+Content-Transfer-Encoding: base64
+
+UEsDBBQABgAIAAAAIQAykW9XZgEAAKUFAAATAAgCW0NvbnRlbnRfVHlwZXNdLnhtbCCiBAIooAAC
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0
+lMtqwzAQRfeF/oPRtthKuiilxMmij2UbaPoBijRORPVCo7z+vuM4MaUkMTTJxiDP3HvPCDGD0dqa
+bAkRtXcl6xc9loGTXmk3K9nX5C1/ZBkm4ZQw3kHJNoBsNLy9GUw2ATAjtcOSzVMKT5yjnIMVWPgA
+jiqVj1YkOsYZD0J+ixnw+17vgUvvEriUp9qDDQcvUImFSdnrmn43JBEMsuy5aayzSiZCMFqKRHW+
+dOpPSr5LKEi57cG5DnhHDYwfTKgrxwN2ug+6mqgVZGMR07uw1MVXPiquvFxYUhanbQ5w+qrSElp9
+7Rail4BId25N0Vas0G7Pf5TDLewUIikvD9Jad0Jg2hjAyxM0vt3xkBIJrgGwc+5EWMH082oUv8w7
+QSrKnYipgctjtNadEInWADTf/tkcW5tTkdQ5jj4grZX4j7H3e6NW5zRwgJj06VfXJpL12fNBvZIU
+qAPZfLtkhz8AAAD//wMAUEsDBBQABgAIAAAAIQAekRq37wAAAE4CAAALAAgCX3JlbHMvLnJlbHMg
+ogQCKKAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAArJLBasMwDEDvg/2D0b1R2sEYo04vY9DbGNkHCFtJTBPb2GrX/v082NgCXelhR8vS05PQ
+enOcRnXglF3wGpZVDYq9Cdb5XsNb+7x4AJWFvKUxeNZw4gyb5vZm/cojSSnKg4tZFYrPGgaR+IiY
+zcAT5SpE9uWnC2kiKc/UYySzo55xVdf3mH4zoJkx1dZqSFt7B6o9Rb6GHbrOGX4KZj+xlzMtkI/C
+3rJdxFTqk7gyjWop9SwabDAvJZyRYqwKGvC80ep6o7+nxYmFLAmhCYkv+3xmXBJa/ueK5hk/Nu8h
+WbRf4W8bnF1B8wEAAP//AwBQSwMEFAAGAAgAAAAhALO+ix0FAQAAtgMAABwACAF3b3JkL19yZWxz
+L2RvY3VtZW50LnhtbC5yZWxzIKIEASigAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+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
+hRS0UCECLVSIQAsVItBChQi0UD3X9k5zL6FCClqoEIEWKkSghWrWiz2ECu1xQoX2PkKFFB+hQgpa
+qBCBFipEoIUKEWihQgRaqBCBEiow9xIqpKCFChFooUIEWqjlo4b+QoX2OKFCex+hQoqPUCEFLVSI
+QAsVItBChQi0UCECLVSIQAkVmHsJFVLQQoUItFAhAi1Uc7Gwh1ChPU6o0N5HqJDiI1RIQQsVItBC
+hQi0UCECLVSIQAsVIlBCBeZeQoUUtFAhAi1UiGiLz+oSpes2+yH+rKfzjv3ul66qTn22H+W2UaPu
+qFWv3KzuzyKcSnkTND54ODL1RjeImMZCmlPUjsvqNtfcEoG68PnprP0JH5ve80eXqmchzDVTAN/v
+agnOqey3hbxtCYq8/bZIty3BqnO/LfvalmAa3G9LukaXq5tS1HQEjNvSjGU8dJi3ZWvLHA5xW462
+DOEIt2VmyxAOcFs+tgwPAp2cH1sfdBynw/X9pYDQFo4W4chNaAtL6KtVOobC6Oo0N6Gr99yErm50
+E1D+dGLwjnWj0B52o/xcDWWGdbW/UN0ErKshwcvVAOPvaojydjVE+bkaJkasqyEB62r/5OwmeLka
+YPxdDVHeroYoP1fDqQzrakjAuhoSsK7uOSE7Mf6uhihvV0OUn6vh4g7rakjAuhoSsK6GBC9XA4y/
+qyHK29UQ5edqUCWjXQ0JWFdDAtbVkODlaoDxdzVEebsaotpcbc6i1FyN8rBljluEWYa4CdkyxCVn
+y9CjWrKsPasli+BZLUFfrXyOq5Zsp7kJXb3nJnR1o5uA8qcTg3esG4X2sBvl52pctdTkan+huglY
+V+OqJaercdVSq6tx1VKrq3HVktvVuGqpydW4aqnJ1f7J2U3wcjWuWmp1Na5aanU1rlpyuxpXLTW5
+GlctNbkaVy01ubrnhOzE+LsaVy21uhpXLbldjauWmlyNq5aaXI2rlppcjauWnK7GVUutrsZVS62u
+xlVLblfjqqUmV+OqpSZX46qlJlfjqiWnq3HVUqurcdVSq6sd1dLObe0FTJptXkimvpzfL7n+DW7r
+gZmo/A3S6iKg+eJ5NB4w8w4l3YmgehtV9eok09fqWmHZmLGBrYRz1UxY/XCSq5Vd0IzjN1FNs5tj
+XX27GrvNNc/ye7Xrm629zPXYtvWwfJkUHIjSK65+vazCbFvHVDemcflSLvXPeRIpwG31Qqqyg9Ed
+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
+DAAMAAEDAABNNwAAAAA=
+
+--_004_d8580539e5944da78552bd8031c1aae8galexru_--

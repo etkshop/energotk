@@ -1,0 +1,437 @@
+X-Account-Key: account4
+X-UIDL: 17960209832020137737
+X-Mozilla-Keys:                                                                                 
+Delivered-To: etk2001@mail.ru
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rill.ru;
+	s=mailru; h=Content-Type:MIME-Version:Message-ID:Date:Subject:In-Reply-To:
+	References:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
+	X-Cloud-Ids:Disposition-Notification-To;
+	bh=1U/iGugvL0eDGqHr1cHMYt52s7an3KHKn/VND+RL5cU=; t=1796020983; x=1796110983; 
+	b=ZGhhhCqBbHJy/QaFFYrC6xsIHwBa8WM/EW0x5IrhHpDJRxoFA94fuquNaIlVCR3Z/5CsZk97DGP
+	mYkOL/cv3WnGVfzGdCMqME1/8q2AR3DkNFdp0xZ4lFYs9SeUeB4XzjnyTjzYg68qsODzTyaQpSizH
+	HIkT5SezcX/C345duxs=;
+Return-path: <kolchin@rill.ru>
+Received: by exim-smtp-canary-30-77684c7744-fgpd2 with esmtpa (envelope-from <kolchin@rill.ru>)
+	id 1xXv6L-000000004Lo-44vy
+	for etk2001@mail.ru; Mon, 30 Nov 2026 09:43:02 +0300
+From: =?utf-8?B?0JrQvtC70YfQuNC9INCS0LDQtNC40Lw=?= <kolchin@rill.ru>
+To: =?utf-8?B?J9CS0L7RgNC+0L3QutC+0LLQsCDQntC70LXRgdGPJw==?= <etk2001@mail.ru>
+References: <00dc01dd7b25$64bd5900$2e380b00$@rill.ru> <b1fb652a-1856-41dc-85ba-aaba0c8cc61d@mail.ru>
+In-Reply-To: <b1fb652a-1856-41dc-85ba-aaba0c8cc61d@mail.ru>
+Subject: =?utf-8?B?UkU6INCX0LDQv9GA0L7RgSDQotCf0J4g0KDQmNCbICjQndCdIDg1MCk=?=
+Date: Mon, 30 Nov 2026 09:43:01 +0300
+Message-ID: <012301dd8096$0ba89430$22f9bc90$@rill.ru>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_0124_01DD80AF.30F83D30"
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQHw+SkfTI4tdBjC6gwiqPumxzpjEwGlcnO+txIOFAA=
+Content-Language: ru
+Authentication-Results: exim-smtp-canary-30-77684c7744-fgpd2; auth=pass smtp.auth=kolchin@rill.ru smtp.mailfrom=kolchin@rill.ru
+X-Mailru-Src: smtp
+X-4EC0790: 10
+X-7564579A: B8F34718100C35BD
+X-77F55803: 4F1203BC0FB41BD9D70A5F1A44F40AC4FAA84C22083CA6D929F333EA9FB08A43182A05F5380850405DDCF0867D0E36FA3DE06ABAFEAF6705A1F02F0B2C5A2A2CBE9F8B672B4A08F50134F15712FB01B7
+X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE7370F4F695FFFC24BEA1F7E6F0F101C67BD4B6F7A4D31EC0BCC500DACC3FED6E28638F802B75D45FF8AA50765F7900637DA5CEC9EE7F170198638F802B75D45FF914D58D5BE9E6BC1A93B80C6DEB9DEE97C6FB206A91F05B22ADABD4D82FC16BB2E070BE324C7D3C4F1BE50CF0058E06BF6B57BC7E64490611E7FA7ABCAF51C92176DF2183F8FC7C07E7E81EEA8A9722B8941B15DA834481F9449624AB7ADAF37BA3038C0950A5D36D5E8D9A59859A8B6C4F4C0494A48241176E601842F6C81A1F004C906525384303E02D724532EE2C3F43C7A68FF6260569E8FC8737B5C2249EC8D19AE6D49635B68655334FD4449CB9ECD01F8117BC8BEAAAE862A0553A39223F8577A6DFFEA7CE31A2885C41F97C443847C11F186F3C59DAA53EE0834AAEE
+X-C1DE0DAB: 0D63561A33F958A59D668B525680C4305002B1117B3ED6969D4688ED69DA26CB715D9AB585B0EB04823CB91A9FED034534781492E4B8EEAD791A82C2CF97A158
+X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE191716CD42B3DD1D34CAB70F9BE574AE9C625B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659C800B1D2167B0409555976950F3BADBC88B917F65A3B8766F7AEF87831899F9A9831F97422C524A8B8341EE9D5BE9A0A5EB775230B3B8EC8443BF4892E3592E359F1F65A146FE5AE52EE4E5D9E54FDA44C41F94D744909CE083985BEDF3ADF2EB8374B4FFF0D43FF964550E41902C4E4
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4Zrk3igikrdHlWN1Js5LuhCkuDLEd9SnCO68=
+X-F696D7D5: g6IBkbvrwhGIlFphNMH54wrByGSRxIQd5+5z8drHtHgYL4MnvwlTrg==
+X-Mailru-Sender: E07556DB1B6C3B23DB473CB39E447892E58D4BC3EC3AF1633DE06ABAFEAF6705A1F02F0B2C5A2A2C7AB92FA4D94F20E3F76C2E4D590CA6E6C77752E0C033A69E50EEA968E5A30BA40B1ED3F6E45E7B2E2D246E2F32DBFDB767EA787935ED9F1B
+X-Mras: Ok
+X-Mailru-Intl-Transport: d,b5aeec2
+
+This is a multipart message in MIME format.
+
+------=_NextPart_000_0124_01DD80AF.30F83D30
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+0JTQvtCx0YDRi9C5INC00LXQvdGMIQ0KDQogDQoNCtCe0YDQuNCz0LjQvdCw0LvRjNC90YvQuSDQ
+t9Cw0L/RgNC+0YEg0LLRi9Cz0LvRj9C00LjRgiDRgtCw0Lo6DQoNCg0K0JrQvtC80LDQvdC00L7Q
+sNC/0L/QsNGA0LDRgg0KDQrQodCi0J4gNzUwMTk5ODAtMDAxLTIwMDYNCg0K0JrQkC00MDU4LTIN
+Cg0KVT0zODDQkiBBQywg0LrRg9C70LDRh9C60L7QstGL0LksINGH0LjRgdC70L4g0YbQtdC/0LXQ
+uSDQt9Cw0LzRi9C60LDQvdC40Y8gNiwg0L/QtdGA0LXQtNCw0YLQvtGH0L3QvtC1INGH0LjRgdC7
+0L4g0YDQtdC00YPQutGC0L7RgNCwIDE6NQ0KDQogDQoNCiwg0J/QniDQl9Cw0LLQvtC0INC90LjQ
+t9C60L7QstC+0LvRjNGC0L3QvtC5INCw0L/Qv9Cw0YDQsNGC0YPRgNGLLCDQoNCe0KHQodCY0K8s
+INCzLtCV0LrQsNGC0LXRgNC40L3QsdGD0YDQsw0KDQrQqNCiDQoNCjENCg0K0J/QviDQvdC10LzR
+gyDRgdC80L7QttC10YLQtSDQv9C+0LTQvtCx0YDQsNGC0Yw/DQoNCiANCg0K0KHQv9Cw0YHQuNCx
+0L4hDQoNCiANCg0KIA0KDQogDQoNCiANCg0KRnJvbTog0JLQvtGA0L7QvdC60L7QstCwINCe0LvQ
+tdGB0Y8gPGV0azIwMDFAbWFpbC5ydT4gDQpTZW50OiBNb25kYXksIE5vdmVtYmVyIDIzLCAyMDI2
+IDQ6NTIgUE0NClRvOiDQmtC+0LvRh9C40L0g0JLQsNC00LjQvCA8a29sY2hpbkByaWxsLnJ1Pg0K
+U3ViamVjdDogUmU6INCX0LDQv9GA0L7RgSDQotCf0J4g0KDQmNCbICjQndCdIDg1MCkNCg0KIA0K
+DQrQlNC+0LHRgNGL0Lkg0LTQtdC90YwhDQoNCtGC0LDQutC40YUg0L3QtSDQsdGL0LLQsNC10YIN
+Cg0KMSwzLDUsNiAtINGC0LDQutC40LUg0LXRgdGC0YwNCg0KMjMuMTEuMjAyNiAxMzozNCwg0JrQ
+vtC70YfQuNC9INCS0LDQtNC40Lwg0L/QuNGI0LXRgjoNCg0K0JTQvtCx0YDRi9C5INC00LXQvdGM
+IQ0KDQogDQoNCtCf0YDQvtGI0YMg0YPRgtC+0YfQvdC40YLRjCDQsNC60YLRg9Cw0LvRjNC90YPR
+jiDRgdGC0L7QuNC80L7RgdGC0Yw6DQoNCiANCg0K0JrQkC00MDU4LTIg4oCTIDEg0YjRgg0KDQog
+DQoNCtCh0L/QsNGB0LjQsdC+IQ0KDQogDQoNCiANCg0KIA0KDQrQoSDRg9Cy0LDQttC10L3QuNC1
+0LwsDQoNCtCS0LXQtNGD0YnQuNC5INGB0L/QtdGG0LjQsNC70LjRgdGCINC+0YLQtNC10LvQsCDQ
+t9Cw0LrRg9C/0L7QuiANCg0K0J7QntCeIMKr0KLQn9CeIMKr0KDQmNCbwrsgKNCY0J3QnS/QmtCf
+0J8gNzgzOTUwNDQyOC83ODM5MDEwMDEpDQoNCtCa0L7Qu9GH0LjQvSDQktCw0LTQuNC8INCQ0L3Q
+tNGA0LXQtdCy0LjRhw0KDQogDQoNCtCt0Lsu0L/QvtGH0YLQsDoga29sY2hpbiA8bWFpbHRvOmtv
+bGNoaW5AcmlsbC5ydT4gQHJpbGwucnU7IHZhayA8bWFpbHRvOnZha0ByaWxsLnJ1PiBAcmlsbC5y
+dQ0KDQrQotC10LsuOiAoODEyKSAzMDUtMzUtODgg0LTQvtCxLjI0MQ0KDQogDQoNCi0tIA0K0K3Q
+m9CV0JrQotCg0J7QndCd0KvQmSDQlNCe0JrQo9Cc0JXQndCi0J7QntCR0J7QoNCe0KI6DQrQuNC0
+0LXQvdGC0LjRhNC40LrQsNGC0L7RgCDQmtC+0L3RgtGD0YAg0JTQuNCw0LTQvtC6IDJCTS03NDQ5
+MDQwMDMzLTc0NDkwMTAwMS0yMDE0MDcxMDA4NTgwMDE0NzgxMTENCiANCtChINGD0LLQsNC20LXQ
+vdC40LXQvCwNCiANCtCc0LXQvdC10LTQttC10YAg0L/QviDQv9GA0L7QtNCw0LbQsNC8INCe0J7Q
+niDCq9Ct0L3QtdGA0LPQvtCi0LXRhdCa0L7QvNC/0LvQtdC60YLCuw0K0JLQvtGA0L7QvdC60L7Q
+stCwINCe0LvQtdGB0Y8NCtCi0LXQuy46IDgtOTUxLTgwNy01MC05NQ0K
+
+------=_NextPart_000_0124_01DD80AF.30F83D30
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
+xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:x=3D"urn:schemas-microsoft-com:office:excel" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
+xmlns=3D"http://www.w3.org/TR/REC-html40"><head><meta =
+http-equiv=3DContent-Type content=3D"text/html; charset=3Dutf-8"><meta =
+name=3DGenerator content=3D"Microsoft Word 15 (filtered =
+medium)"><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:Consolas;
+	panose-1:2 11 6 9 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+pre
+	{mso-style-priority:99;
+	=
+mso-style-link:"=D0=A1=D1=82=D0=B0=D0=BD=D0=B4=D0=B0=D1=80=D1=82=D0=BD=D1=
+=8B=D0=B9 HTML =D0=97=D0=BD=D0=B0=D0=BA";
+	margin:0cm;
+	font-size:10.0pt;
+	font-family:"Courier New";}
+span.HTML
+	=
+{mso-style-name:"=D0=A1=D1=82=D0=B0=D0=BD=D0=B4=D0=B0=D1=80=D1=82=D0=BD=D1=
+=8B=D0=B9 HTML =D0=97=D0=BD=D0=B0=D0=BA";
+	mso-style-priority:99;
+	=
+mso-style-link:"=D0=A1=D1=82=D0=B0=D0=BD=D0=B4=D0=B0=D1=80=D1=82=D0=BD=D1=
+=8B=D0=B9 HTML";
+	font-family:Consolas;}
+span.EmailStyle21
+	{mso-style-type:personal-reply;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;
+	mso-ligatures:none;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:2.0cm 42.5pt 2.0cm 3.0cm;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]--></head><body lang=3DRU link=3Dblue =
+vlink=3Dpurple style=3D'word-wrap:break-word'><div =
+class=3DWordSection1><p class=3DMsoNormal><font size=3D2 =
+face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=94=D0=BE=D0=B1=D1=80=D1=8B=D0=B9 =
+=D0=B4=D0=B5=D0=BD=D1=8C!<o:p></o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=9E=D1=80=D0=B8=D0=B3=D0=B8=D0=BD=D0=B0=D0=BB=D1=8C=D0=BD=
+=D1=8B=D0=B9 =D0=B7=D0=B0=D0=BF=D1=80=D0=BE=D1=81 =
+=D0=B2=D1=8B=D0=B3=D0=BB=D1=8F=D0=B4=D0=B8=D1=82 =
+=D1=82=D0=B0=D0=BA:<o:p></o:p></span></font></p><table =
+class=3DMsoNormalTable border=3D0 cellspacing=3D0 cellpadding=3D0 =
+width=3D709 =
+style=3D'width:532.0pt;margin-left:-.15pt;border-collapse:collapse'><tr =
+height=3D112 style=3D'height:84.0pt'><td width=3D121 height=3D112 =
+bgcolor=3D"#C4BD97" style=3D'width:91.0pt;border:solid windowtext =
+1.0pt;background:#C4BD97;padding:0cm 5.4pt 0cm 5.4pt;height:84.0pt'><p =
+class=3DMsoNormal align=3Dcenter style=3D'text-align:center'><font =
+size=3D1 color=3Dblack face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>=D0=9A=D0=BE=D0=BC=D0=B0=D0=BD=D0=B4=D0=BE=D0=B0=
+=D0=BF=D0=BF=D0=B0=D1=80=D0=B0=D1=82</span></font><font size=3D1 =
+face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D89 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:67.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>=D0=A1=D0=A2=D0=9E =
+75019980-001-2006</span></font><font size=3D1 face=3D"Times New =
+Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D83 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:62.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>=D0=9A=D0=90-4058-2</span></font><font =
+size=3D1 face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D221 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:166.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>U=3D380=D0=92 AC, =
+=D0=BA=D1=83=D0=BB=D0=B0=D1=87=D0=BA=D0=BE=D0=B2=D1=8B=D0=B9, =
+=D1=87=D0=B8=D1=81=D0=BB=D0=BE =D1=86=D0=B5=D0=BF=D0=B5=D0=B9 =
+=D0=B7=D0=B0=D0=BC=D1=8B=D0=BA=D0=B0=D0=BD=D0=B8=D1=8F 6, =
+=D0=BF=D0=B5=D1=80=D0=B5=D0=B4=D0=B0=D1=82=D0=BE=D1=87=D0=BD=D0=BE=D0=B5 =
+=D1=87=D0=B8=D1=81=D0=BB=D0=BE =
+=D1=80=D0=B5=D0=B4=D1=83=D0=BA=D1=82=D0=BE=D1=80=D0=B0 =
+1:5</span></font><font size=3D1 face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D35 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:26.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>&nbsp;</span></font><font size=3D1 =
+face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D83 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:62.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>, =D0=9F=D0=9E =D0=97=D0=B0=D0=B2=D0=BE=D0=B4 =
+=D0=BD=D0=B8=D0=B7=D0=BA=D0=BE=D0=B2=D0=BE=D0=BB=D1=8C=D1=82=D0=BD=D0=BE=D0=
+=B9 =D0=B0=D0=BF=D0=BF=D0=B0=D1=80=D0=B0=D1=82=D1=83=D1=80=D1=8B, =
+=D0=A0=D0=9E=D0=A1=D0=A1=D0=98=D0=AF, =
+=D0=B3.=D0=95=D0=BA=D0=B0=D1=82=D0=B5=D1=80=D0=B8=D0=BD=D0=B1=D1=83=D1=80=
+=D0=B3</span></font><font size=3D1 face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D44 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:33.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>=D0=A8=D0=A2</span></font><font size=3D1 =
+face=3D"Times New Roman"><span =
+style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td><td width=3D33 =
+height=3D112 bgcolor=3D"#C4BD97" style=3D'width:25.0pt;border:solid =
+windowtext 1.0pt;border-left:none;background:#C4BD97;padding:0cm 5.4pt =
+0cm 5.4pt;height:84.0pt'><p class=3DMsoNormal align=3Dcenter =
+style=3D'text-align:center'><font size=3D1 color=3Dblack face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif;color:black'>1</span></font><font size=3D1 face=3D"Times =
+New Roman"><span style=3D'font-size:9.0pt;font-family:"Times New =
+Roman",serif'><o:p></o:p></span></font></p></td></tr></table><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=9F=D0=BE =D0=BD=D0=B5=D0=BC=D1=83 =
+=D1=81=D0=BC=D0=BE=D0=B6=D0=B5=D1=82=D0=B5 =
+=D0=BF=D0=BE=D0=B4=D0=BE=D0=B1=D1=80=D0=B0=D1=82=D1=8C?<o:p></o:p></span>=
+</font></p><p class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'>=D0=A1=D0=BF=D0=B0=D1=81=D0=B8=D0=B1=D0=BE!<o:p></o:p></spa=
+n></font></p><p class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;mso-fareast-la=
+nguage:EN-US'><o:p>&nbsp;</o:p></span></font></p><div><div =
+style=3D'border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm'><p class=3DMsoNormal><b><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif;font-weight:bo=
+ld'>From:</span></font></b><font size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'> =
+=D0=92=D0=BE=D1=80=D0=BE=D0=BD=D0=BA=D0=BE=D0=B2=D0=B0 =
+=D0=9E=D0=BB=D0=B5=D1=81=D1=8F &lt;etk2001@mail.ru&gt; <br><b><span =
+style=3D'font-weight:bold'>Sent:</span></b> Monday, November 23, 2026 =
+4:52 PM<br><b><span style=3D'font-weight:bold'>To:</span></b> =
+=D0=9A=D0=BE=D0=BB=D1=87=D0=B8=D0=BD =D0=92=D0=B0=D0=B4=D0=B8=D0=BC =
+&lt;kolchin@rill.ru&gt;<br><b><span =
+style=3D'font-weight:bold'>Subject:</span></b> Re: =
+=D0=97=D0=B0=D0=BF=D1=80=D0=BE=D1=81 =D0=A2=D0=9F=D0=9E =
+=D0=A0=D0=98=D0=9B (=D0=9D=D0=9D =
+850)<o:p></o:p></span></font></p></div></div><p class=3DMsoNormal><font =
+size=3D3 face=3DAptos><span =
+style=3D'font-size:12.0pt'><o:p>&nbsp;</o:p></span></font></p><p><font =
+size=3D3 face=3DAptos><span =
+style=3D'font-size:12.0pt'>=D0=94=D0=BE=D0=B1=D1=80=D1=8B=D0=B9 =
+=D0=B4=D0=B5=D0=BD=D1=8C!<o:p></o:p></span></font></p><p><font size=3D3 =
+face=3DAptos><span =
+style=3D'font-size:12.0pt'>=D1=82=D0=B0=D0=BA=D0=B8=D1=85 =D0=BD=D0=B5 =
+=D0=B1=D1=8B=D0=B2=D0=B0=D0=B5=D1=82<o:p></o:p></span></font></p><p><font=
+ size=3D3 face=3DAptos><span style=3D'font-size:12.0pt'>1,3,5,6 - =
+=D1=82=D0=B0=D0=BA=D0=B8=D0=B5 =
+=D0=B5=D1=81=D1=82=D1=8C<o:p></o:p></span></font></p><p =
+class=3DMsoNormal><font size=3D3 face=3DAptos><span =
+style=3D'font-size:12.0pt'>23.11.2026 13:34, =
+=D0=9A=D0=BE=D0=BB=D1=87=D0=B8=D0=BD =D0=92=D0=B0=D0=B4=D0=B8=D0=BC =
+=D0=BF=D0=B8=D1=88=D0=B5=D1=82:<o:p></o:p></span></font></p><blockquote =
+style=3D'margin-top:5.0pt;margin-bottom:5.0pt'><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=94=D0=BE=D0=
+=B1=D1=80=D1=8B=D0=B9 =
+=D0=B4=D0=B5=D0=BD=D1=8C!</span></font><o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=9F=D1=80=D0=
+=BE=D1=88=D1=83 =D1=83=D1=82=D0=BE=D1=87=D0=BD=D0=B8=D1=82=D1=8C =
+=D0=B0=D0=BA=D1=82=D1=83=D0=B0=D0=BB=D1=8C=D0=BD=D1=83=D1=8E =
+=D1=81=D1=82=D0=BE=D0=B8=D0=BC=D0=BE=D1=81=D1=82=D1=8C:</span></font><o:p=
+></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=9A=D0=90-=
+4058-2 =E2=80=93 1 =D1=88=D1=82</span></font><o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=A1=D0=BF=D0=
+=B0=D1=81=D0=B8=D0=B1=D0=BE!</span></font><o:p></o:p></p><p =
+class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=A1 =
+=D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC,</span></font><o:p=
+></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=92=D0=B5=D0=
+=B4=D1=83=D1=89=D0=B8=D0=B9 =
+=D1=81=D0=BF=D0=B5=D1=86=D0=B8=D0=B0=D0=BB=D0=B8=D1=81=D1=82 =
+=D0=BE=D1=82=D0=B4=D0=B5=D0=BB=D0=B0 =
+=D0=B7=D0=B0=D0=BA=D1=83=D0=BF=D0=BE=D0=BA =
+</span></font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=9E=D0=9E=D0=
+=9E =C2=AB=D0=A2=D0=9F=D0=9E =C2=AB=D0=A0=D0=98=D0=9B=C2=BB =
+(=D0=98=D0=9D=D0=9D/=D0=9A=D0=9F=D0=9F =
+7839504428/783901001)</span></font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=9A=D0=BE=D0=
+=BB=D1=87=D0=B8=D0=BD =D0=92=D0=B0=D0=B4=D0=B8=D0=BC =
+=D0=90=D0=BD=D0=B4=D1=80=D0=B5=D0=B5=D0=B2=D0=B8=D1=87</span></font><o:p>=
+</o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=AD=D0=BB.=
+=D0=BF=D0=BE=D1=87=D1=82=D0=B0: </span></font><span lang=3DEN-US><a =
+href=3D"mailto:kolchin@rill.ru">kolchin<span lang=3DRU>@</span>rill<span =
+lang=3DRU>.</span>ru</a></span>; <span lang=3DEN-US><a =
+href=3D"mailto:vak@rill.ru">vak<span lang=3DRU>@</span>rill<span =
+lang=3DRU>.</span>ru</a></span><o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>=D0=A2=D0=B5=D0=
+=BB.: (812) 305-35-88</span></font> =
+=D0=B4=D0=BE=D0=B1.241<o:p></o:p></p><p class=3DMsoNormal =
+style=3D'mso-margin-top-alt:auto;mso-margin-bottom-alt:auto'><font =
+size=3D2 face=3DCalibri><span =
+style=3D'font-size:11.0pt;font-family:"Calibri",sans-serif'>&nbsp;</span>=
+</font><o:p></o:p></p></blockquote><pre><font size=3D2 face=3D"Courier =
+New"><span style=3D'font-size:10.0pt'>-- =
+<o:p></o:p></span></font></pre><pre><font size=3D2 face=3D"Courier =
+New"><span =
+style=3D'font-size:10.0pt'>=D0=AD=D0=9B=D0=95=D0=9A=D0=A2=D0=A0=D0=9E=D0=9D=
+=D0=9D=D0=AB=D0=99 =
+=D0=94=D0=9E=D0=9A=D0=A3=D0=9C=D0=95=D0=9D=D0=A2=D0=9E=D0=9E=D0=91=D0=9E=D0=
+=A0=D0=9E=D0=A2:<o:p></o:p></span></font></pre><pre><font size=3D2 =
+face=3D"Courier New"><span =
+style=3D'font-size:10.0pt'>=D0=B8=D0=B4=D0=B5=D0=BD=D1=82=D0=B8=D1=84=D0=B8=
+=D0=BA=D0=B0=D1=82=D0=BE=D1=80 =D0=9A=D0=BE=D0=BD=D1=82=D1=83=D1=80 =
+=D0=94=D0=B8=D0=B0=D0=B4=D0=BE=D0=BA =
+2BM-7449040033-744901001-201407100858001478111<o:p></o:p></span></font></=
+pre><pre><font size=3D2 face=3D"Courier New"><span =
+style=3D'font-size:10.0pt'><o:p>&nbsp;</o:p></span></font></pre><pre><fon=
+t size=3D2 face=3D"Courier New"><span style=3D'font-size:10.0pt'>=D0=A1 =
+=D1=83=D0=B2=D0=B0=D0=B6=D0=B5=D0=BD=D0=B8=D0=B5=D0=BC,<o:p></o:p></span>=
+</font></pre><pre><font size=3D2 face=3D"Courier New"><span =
+style=3D'font-size:10.0pt'><o:p>&nbsp;</o:p></span></font></pre><pre><fon=
+t size=3D2 face=3D"Courier New"><span =
+style=3D'font-size:10.0pt'>=D0=9C=D0=B5=D0=BD=D0=B5=D0=B4=D0=B6=D0=B5=D1=80=
+ =D0=BF=D0=BE =D0=BF=D1=80=D0=BE=D0=B4=D0=B0=D0=B6=D0=B0=D0=BC =
+=D0=9E=D0=9E=D0=9E =
+=C2=AB=D0=AD=D0=BD=D0=B5=D1=80=D0=B3=D0=BE=D0=A2=D0=B5=D1=85=D0=9A=D0=BE=D0=
+=BC=D0=BF=D0=BB=D0=B5=D0=BA=D1=82=C2=BB<o:p></o:p></span></font></pre><pr=
+e><font size=3D2 face=3D"Courier New"><span =
+style=3D'font-size:10.0pt'>=D0=92=D0=BE=D1=80=D0=BE=D0=BD=D0=BA=D0=BE=D0=B2=
+=D0=B0 =
+=D0=9E=D0=BB=D0=B5=D1=81=D1=8F<o:p></o:p></span></font></pre><pre><font =
+size=3D2 face=3D"Courier New"><span =
+style=3D'font-size:10.0pt'>=D0=A2=D0=B5=D0=BB.: =
+8-951-807-50-95<o:p></o:p></span></font></pre></div></body></html>
+------=_NextPart_000_0124_01DD80AF.30F83D30--
+

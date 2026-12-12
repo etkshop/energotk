@@ -1,0 +1,76 @@
+Return-Path: <grot-snab2012@yandex.ru>
+Delivered-To: sales@energotk.ru
+Received: from jino.ru
+	by srv52-mx-st.jino.ru with LMTP id KGvhF/4BBWvF1gAAJ95iew
+	for <sales@energotk.ru>; Tue, 24 Nov 2026 06:18:22 +0300
+Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
+	by jino.ru (Postfix) with ESMTPS id 06A473C01E9
+	for <sales@energotk.ru>; Tue, 24 Nov 2026 06:18:22 +0300 (MSK)
+Received: from mail-nwsmtp-mxback-production-main-91 (unknown)
+	by forward105e.mail.yandex.net (postfix) with ESMTPS id 6A474C0012
+	for <sales@energotk.ru>; Tue, 24 Nov 2026 06:19:01 +0300 (MSK)
+Received: from mail.yandex.ru
+	by mail-nwsmtp-mxback-production-main-91 with HTTPS id rIWMra8bAqM0-pckNu3dE;
+	Tue, 24 Nov 2026 06:19:01 +0300
+X-Yandex-Fwd: 2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1795490341; bh=Q3sqt/sCgRkxsgA7ex+4G4HHZhP2P0eldDZ/cCtqbgk=;
+	h=Date:Subject:To:From:Message-Id;
+	b=IngPgNrcQH3Q8KJChjaemWysWxwc9pWt0e90eP3wMXoM4IlBh3b/CrjrOrpO7sAMa
+	 vwCz+qhrmVgIZf/Ruu5y9EJGfH39ShePjUtZZcdiO7ZXs7hnvSlfOWnQKYnOd7EtAz
+	 VXIaGOwHUlEmcql23oaQbQn4orqLfssJoMPP6Slc=
+Authentication-Results: mail-nwsmtp-mxback-production-main-91; dkim=pass header.i=@yandex.ru
+Received: from mail-sendbernar-production-main-88
+	by mail-nwsmtp-mxback-production-main-59 with HTTPS id hHWnBHHoJmI0-QJqRcmQP
+	for <grot-snab2012@yandex.ru>; Tue, 24 Nov 2026 06:18:51 +0300
+Received: by mail-sendbernar-production-main-88 with HTTPS id efd6b64664c681cc28890834cdc6353d;
+	Tue, 24 Nov 2026 06:18:51 +0300
+From: =?utf-8?B?0JXQutCw0YLQtdGA0LjQvdCwINCv0YDQvNCw0L3QvtCy0LA=?= <Grot-snab2012@yandex.ru>
+To: "sales@energotk.ru" <sales@energotk.ru>
+Subject: =?utf-8?B?0JfQsNGP0LLQutCwIDQ3NTA=?=
+MIME-Version: 1.0
+X-Mailer: Yamail [ http://yandex.ru ] 5.0
+Date: Tue, 24 Nov 2026 10:19:01 +0700
+Message-Id: <659831795490322@mail.yandex.ru>
+Content-Transfer-Encoding: base64
+Content-Type: text/html; charset=utf-8
+
+PGRpdj48ZGl2PtCX0LTRgNCw0LLRgdGC0LLRg9C50YLQtSEg0J/QvtC00YHQutCw0LbQuNGC0LUs
+INC/0L7QttCw0LvRg9C50YHRgtCwLCDRgdGA0L7QuiDQuCDRhtC10L3Rgzog0KLQldCb0JXQltCa
+0JAg0JTQktCj0KLQkNCS0KDQntCS0JDQryDQotCU0JLQlS00NTEg0KLQkNCb0Jgg0K3Qm9CV0JrQ
+oi4gLSA50YjRgi48L2Rpdj48ZGl2PsKgPC9kaXY+PGRpdj7QldGJ0LUg0L3QtdC+0LHRhdC+0LTQ
+uNC80L4g0L/QvtC90LjQvNCw0YLRjCDQutGC0L4g0L/RgNC+0LjQt9Cy0L7QtNC40YLQtdC70Yws
+INC90LDQv9GA0LDQstC40YLQtSDRgdC10YDRgtC40YTQuNC60LDRgiDQuCDQsiDQuNC00LXQsNC7
+0LUg0L/QsNGB0L/QvtGA0YI/INCh0L/QsNGB0LjQsdC+ITwvZGl2PjwvZGl2PjxkaXY+wqA8L2Rp
+dj48ZGl2Pi0twqA8L2Rpdj48ZGl2IHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOnJnYiggMjU1ICwg
+MjU1ICwgMjU1ICk7Y29sb3I6cmdiKCAwICwgMCAsIDAgKTtmb250LWZhbWlseTonYXJpYWwnICwg
+c2Fucy1zZXJpZjtmb250LXNpemU6MTVweDtmb250LXN0eWxlOm5vcm1hbDtmb250LXdlaWdodDo0
+MDA7dGV4dC1kZWNvcmF0aW9uLXN0eWxlOmluaXRpYWw7dGV4dC1pbmRlbnQ6MHB4O3RleHQtdHJh
+bnNmb3JtOm5vbmU7d2hpdGUtc3BhY2U6bm9ybWFsO3dvcmQtc3BhY2luZzowcHgiPjxzcGFuIHN0
+eWxlPSJmb250LWZhbWlseTonYW5kYWxlIG1vbm8nICwgJ3RpbWVzJztmb250LXNpemU6MTRweDts
+aW5lLWhlaWdodDpub3JtYWwiPtChINGD0LLQsNC20LXQvdC40LXQvCwg0LzQtdC90LXQtNC20LXR
+gCDQr9GA0LzQsNC90L7QstCwINCV0LrQsNGC0LXRgNC40L3QsDwvc3Bhbj48L2Rpdj48ZGl2IHN0
+eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOnJnYiggMjU1ICwgMjU1ICwgMjU1ICk7Y29sb3I6cmdiKCAw
+ICwgMCAsIDAgKTtmb250LWZhbWlseTonYXJpYWwnICwgc2Fucy1zZXJpZjtmb250LXNpemU6MTVw
+eDtmb250LXN0eWxlOm5vcm1hbDtmb250LXdlaWdodDo0MDA7dGV4dC1kZWNvcmF0aW9uLXN0eWxl
+OmluaXRpYWw7dGV4dC1pbmRlbnQ6MHB4O3RleHQtdHJhbnNmb3JtOm5vbmU7d2hpdGUtc3BhY2U6
+bm9ybWFsO3dvcmQtc3BhY2luZzowcHgiPjxzcGFuIHN0eWxlPSJmb250LWZhbWlseTonYW5kYWxl
+IG1vbm8nICwgJ3RpbWVzJztmb250LXNpemU6MTRweDtsaW5lLWhlaWdodDpub3JtYWwiPtCa0L7Q
+vNC/0LDQvdC40Y8g0J7QntCeICLQk9GA0L7RgiI8L3NwYW4+PC9kaXY+PGRpdiBzdHlsZT0iYmFj
+a2dyb3VuZC1jb2xvcjpyZ2IoIDI1NSAsIDI1NSAsIDI1NSApO2NvbG9yOnJnYiggMCAsIDAgLCAw
+ICk7Zm9udC1mYW1pbHk6J2FyaWFsJyAsIHNhbnMtc2VyaWY7Zm9udC1zaXplOjE1cHg7Zm9udC1z
+dHlsZTpub3JtYWw7Zm9udC13ZWlnaHQ6NDAwO3RleHQtZGVjb3JhdGlvbi1zdHlsZTppbml0aWFs
+O3RleHQtaW5kZW50OjBweDt0ZXh0LXRyYW5zZm9ybTpub25lO3doaXRlLXNwYWNlOm5vcm1hbDt3
+b3JkLXNwYWNpbmc6MHB4Ij48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6J3RpbWVzIG5ldyByb21h
+bicgLCAndGltZXMnO2ZvbnQtc2l6ZToxNHB4O2xpbmUtaGVpZ2h0Om5vcm1hbCI+KzcgKDkwNSkg
+OTc2LTIyLTYwPC9zcGFuPjwvZGl2PjxkaXYgc3R5bGU9ImJhY2tncm91bmQtY29sb3I6cmdiKCAy
+NTUgLCAyNTUgLCAyNTUgKTtjb2xvcjpyZ2IoIDAgLCAwICwgMCApO2ZvbnQtZmFtaWx5Oidhcmlh
+bCcgLCBzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNXB4O2ZvbnQtc3R5bGU6bm9ybWFsO2ZvbnQtd2Vp
+Z2h0OjQwMDt0ZXh0LWRlY29yYXRpb24tc3R5bGU6aW5pdGlhbDt0ZXh0LWluZGVudDowcHg7dGV4
+dC10cmFuc2Zvcm06bm9uZTt3aGl0ZS1zcGFjZTpub3JtYWw7d29yZC1zcGFjaW5nOjBweCI+PHNw
+YW4gc3R5bGU9ImZvbnQtZmFtaWx5OidhbmRhbGUgbW9ubycgLCAndGltZXMnO2ZvbnQtc2l6ZTox
+NHB4O2xpbmUtaGVpZ2h0Om5vcm1hbCI+0JDQtNGA0LXRgSDQtNC70Y8g0LrQvtGA0YDQtdGB0L/Q
+vtC90LTQtdC90YbQuNC4Ojwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFuIHN0eWxlPSJmb250LWZhbWls
+eTonYW5kYWxlIG1vbm8nICwgJ3RpbWVzJztmb250LXNpemU6MTRweDtsaW5lLWhlaWdodDpub3Jt
+YWwiPjY2MDExOCwg0LMuINCa0YDQsNGB0L3QvtGP0YDRgdC6LCDRg9C7LiDQnNCw0YLQtSDQl9Cw
+0LvQutC4LCDQtC4xMtCwPC9zcGFuPjwvZGl2PjxkaXY+wqA8L2Rpdj4=
