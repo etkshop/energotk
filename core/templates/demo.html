@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Почта · Barabachka</title>
+<style>{% include "demo.css" %}</style></head>
+<body>
+<nav>
+<strong>Б</strong>
+<button id="mail" title="Переписки" aria-label="Переписки">✉</button>
+<button data-panel="Счета" title="Счета">▤</button>
+<button data-panel="Клиенты" title="Клиенты">♙</button>
+<button id="bells" title="Напоминания">🔔</button>
+<button data-panel="Отчёты" title="Отчёты">▥</button>
+<button data-panel="Настройки" title="Настройки">⚙</button>
+<form method="post" action="/logout/">{% csrf_token %}<button title="Выйти">↪</button></form>
+</nav>
+<section id="list">
+<header><h2>Почта</h2><button id="commands">Команды <kbd>Ctrl K</kbd></button></header>
+<div id="queues">
+<button data-q="all">Входящие <b></b></button>
+{% for q in queues %}<button data-q="{{ forloop.counter0 }}">{{ q }} <b></b></button>{% endfor %}
+</div>
+<div id="rows">
+{% for name,company,subject,time,q,body in rows %}
+<div class="row" data-id="{{ forloop.counter }}" data-q="{{ q }}">
+<button class="open"><time>{{ time }}</time><strong>{{ name }}</strong><span>{{ subject }}</span></button>
+<div class="flags">{% for key,label in flags.items %}
+<button data-flag="{{ key }}" title="{{ label }}" aria-label="{{ label }}">{% cycle '★' '⏳' '🔔' '✓' %}</button>
+{% endfor %}</div></div>
+{% endfor %}
+<p id="empty" hidden>В этой очереди нет писем</p>
+</div></section>
+<main>
+<header><button id="back" title="Назад">←</button><small>Тестовая почта</small>
+<button id="paletteBtn">Поиск <kbd>Ctrl K</kbd></button><span>{{ user.username }}</span></header>
+<div id="reader">
+<div id="intro" hidden>Выберите переписку и нажмите Enter</div>
+{% for name,company,subject,time,q,body in rows %}
+<article hidden>
+<h1>{{ subject }}</h1>
+<div class="chips">
+<button data-panel="Счёт">Счёт ▸</button><button data-panel="Сумма">Сумма ▸</button>
+<button data-panel="Оплачен">Оплачен: ? ▸</button><button data-panel="ТК">ТК: ? ▸</button><button data-panel="ЧЗ">ЧЗ: ? ▸</button>
+</div>
+<div class="from"><i>{{ name|first }}</i><div><strong>{{ name }}</strong><span>{{ company }} · мне</span></div><time>Сегодня, {{ time }}</time></div>
+<p>{{ body }}</p>
+<button class="reply">↩ Ответить <kbd>R</kbd></button>
+<label hidden>Ответ · без отправки<textarea placeholder="Напишите ответ…"></textarea></label>
+</article>
+{% endfor %}
+</div>
+<footer><kbd>J</kbd> <kbd>K</kbd> Выбор　 <kbd>Enter</kbd> Открыть　 <kbd>E</kbd> Обработано　 <kbd>Esc</kbd> Назад</footer>
+</main>
+<aside hidden><header><h2></h2><button id="closePanel" aria-label="Закрыть">×</button></header><p>Нет данных</p></aside>
+<dialog aria-label="Команды"><input type="search" placeholder="Команда или поиск по всей почте" aria-label="Команда или поиск">
+<div id="choices"></div></dialog>
+<output hidden></output>
+{{ marks|json_script:"marks" }}
+<script>{% include "demo.js" %}</script></body></html>
