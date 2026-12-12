@@ -1,0 +1,14 @@
+name: M0
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh start.sh
+      - run: docker compose exec -T web ruff check .
+      - run: docker compose exec -T web python manage.py makemigrations --check --dry-run
+      - run: docker compose exec -T web python manage.py migrate --check
+      - run: docker compose run --rm --no-deps -v "$PWD/samples/mail:/app/samples/mail:ro" web pytest -q

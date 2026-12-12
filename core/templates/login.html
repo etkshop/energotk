@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Вход · Barabachka</title>
+<style>
+body{display:grid;place-items:center;min-height:100vh;margin:0;background:#f3f6fa;color:#19273e;font:15px system-ui}
+form{width:310px;background:white;padding:36px;border-radius:16px;box-shadow:0 12px 50px #19305012}
+input,button{box-sizing:border-box;width:100%;margin:7px 0 18px;padding:12px;border:1px solid #d6deea;border-radius:7px;font:inherit}
+button{color:white;background:#2256ca;cursor:pointer}.errorlist{color:#ac3227}
+</style>
+<form method="post"><h1>Barabachka</h1>{% csrf_token %}{{ form.as_div }}<button>Войти</button></form></html>

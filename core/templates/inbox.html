@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Входящие · Barabachka</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:56px 420px minmax(720px,1fr) 380px;height:100vh;color:#19273e;font:14px system-ui}
+nav{position:sticky;left:0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;background:#142039;color:#adbcd2}
+svg,button{width:38px;height:38px;border-radius:9px;padding:9px}svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+svg:first-of-type{background:#315ecc;color:white}form{margin-top:auto}button{background:#273957;border:none;cursor:pointer;color:white;font-size:20px}
+section,main,.peek{display:grid;grid-template-rows:64px 1fr;border-right:1px solid #e3e8ef}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:16px;font-weight:600;border-bottom:1px solid #e3e8ef}
+small,p{color:#66758d;font-weight:400}p{place-self:center;text-align:center}.peek{background:#f7f9fc}
+strong{display:block;color:#304158;font-size:18px;margin-bottom:8px}
+</style>
+<nav aria-label="Разделы">
+<svg viewBox="0 0 24 24"><title>Почта</title><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg>
+<svg viewBox="0 0 24 24"><title>Счета</title><path d="M5 2h14v20H5z M9 7h6M9 12h6M9 17h3"/></svg>
+<svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+<svg viewBox="0 0 24 24"><title>Напоминания</title><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 21h4"/></svg>
+<svg viewBox="0 0 24 24"><title>Отчёты</title><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg>
+<svg viewBox="0 0 24 24"><title>Настройки</title><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+<form action="/logout/" method="post">{% csrf_token %}<button title="Выйти" aria-label="Выйти">↪</button></form>
+</nav>
+<section><header>Входящие <small>0 писем</small></header><p>Здесь пока нет писем</p></section>
+<main><header>Письмо <small>{{ user.username }} · {{ user.groups.first.name }}</small></header>
+<p><strong>Письмо не выбрано</strong>Выберите письмо в списке слева</p></main>
+<aside class="peek"><header>Сведения</header><p>Нет связанных данных</p></aside></html>

@@ -1,0 +1,93 @@
+from django.contrib.auth.models import User
+from django.db import models as m
+
+
+class Client(m.Model):
+    name = m.TextField()
+    inn = m.CharField(max_length=12, blank=True)
+    region = m.TextField(blank=True)
+    manager = m.ForeignKey(User, m.PROTECT, null=True)
+
+
+class Thread(m.Model):
+    client = m.ForeignKey(Client, m.PROTECT, null=True)
+
+
+class Message(m.Model):
+    thread = m.ForeignKey(Thread, m.PROTECT)
+    message_id = m.TextField(blank=True)
+    digest = m.CharField(max_length=64, unique=True)
+    subject = m.TextField(blank=True)
+    sender = m.EmailField(blank=True)
+    body = m.TextField(blank=True)
+    sent_at = m.DateTimeField(null=True)
+
+
+class Invoice(m.Model):
+    client = m.ForeignKey(Client, m.PROTECT, null=True)
+    thread = m.ForeignKey(Thread, m.PROTECT, null=True)
+    replaces = m.ForeignKey("self", m.PROTECT, null=True)
+    number = m.TextField()
+    issued = m.DateField(null=True)
+    total = m.DecimalField(max_digits=18, decimal_places=2)
+    vat = m.DecimalField(max_digits=18, decimal_places=2, null=True)
+    shipment_confirmed_at = m.DateTimeField(null=True)
+
+
+class Document(m.Model):
+    invoice = m.ForeignKey(Invoice, m.PROTECT)
+    source = m.ForeignKey(Message, m.PROTECT)
+    kind = m.CharField(max_length=10, choices={"invoice": "Счёт", "upd": "УПД"})
+    version = m.PositiveIntegerField()
+    digest = m.CharField(max_length=64, unique=True)
+    pdf = m.FileField(upload_to="documents")
+
+    class Meta:
+        unique_together = ("invoice", "kind", "version")
+
+
+class Payment(m.Model):
+    bank_key = m.TextField(unique=True)
+    paid_on = m.DateField(null=True)
+    payer_inn = m.CharField(max_length=12, blank=True)
+    purpose = m.TextField(blank=True)
+    amount = m.DecimalField(max_digits=18, decimal_places=2)
+    invoices = m.ManyToManyField(Invoice, through="Allocation")
+
+
+class Allocation(m.Model):
+    invoice = m.ForeignKey(Invoice, m.PROTECT)
+    payment = m.ForeignKey(Payment, m.PROTECT)
+    amount = m.DecimalField(max_digits=18, decimal_places=2)
+    reason = m.TextField()
+    confirmed_by = m.ForeignKey(User, m.PROTECT, null=True)
+
+    class Meta:
+        constraints = [
+            m.CheckConstraint(condition=m.Q(amount__gt=0), name="positive_allocation")
+        ]
+
+
+class Reminder(m.Model):
+    user = m.ForeignKey(User, m.PROTECT)
+    message = m.ForeignKey(Message, m.PROTECT)
+    due = m.DateTimeField()
+
+
+class UIState(m.Model):
+    user = m.OneToOneField(User, m.CASCADE)
+    state = m.JSONField(default=dict)
+
+
+class Action(m.Model):
+    actor = m.ForeignKey(User, m.PROTECT, null=True)
+    created = m.DateTimeField(auto_now_add=True)
+    entity = m.TextField()
+    object_id = m.BigIntegerField()
+    operation = m.TextField()
+
+
+class Job(m.Model):
+    kind = m.TextField()
+    payload = m.JSONField(default=dict)
+    status = m.TextField(default="pending", db_index=True)
