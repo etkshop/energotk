@@ -7,9 +7,10 @@ from . import assistant, mailboxes, preferences, queues, reports
 from .cards import invoices, pdf
 from .demo import demo
 from .outbox.views import drafts, editor
-from .views import confirm, inbox
+from .views import confirm, htmx, inbox
 
 urlpatterns = [
+    path("assets/htmx.min.js", htmx),
     path("settings/mail/<int:index>/<str:protocol>/", mailboxes.configure),
     path("settings/", preferences.options),
     path("presence/<int:pk>/", reports.heartbeat),

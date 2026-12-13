@@ -16,7 +16,6 @@ from django.db import transaction
 from django.http import Http404, JsonResponse
 from django.shortcuts import redirect
 from django.utils import timezone
-from django.utils.timesince import timesince
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
@@ -122,15 +121,11 @@ def configure(request, index, protocol):
     if request.method == "GET":
         obj = MailboxSettings.objects.filter(**key).first()
         if not obj:
-            raise Http404
+            return JsonResponse(dict(message="Не настроено", ok=True))
         return JsonResponse(
             dict(
                 message=obj.status,
                 ok=not obj.status.startswith("Ошибка"),
-                running=obj.status in ("В очереди", "Синхронизация…"),
-                last=timesince(obj.last_sync) + " назад"
-                if obj.last_sync
-                else "ещё не выполнялась",
             )
         )
     form = Server(request.POST)
@@ -161,25 +156,16 @@ def configure(request, index, protocol):
     obj.revision += 1
     obj.status = "Сохранено"
     obj.save()
-    imap = (
-        MailboxSettings.objects.select_for_update()
-        .filter(mailbox=obj.mailbox, protocol="imap")
-        .first()
-    )
-    if imap and (
-        protocol == "imap" or imap.status not in ("В очереди", "Синхронизация…")
-    ):
-        imap.status = "В очереди"
-        imap.save(update_fields=["status"])
-        Job.objects.create(
-            kind="imap", payload=dict(pk=imap.pk, revision=imap.revision)
-        )
+    if protocol == "imap":
+        obj.status = "В очереди"
+        obj.save(update_fields=["status"])
+        Job.objects.create(kind="imap", payload=dict(pk=obj.pk, revision=obj.revision))
     if request.headers.get("Accept") == "application/json":
         return JsonResponse(
             dict(
                 saved=True,
                 ok=True,
-                sync=bool(imap),
+                sync=protocol == "imap",
                 message="В очереди" if protocol == "imap" else "✓ Сохранено",
             )
         )
@@ -193,36 +179,56 @@ def checked(result):
     return data
 
 
+def folders(client):
+    folders = ["INBOX"]
+    for line in checked(client.list()):
+        if not line:
+            continue
+        match = re.match(rb'\((.*?)\) (?:NIL|"[^"]*") (.+)', line)
+        if match:
+            name = match[2].decode("ascii", errors="replace").strip('"')
+            if b"\\sent" in match[1].lower().split() or name.lower() in (
+                "sent",
+                "sent items",
+                "sent messages",
+                "&BB4EQgQ,BEAEMAQyBDsENQQ9BD0ESwQ1-".lower(),
+            ):
+                folders.append(name)
+    return list(dict.fromkeys(folders))
+
+
+def refresh(client, obj, folder, cursor=None):
+    if cursor is None:
+        checked(client.select('"' + folder + '"', readonly=True))
+        validity = int(client.response("UIDVALIDITY")[1][0])
+        client.response("EXISTS")
+        known = set(
+            Delivery.objects.filter(
+                mailbox=obj.mailbox, folder=folder, uidvalidity=validity
+            ).values_list("uid", flat=True)
+        )
+        last = 0
+        query = ("ALL",)
+    else:
+        validity, last = cursor
+        known = set()
+        query = ("UID", f"{last + 1}:*")
+    for uid in sorted(checked(client.uid("SEARCH", None, *query))[0].split(), key=int):
+        n = int(uid)
+        if n <= last:
+            continue
+        if n not in known:
+            parts = checked(client.uid("FETCH", uid, "(BODY.PEEK[])"))
+            raw = next(p[1] for p in parts if isinstance(p, tuple))
+            ingest(raw, (obj.mailbox, folder, validity, n))
+        last = n
+    return validity, last
+
+
 def synchronize(obj):
     with connection(obj) as client:
-        folders = ["INBOX"]
-        for line in checked(client.list()):
-            if not line:
-                continue
-            match = re.match(rb'\((.*?)\) (?:NIL|"[^"]*") (.+)', line)
-            if match:
-                name = match[2].decode("ascii", errors="replace").strip('"')
-                if b"\\sent" in match[1].lower().split() or name.lower() in (
-                    "sent",
-                    "sent items",
-                    "sent messages",
-                    "&BB4EQgQ,BEAEMAQyBDsENQQ9BD0ESwQ1-".lower(),
-                ):
-                    folders.append(name)
-        for folder in dict.fromkeys(folders):
-            checked(client.select('"' + folder + '"', readonly=True))
-            validity = int(client.response("UIDVALIDITY")[1][0])
-            known = set(
-                Delivery.objects.filter(
-                    mailbox=obj.mailbox, folder=folder, uidvalidity=validity
-                ).values_list("uid", flat=True)
-            )
-            for uid in checked(client.uid("SEARCH", None, "ALL"))[0].split():
-                if int(uid) in known:
-                    continue
-                parts = checked(client.uid("FETCH", uid, "(BODY.PEEK[])"))
-                raw = next(p[1] for p in parts if isinstance(p, tuple))
-                ingest(raw, (obj.mailbox, folder, validity, int(uid)))
+        for folder in folders(client):
+            refresh(client, obj, folder)
 
 
 def sync_one():

@@ -4,12 +4,14 @@
 <script>
 (()=>{
  const menu=document.querySelector('#quick'),query=menu.querySelector('input');
+ const show=()=>{
+ menu.querySelectorAll("[data-hit]").forEach(a=>a.remove());
  for(const row of document.querySelectorAll('a[data-thread]')){
-   const link=document.createElement('a'); link.href=row.href;
+   const link=document.createElement('a'); link.dataset.hit="1";link.href=row.href;
    link.textContent=row.querySelector('.subject').textContent+' · '+row.querySelector('.sender').textContent;
    menu.querySelector('div').append(link);
  }
- const show=()=>{menu.showModal();query.focus();query.select()};
+ query.oninput();menu.showModal();query.focus();query.select()};
  document.querySelector('#search').onclick=show;
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();show()}});
  query.oninput=()=>{for(const a of menu.querySelectorAll('a'))a.hidden=!a.textContent.toLowerCase().includes(query.value.toLowerCase())};
