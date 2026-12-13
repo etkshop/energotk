@@ -47,7 +47,7 @@ def fingerprint(mail, mid):
     return digest.hexdigest()
 
 
-def ingest(raw, delivery=None):
+def ingest(raw, delivery=None, *, outgoing=False):
     mail = BytesParser(policy=policy.default).parsebytes(raw)
     mid = next(iter(identifiers(mail.get("Message-ID", ""))), "")
     keys = {mid} if mid else set()
@@ -64,6 +64,8 @@ def ingest(raw, delivery=None):
     if date and not date.tzinfo:
         date = date.replace(tzinfo=UTC)
     fields = dict(
+        folder=delivery[1] if delivery else "",
+        is_outgoing=outgoing,
         subject=str(mail.get("Subject", "")),
         sent_at=date,
         body=body,
@@ -83,6 +85,10 @@ def persist(mid, keys, digest, delivery, fields):
     )
     if delivery:
         mailbox, folder, validity, uid = delivery
+        if msg and (not msg.folder or (fields["is_outgoing"] and not msg.is_outgoing)):
+            msg.folder = folder
+            msg.is_outgoing = fields["is_outgoing"]
+            msg.save(update_fields=["folder", "is_outgoing"])
         source = dict(mailbox=mailbox, folder=folder, uidvalidity=validity, uid=uid)
         duplicates |= Message.objects.filter(
             pk__in=Delivery.objects.filter(**source).values("message")
@@ -135,10 +141,15 @@ def persist(mid, keys, digest, delivery, fields):
         msg = Message.objects.create(
             message_id=mid, digest=digest, thread_id=thread_id, **fields
         )
-        if msg.sender and msg.sender.lower() not in {
-            "sales@energotk.ru",
-            "etk2001@mail.ru",
-        }:
+        if (
+            not msg.is_outgoing
+            and msg.sender
+            and msg.sender.lower()
+            not in {
+                "sales@energotk.ru",
+                "etk2001@mail.ru",
+            }
+        ):
             previous = Message.objects.filter(thread_id=thread_id).exclude(pk=msg.pk)
             if (
                 not msg.sent_at

@@ -9,6 +9,15 @@
 <h3>{{ protocol|upper }}</h3>
 {% for field in fields %}<div class="field"><label for="{{ field.id_for_label }}">{% if field.name == "ssl" %}{{ field }} {{ field.label }}{% else %}{{ protocol|upper }}-{{ field.label|lower }}{% endif %}</label>
 {% if field.name != "ssl" %}{{ field }}{% endif %}</div>{% endfor %}
+{% if protocol == 'imap' %}
+<label>Синхронизировать с<input type="date" name="sync_from_date" value="{{ fields.start_date|date:'Y-m-d' }}"></label>
+<button name="resync" value="1">Синхронизировать заново</button>
+<small>Оставьте дату пустой для всей истории. Загруженные письма сохранятся.</small>
+<input type="hidden" name="choose" value="1">
+<fieldset><legend>Папки IMAP</legend><div class="folders">
+{% for name in fields.folders %}<label><input type="checkbox" name="sync_folders" value="{{ name }}" {% if name in fields.selected %}checked{% endif %}> {{ name }}</label>{% endfor %}
+</div></fieldset><p>Для парсинга счетов необходима папка Sent/Отправленные</p>
+{% endif %}
 <button class="primary">Сохранить</button><button name="check" value="1">Проверить подключение</button>
 <p role="status" class="{% if 'Ошибка' in obj.status %}risk{% else %}ok{% endif %}">{% if protocol == 'smtp' %}{{ obj.status }}{% endif %}</p>
 {% if protocol == 'imap' %}<small>Статус: <span>{{ obj.status|default:"Не настроено" }}</span></small>{% endif %}
@@ -29,13 +38,22 @@ for(const account of document.querySelectorAll('.protocol')){
  account.onsubmit=async event=>{
   event.preventDefault();
   const status=account.querySelector('[role=status]'), data=new FormData(account);
-  if(event.submitter?.name==='check')data.set('check','1');
+  if(event.submitter?.name)data.set(event.submitter.name,'1');
   status.className='muted';status.textContent='Подождите…';
   for(const btn of account.querySelectorAll('button'))btn.disabled=true;
   try{
    const response=await fetch(account.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
    if(response.redirected){location.assign(response.url);return}
    const value=await response.json();
+   if(value.folders){
+    const list=account.querySelector('.folders');
+    list.replaceChildren();
+    for(const name of value.folders){
+     const label=document.createElement('label'), box=document.createElement('input');
+     box.type='checkbox';box.name='sync_folders';box.value=name;box.checked=value.selected.includes(name);
+     label.append(box,' '+name);list.append(label);
+    }
+   }
    if(value.saved){
     const secret=account.querySelector('[type=password]');
     secret.value='';secret.placeholder='••••••••';
