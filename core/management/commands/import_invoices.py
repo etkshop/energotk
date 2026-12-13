@@ -10,7 +10,7 @@ from django.db import transaction
 
 from core.invoices import parse
 from core.mail import ingest
-from core.models import Document, Invoice
+from core.models import Candidate, Document, Invoice, Message
 
 OUTGOING = {"sales@energotk.ru", "etk2001@mail.ru"}
 
@@ -33,7 +33,7 @@ def sources(folder, targets):
 
 @transaction.atomic
 def store(path, digest, matches):
-    source = next(iter(matches)) if len(matches) == 1 else None
+
     doc = Document.objects.filter(digest=digest).first()
     if not doc:
         data = path.read_bytes()
@@ -51,14 +51,24 @@ def store(path, digest, matches):
             digest=digest,
             ocr=ocr,
         )
-    if (
-        source
-        and not doc.source_id
-        and doc.invoice.thread_id in (None, source.thread_id)
-    ):
+    if doc.source_id:
+        matches.add(doc.source)
+    for message in matches:
+        Candidate.objects.get_or_create(document=doc, message=message)
+    if doc.chosen:
+        return
+    sources = (
+        Message.objects.filter(candidate__document=doc)
+        .order_by("thread_id", "pk")
+        .distinct("thread_id")
+    )
+    if not sources:
+        return
+    source = sources[0] if len(sources) == 1 else None
+    if doc.source != source:
         doc.source = source
         doc.save(update_fields=["source"])
-        doc.invoice.thread = source.thread
+        doc.invoice.thread = source.thread if source else None
         doc.invoice.save(update_fields=["thread"])
 
 

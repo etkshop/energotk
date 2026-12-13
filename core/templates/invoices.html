@@ -11,12 +11,13 @@ strong,.errorlist{color:#a34810}
 <a href="/">← Почта</a> · <a href="/invoices/">Все счета</a>
 {% if invoice %}
 <h1>Счёт {{ invoice.number }}</h1>
+{% include "versions.html" %}
 {% for d in invoice.document_set.all %}Источник · {{ d.filename }} {% if d.ocr %}<strong>OCR · проверьте данные</strong>{% endif %}{% endfor %}
 {% if invoice.thread_id %}<a href="{% url 'thread' invoice.thread_id %}">Переписка</a>{% else %} · Нет однозначной связи с письмом{% endif %}
 {% if not invoice.number %}<p><strong>Требует ручного ввода номера</strong></p>{% endif %}
 <form method="post">{% csrf_token %}<fieldset>{{ form.as_div }}</fieldset>
 {{ items.management_form }}{{ items.non_form_errors }}
-<table><tr><th>Артикул / код 1С</th><th>Наименование</th><th>Количество</th><th>Цена</th><th>Удалить</th></tr>
+<table><tr><th>Внутренний код 1С</th><th>Наименование</th><th>Количество</th><th>Цена</th><th>Удалить</th></tr>
 {% for row in items %}<tr><td>{{ row.id }}{{ row.sku }}{{ row.errors }}</td><td>{{ row.name }}</td><td>{{ row.quantity }}</td><td>{{ row.price }}</td><td>{{ row.DELETE }}</td></tr>{% endfor %}</table>
 <button>Сохранить</button></form>
 {% else %}<h1>Счета</h1>

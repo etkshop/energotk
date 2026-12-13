@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Утренний дайджест</title>
+<style>
+body{font:16px/1.6 system-ui;color:#17233c;background:#f4f6fb;max-width:900px;margin:5vh auto;padding:16px}
+section{padding:10px 24px;margin:16px 0;border-radius:12px;background:white}
+article{border-top:1px solid #eef0f6;padding:14px 0}a{color:#315ecc}small{color:#637087}
+</style>
+<a href="/">← Почта</a><h1>Утренний дайджест</h1>
+{% for title,bills in groups.items %}<section><h2>{{ title }} · {{ bills|length }}</h2>
+{% for bill in bills %}<article>№ {{ bill.number }} · {% firstof bill.buyer bill.client.name "—" %} · {{ bill.total|default_if_none:"—" }} ₽
+{% if bill.thread_id %}<a href="/thread/{{ bill.thread_id }}/">Переписка</a>{% endif %}
+{% if bill.document_set.exists %}<a href="/invoices/{{ bill.pk }}/">Счёт</a>{% endif %}</article>
+{% empty %}<p>Нет счетов</p>{% endfor %}</section>{% endfor %}
+</html>
