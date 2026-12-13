@@ -1,0 +1,20 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<style>textarea{height:6em}table{width:100%}td{padding:5px}th{text-align:left}.errorlist{color:#a32222}</style>
+<h1>Настройки</h1>
+{% if saved %}<p role="status">Изменения сохранены</p>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
+<h2>Закрепления</h2>
+<table><tr><th>Менеджер</th><th>Регионы · по одному в строке</th></tr>
+{% for f in regions %}<tr><th>{{ f.label_tag }}</th><td>{{ f }}{{ f.errors }}</td></tr>{% endfor %}</table>
+<h2>Общие списки и шаблоны</h2>
+{% for f in form %}{% if f.name|slice:":4" != "user" %}
+{% if f.name == 'days' %}<h2>Личные настройки</h2>Одинаковые часы начала и окончания отключают тихий режим.{% endif %}
+<p>{{ f.label_tag }} {{ f }} {{ f.errors }}</p>{% endif %}{% endfor %}
+<button>Сохранить</button></form>
+<h2>Ключи API</h2>
+<p>Ключи меняются только в .env</p>
+<p>AI_API_KEY · {{ ai|yesno:"задан,не задан" }}<br>DADATA_TOKEN · {{ dadata|yesno:"задан,не задан" }}</p>
+<form method="post">{% csrf_token %}<button name="check">Проверить подключение</button></form>
+{% if check %}<p role="status">AI и DaData · тестовые заглушки доступны. Внешние подключения не проверялись.</p>{% endif %}
+{% endblock %}

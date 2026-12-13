@@ -21,6 +21,7 @@ services:
       db: {condition: service_healthy}
     command: sh -ec "python manage.py migrate && python manage.py seed"
   web:
+    volumes: [pdfs:/app/media, outgoing:/app/outgoing, ./backups:/app/backups]
     <<: *app
     depends_on:
       init: {condition: service_completed_successfully}

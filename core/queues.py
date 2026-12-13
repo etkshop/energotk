@@ -94,10 +94,20 @@ def digest(request):
 
 @login_required
 def alerts(request):
+    state = (
+        UIState.objects.filter(user=request.user)
+        .values_list("state", flat=True)
+        .first()
+        or {}
+    )
+    clock = timezone.localtime().strftime("%H:%M")
+    start, end = state.get("start", "00:00"), state.get("end", "00:00")
+    if start <= clock < end or (start > end and (clock >= start or clock < end)):
+        return JsonResponse([], safe=False)
     due = Reminder.objects.filter(
         user=request.user, due__lte=timezone.now()
     ).select_related("message")
-    return JsonResponse(
+    response = JsonResponse(
         [
             dict(
                 message=r.message_id,
@@ -109,6 +119,9 @@ def alerts(request):
         ],
         safe=False,
     )
+    if clock == state.get("digest", "09:00"):
+        response["X-Digest"] = "1"
+    return response
 
 
 @login_required

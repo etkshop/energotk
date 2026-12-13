@@ -1,0 +1,21 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<style>td,th{padding:10px;text-align:left;border-bottom:1px solid #dae1ed}table{width:100%}main{overflow:auto}</style>
+<p><a href="/reports/funnel/">Воронка</a> · <a href="/reports/conversion/">Конверсия</a> · <a href="/reports/response-time/">Время реакции</a> · <a href="/settings/">Настройки</a></p>
+{% if kind == "funnel" %}
+<h1>Воронка по менеджерам</h1>
+<table><tr><th>Менеджер</th><th>Заявки</th><th>Счета</th><th>Оплаты</th><th>Отгрузки</th></tr>
+{% for manager,values in rows.items %}<tr><th>{{ manager }}</th>{% for v in values %}<td>{{ v }}</td>{% endfor %}</tr>{% empty %}<tr><td>Нет данных</td></tr>{% endfor %}</table>
+<p>Заявка — тред с датированным входящим письмом. Остальные этапы считаются по актуальным счетам. В оплатах учтена полная сумма, в отгрузках — подтверждение 📦.</p>
+{% elif kind == "conversion" %}
+<h1>Счёт → оплата</h1>
+{% if total %}<h2>{{ rate|floatformat:1 }} %</h2>Полностью оплачено {{ paid }} из {{ total }}. Частичные оплаты · {{ partial }}
+<p>Средний срок до полной оплаты по известным датам · {{ mean|floatformat:1|default:"—" }} дн.</p>{% else %}Нет счетов{% endif %}
+{% else %}
+<h1>Время реакции</h1>
+От первого входящего до первого исходящего письма в треде, в календарных минутах.
+<h2>Медиана · {{ median|floatformat:1|default:"—" }} мин.</h2>
+<h3>Самые долгие ответы</h3>
+{% for mins,id in worst %}<article><a href="/thread/{{ id }}/">Тред №{{ id }}</a> · {{ mins|floatformat:1 }} мин.</article>{% empty %}Нет ответов{% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+<div id="reading" role="status">{{ readers|join:", " }}{% if readers %} читает этот тред{% endif %}</div>
+<script>
+let activeThread=true;
+for(const event of ['pointerdown','keydown','scroll','focus','pointermove'])
+ window.addEventListener(event,()=>activeThread=true,true);
+async function heartbeat(){
+ const active=activeThread&&!document.hidden;
+ activeThread=false;
+ const response=await fetch('/presence/{{ current.pk }}/',{method:'POST',
+ headers:{'X-CSRFToken':document.querySelector('[name=csrfmiddlewaretoken]').value},
+ body:new URLSearchParams(active?{}:{idle:1})});
+ const names=await response.json();
+ document.querySelector('#reading').textContent=names.map(name=>name+' читает этот тред').join(' · ');
+ return names;
+}
+setInterval(()=>heartbeat().catch(()=>{}),30000);
+document.addEventListener('submit',async e=>{
+ const form=e.target;
+ if(!form.querySelector('[name=reply],[name=draft]'))return;
+ e.preventDefault();
+ let names;
+ try{names=await heartbeat()}catch{if(!confirm('Не удалось проверить занятость. Продолжить?'))return}
+ if(names?.length&&!confirm('Коллега '+names.join(', ')+' уже работает с этим тредом. Продолжить?'))return;
+ if(e.submitter?.name){
+  const copy=document.createElement('input');
+  copy.type='hidden';copy.name=e.submitter.name;copy.value=e.submitter.value;form.append(copy);
+ }
+ form.submit();
+});
+</script>

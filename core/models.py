@@ -179,3 +179,16 @@ class Candidate(m.Model):
 
     class Meta:
         unique_together = ("document", "message")
+
+
+class Preferences(m.Model):
+    data = m.JSONField(default=dict)
+
+
+class Presence(m.Model):
+    thread = m.ForeignKey(Thread, m.CASCADE)
+    user = m.ForeignKey(User, m.CASCADE)
+    seen = m.DateTimeField()
+
+    class Meta:
+        unique_together = ("thread", "user")
