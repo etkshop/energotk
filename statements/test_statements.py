@@ -97,3 +97,28 @@ def test_second_file_same_rows(review, tmp_path):
     book.save(tmp_path / "second.xlsx")
     call_command("import_statements", str(tmp_path))
     assert Payment.objects.count() == 5
+
+
+def test_identity_and_duplicate(tmp_path, client):
+    from .models import PossibleDuplicate
+
+    book = load_workbook("samples/statements/example.xlsx")
+    sheet = book.active
+    sheet.delete_rows(3, 4)
+    sheet.append([c.value for c in sheet[2]])
+    path = tmp_path / "id.xlsx"
+    book.save(path)
+    call_command("import_statements", str(path))
+    assert Payment.objects.count() == 1
+    pending = PossibleDuplicate.objects.get()
+    client.force_login(User.objects.create_user("reviewer"))
+    client.post("/statements/", {"duplicate": pending.pk, "decision": "new"})
+    call_command("import_statements", str(path))
+    assert Payment.objects.count() == 2
+    sheet["F1"] = "УИН"
+    sheet["F2"] = "0000123"
+    sheet["F3"] = "0000124"
+    book.save(path)
+    for _ in range(2):
+        call_command("import_statements", str(path))
+    assert Payment.objects.count() == 4

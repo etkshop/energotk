@@ -21,7 +21,11 @@ def outstanding():
         .annotate(paid=Sum("allocation__amount", default=Decimal(0)))
         .order_by("pk")
     )
-    return [i for i in invoices if i.total > i.paid]
+    for i in invoices:
+        i.match_inn = i.buyer_inn or (i.client.inn if i.client else "")
+    return [
+        i for i in invoices if i.number and i.total is not None and i.total > i.paid
+    ]
 
 
 def suggestions(payment, invoices=None):
@@ -45,9 +49,7 @@ def suggestions(payment, invoices=None):
     if matches:
         return "Номер счёта", matches
     same = [
-        i
-        for i in eligible
-        if i.client and payment.payer_inn and i.client.inn == payment.payer_inn
+        i for i in eligible if payment.payer_inn and i.match_inn == payment.payer_inn
     ]
     exact = [i for i in same if i.total - i.paid == remaining]
     if exact:

@@ -1,4 +1,5 @@
 from decimal import Decimal
+from hashlib import sha256
 
 from django import forms
 from django.contrib.auth.decorators import login_required
@@ -10,7 +11,7 @@ from django.views.decorators.http import require_http_methods
 from core.models import Allocation, Invoice, Payment
 
 from .matching import balance, outstanding, suggestions
-from .models import Rejection
+from .models import PossibleDuplicate, Rejection, StatementRow
 
 
 class Decision(forms.Form):
@@ -65,11 +66,35 @@ def decide(request):
     return redirect("statements")
 
 
+@transaction.atomic
+def resolve(request):
+    pending = get_object_or_404(
+        PossibleDuplicate.objects.select_for_update(),
+        pk=request.POST["duplicate"],
+        decision="",
+    )
+    decision = request.POST.get("decision")
+    if decision not in ("new", "same"):
+        return HttpResponseBadRequest()
+    if decision == "new":
+        original = pending.original
+        payment = original.payment
+        payment.pk = None
+        payment.bank_key = sha256(pending.origin.encode()).hexdigest()
+        payment.save(force_insert=True)
+        StatementRow.objects.create(
+            payment=payment, payer=original.payer, origin=pending.origin
+        )
+    pending.decision = decision
+    pending.save()
+    return redirect("statements")
+
+
 @login_required
 @require_http_methods(["GET", "POST"])
 def review(request):
     if request.method == "POST":
-        return decide(request)
+        return resolve(request) if "duplicate" in request.POST else decide(request)
     invoices = outstanding()
     payments = list(
         Payment.objects.select_related("statementrow")
@@ -81,5 +106,13 @@ def review(request):
         if payment.left > 0:
             payment.reason, payment.candidates = suggestions(payment, invoices)
     return render(
-        request, "statements.html", dict(payments=payments, invoices=invoices)
+        request,
+        "statements.html",
+        dict(
+            payments=payments,
+            invoices=invoices,
+            pending=PossibleDuplicate.objects.filter(decision="").select_related(
+                "original__payment"
+            ),
+        ),
     )

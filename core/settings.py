@@ -41,3 +41,4 @@ TEMPLATES = [
 ]
 LOGIN_URL = LOGOUT_REDIRECT_URL = "/login/"
 LOGIN_REDIRECT_URL = "/demo/"
+MEDIA_ROOT = "/app/media"

@@ -1,6 +1,7 @@
 x-app: &app
   build: .
   env_file: .env
+  volumes: [pdfs:/app/media]
   environment:
     PGHOST: db
 services:
@@ -32,3 +33,4 @@ services:
     command: python manage.py worker
 volumes:
   data:
+  pdfs:
