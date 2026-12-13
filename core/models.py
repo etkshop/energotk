@@ -193,3 +193,19 @@ class Presence(m.Model):
 
     class Meta:
         unique_together = ("thread", "user")
+
+
+class MailboxSettings(m.Model):
+    mailbox = m.EmailField()
+    protocol = m.CharField(max_length=4, choices={"imap": "IMAP", "smtp": "SMTP"})
+    host = m.CharField(max_length=253)
+    port = m.PositiveIntegerField()
+    login = m.CharField(max_length=254)
+    encrypted_password = m.TextField(editable=False)
+    ssl = m.BooleanField(default=True)
+    revision = m.PositiveIntegerField(default=0)
+    last_sync = m.DateTimeField(null=True)
+    status = m.TextField(blank=True)
+
+    class Meta:
+        unique_together = ("mailbox","protocol")

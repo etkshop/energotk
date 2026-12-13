@@ -1,0 +1,52 @@
+<h2>Почтовые серверы</h2>
+<p class="muted">Снятый флажок SSL/TLS включает STARTTLS. Для сохранённого пароля оставьте поле пустым. SMTP проверяется без отправки.</p>
+{% for index,address,connections in servers %}
+<section class="server" id="mail{{ index }}">
+<label>Ящик<input readonly value="{{ address }}"></label>
+<div class="pair">
+{% for protocol,fields,obj in connections %}
+<form action="/settings/mail/{{ index }}/{{ protocol }}/" method="post" class="protocol" data-protocol="{{ protocol }}">{% csrf_token %}
+<h3>{{ protocol|upper }}</h3>
+{% for field in fields %}<div class="field"><label for="{{ field.id_for_label }}">{% if field.name == "ssl" %}{{ field }} {{ field.label }}{% else %}{{ protocol|upper }}-{{ field.label|lower }}{% endif %}</label>
+{% if field.name != "ssl" %}{{ field }}{% endif %}</div>{% endfor %}
+<button class="primary">Сохранить</button><button name="check" value="1">Проверить подключение</button>
+<p role="status" class="{% if 'Ошибка' in obj.status %}risk{% else %}ok{% endif %}">{{ obj.status }}</p>
+{% if protocol == 'imap' %}<small>Последняя синхронизация: {% if obj.last_sync %}{{ obj.last_sync|timesince }} назад{% else %}ещё не выполнялась{% endif %}</small>{% endif %}
+</form>
+{% endfor %}</div></section>
+{% endfor %}
+<script>
+for(const account of document.querySelectorAll('.protocol')){
+ const sync=async()=>{
+  const result=await fetch(account.action,{cache:'no-store'});
+  if(!result.ok||result.redirected)return;
+  const data=await result.json(), current=account.querySelector('[role=status]');
+  current.textContent=data.message;
+  current.className=data.ok?'ok':'risk';
+  account.querySelector('small').textContent='Последняя синхронизация: '+data.last;
+  if(data.running)setTimeout(sync,3000)
+ };
+ account.addEventListener('refresh',()=>setTimeout(sync,1000));
+ if(account.dataset.protocol==='imap'&&['В очереди','Синхронизация…'].includes(account.querySelector('[role=status]').textContent))sync();
+ account.onsubmit=async event=>{
+  event.preventDefault();
+  const status=account.querySelector('[role=status]'), data=new FormData(account);
+  if(event.submitter?.name==='check')data.set('check','1');
+  status.className='muted';status.textContent='Подождите…';
+  for(const btn of account.querySelectorAll('button'))btn.disabled=true;
+  try{
+   const response=await fetch(account.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+   if(response.redirected){location.assign(response.url);return}
+   const value=await response.json();
+   if(value.saved){
+    const secret=account.querySelector('[type=password]');
+    secret.value='';secret.placeholder='••••••••';
+    if(value.sync)account.closest('.pair').querySelector('[data-protocol=imap]').dispatchEvent(new Event('refresh'));
+   }
+   status.textContent=value.message;
+   status.className=value.ok?'ok':'risk';
+  }catch{status.className='risk';status.textContent='Ошибка подключения'}
+  finally{for(const btn of account.querySelectorAll('button'))btn.disabled=false}
+ }
+}
+</script>

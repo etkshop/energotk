@@ -2,21 +2,21 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Почта · Barabachka</title>
-<style>{% include "demo.css" %}</style></head>
+<style>{% include "demo.css" %}{% include "ui.css" %}</style></head>
 <body>
-<nav>
-<a href="/drafts/" style="color:white;padding:8px" title="Написать · Черновики" aria-label="Черновики">✎</a>
-<strong>Б</strong>
+<nav class="rail">
+<a href="/drafts/"  title="Написать · Черновики" aria-label="Черновики">✎</a>
+<hr>
 <button id="mail" title="Переписки" aria-label="Переписки">✉</button>
 <button data-panel="Счета" title="Счета">▤</button>
 <button data-panel="Клиенты" title="Клиенты">♙</button>
 <button id="bells" title="Напоминания">🔔</button>
-<a style="color:white" href="/reports/funnel/" title="Отчёты">▥</a>
-<a style="color:white" href="/settings/" title="Настройки">⚙</a>
+<a  href="/reports/funnel/" title="Отчёты">▥</a>
+<a  href="/settings/" title="Настройки">⚙</a>
 <form method="post" action="/logout/">{% csrf_token %}<button title="Выйти">↪</button></form>
 </nav>
 <section id="list">
-<header><h2>Почта</h2><button id="commands">Команды <kbd>Ctrl K</kbd></button></header>
+<header><h2>Почта</h2><button id="commands"><kbd>Ctrl K</kbd></button>{% include "write.html" %}</header>
 <div id="queues">
 <button data-q="all">Входящие <b></b></button>
 {% for q in queues %}<button data-q="{{ forloop.counter0 }}">{{ q }} <b></b></button>{% endfor %}
@@ -32,7 +32,7 @@
 <p id="empty" hidden>В этой очереди нет писем</p>
 </div></section>
 <main>
-<header><button id="back" title="Назад">←</button><a href="/">Очереди M5</a><small>Тестовая почта</small>
+<header><button id="back" title="Назад">←</button><a href="/">Очереди</a><small>Тестовая почта</small>
 <button id="paletteBtn">Поиск <kbd>Ctrl K</kbd></button><span>{{ user.username }}</span></header>
 <div id="reader">
 <div id="intro" hidden>Выберите переписку и нажмите Enter</div>
@@ -57,4 +57,4 @@
 <div id="choices"></div></dialog>
 <output hidden></output>
 {{ marks|json_script:"marks" }}
-<script>{% include "demo.js" %}</script></body></html>
+<script>{% include "demo.js" %}</script>{% include "compose.html" %}</body></html>

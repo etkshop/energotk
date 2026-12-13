@@ -11,7 +11,7 @@
 {% if obj.fetched_at %}<details><summary>DaData · {{ obj.fetched_at|date:"d.m.Y H:i" }}</summary>
 {% for key,value in obj.registry.items %}<div>{{ value }}</div>{% endfor %}</details>{% endif %}
 {% for field in form %}{% if field.name != "inn" %}<p>{{ field.label_tag }}{{ field }}{{ field.errors }}</p>{% endif %}{% endfor %}
-<button>Сохранить</button> <a href="/clients/">Новый клиент</a>
+<button class="primary">Сохранить</button> <a href="/clients/">Новый клиент</a>
 </form>
 <h2>Клиенты</h2>
 {% for c in clients %}<article><a href="/clients/{{ c.pk }}/">{{ c.name }} · {{ c.inn }}</a></article>{% endfor %}
