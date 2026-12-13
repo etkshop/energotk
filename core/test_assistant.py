@@ -120,6 +120,25 @@ def test_branch_choice_and_cache(client, settings):
     stamp = obj.fetched_at
     assert stamp and obj.registry["region"] == "г Москва"
     with patch("core.assistant.api", return_value=dict(suggestions=[company, company])):
-        assert "вручную" in client.post(url, {"lookup": "1"}).content.decode()
+        page = client.post(url, {"lookup": "1"})
     obj.refresh_from_db()
     assert obj.fetched_at == stamp and obj.name == "Test"
+    token = page.context["branches"][1][1]
+    client.post(url, {"branch": token})
+    obj.refresh_from_db()
+    assert obj.kpp == "123456789" and obj.name == "Тест"
+
+
+def test_selection(client):
+    from .models import Action, Message
+
+    msg = ingest(b"From: a@example.test\n\nprivate")
+    last = Message.objects.create(thread=msg.thread, digest="last", body="ok")
+    url = f"/assistant/{msg.thread_id}/"
+    with patch("core.assistant.analyze", return_value=None) as analyze:
+        client.post(url)
+        assert list(analyze.call_args.args[0]) == [last.pk]
+    client.post(url, {"mail": [msg.pk]})
+    log = Action.objects.get(operation="AI_MOCK")
+    assert log.object_id == msg.pk and log.actor.username == "test"
+    assert client.post(url, {"mail": ["99999"]}).status_code == 400

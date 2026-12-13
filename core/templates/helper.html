@@ -8,6 +8,10 @@
 <div id="help" hidden>
 <button type="button" style="float:right" onclick="this.parentNode.hidden=true">Закрыть</button>
 <strong>AI-помощник · черновик</strong>
+<form id="selection">
+{% for m in messages %}<label style="display:block"><input type="checkbox" name="mail" value="{{ m.pk }}" {% if forloop.last %}checked{% endif %}>№{{ m.pk }} · {{ m.subject }} · {{ m.sent_at|date:"d.m H:i" }}</label>{% endfor %}
+<p>В AI будут отправлены <span>1</span> писем. Убедитесь, что нет конфиденциальных данных</p>
+<button>Разобрать выбранные</button></form>
 <div id="analysis" aria-live="polite"></div></div>
 <script>
 document.querySelector('#askAI').onclick=async function(){
@@ -18,14 +22,26 @@ document.querySelector('#askAI').onclick=async function(){
  }else document.querySelector('main .scroll').prepend(box);
  box.parentNode.scrollTop=0;
  box.hidden=false;
- this.disabled=true;
+}
+const selectionForm=document.querySelector('#selection');
+selectionForm.onchange=function(){
+ const count=this.querySelectorAll(':checked').length;
+ this.querySelector('span').textContent=count;
+ this.querySelector('button').disabled=!count;
+ document.querySelector('#analysis').replaceChildren();
+}
+selectionForm.onsubmit=async function(event){
+ event.preventDefault();
+ const result=document.querySelector('#analysis'),data=new FormData(this);
+ if(!data.has('mail')) return;
+ for(const field of this.elements)field.disabled=true;
  result.textContent='Разбираем переписку…';
  try{
-   const response=await fetch('/assistant/{{ current.pk }}/',{method:'POST',
+   const response=await fetch('/assistant/{{ current.pk }}/',{method:'POST',body:data,
      headers:{'X-CSRFToken':document.querySelector('[name=csrfmiddlewaretoken]').value}});
    if(!response.ok||response.redirected) throw Error();
    result.innerHTML=await response.text();
  }catch{result.textContent='AI недоступен'}
- finally{this.disabled=false}
+ finally{for(const field of this.elements)field.disabled=false}
 }
 </script>

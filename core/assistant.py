@@ -7,12 +7,13 @@ from http.client import HTTPException, HTTPSConnection
 from django import forms
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
+from django.core import signing
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .models import Client, Thread
+from .models import Action, Client, Thread
 from .outbox.models import Draft
 
 ERRORS = (
@@ -33,7 +34,7 @@ reply (деловой черновик ответа без обещаний), lo
 Неизвестные позиции и данные доставки пропусти."""
 
 
-def api(host, path, auth, data):
+def api(host, path, auth, data, on_sent=None):
     conn = HTTPSConnection(host, timeout=6)
     try:
         conn.request(
@@ -42,6 +43,8 @@ def api(host, path, auth, data):
             json.dumps(data),
             {"Content-Type": "application/json", "Authorization": auth},
         )
+        if on_sent:
+            on_sent()
         response = conn.getresponse()
         if response.status != 200:
             raise ValueError
@@ -67,9 +70,10 @@ def rules(messages):
     return dict(delivery=facts, items=items, summary=[], reply="")
 
 
-def analyze(messages, previous):
+def analyze(messages, on_sent):
     result = rules(messages)
     if settings.MOCK_API:
+        on_sent()
         result.update(
             summary=[
                 "Получена заявка.",
@@ -82,7 +86,7 @@ def analyze(messages, previous):
         return result
     if not settings.AI_API_KEY or not settings.AI_MODEL:
         return None
-    content = json.dumps(dict(messages=messages, previous=previous), ensure_ascii=False)
+    content = json.dumps(dict(messages=messages), ensure_ascii=False)
     for model in [settings.AI_MODEL, settings.AI_STRONG_MODEL]:
         if not model:
             break
@@ -99,6 +103,7 @@ def analyze(messages, previous):
                     dict(role="user", content=content),
                 ],
             ),
+            on_sent=on_sent,
         )
         out = json.loads(raw["choices"][0]["message"]["content"])
         if out.get("low") is not True:
@@ -135,6 +140,13 @@ def analyze(messages, previous):
 def assistant(request, pk):
     thread = get_object_or_404(Thread, pk=pk)
     rows = thread.message_set.order_by("sent_at", "id")
+    selected = request.POST.getlist("mail")
+    if selected:
+        rows = [m for m in rows if str(m.pk) in selected]
+        if len(rows) != len(selected):
+            return HttpResponseBadRequest()
+    else:
+        rows = list(rows)[-1:]
     messages = {
         m.pk: re.sub(r"[ \t]+", " ", m.subject + "\n" + m.body).strip() for m in rows
     }
@@ -167,13 +179,22 @@ def assistant(request, pk):
         )
         return redirect("editor", pk=draft.pk)
     if not result:
-        previous = (
-            cached.get("result", {}).get("summary", [])
-            if cached.get("mock") == settings.MOCK_API
-            else []
-        )
+
+        def log_send():
+            Action.objects.bulk_create(
+                [
+                    Action(
+                        actor=request.user,
+                        entity="core_message",
+                        object_id=i,
+                        operation="AI_MOCK" if settings.MOCK_API else "AI_SENT",
+                    )
+                    for i in messages
+                ]
+            )
+
         try:
-            result = analyze(messages, previous)
+            result = analyze(messages, log_send)
         except ERRORS:
             result = None
         if result:
@@ -186,6 +207,7 @@ def assistant(request, pk):
         dict(
             key=key,
             thread=thread,
+            selected=messages,
             result=result or rules(messages),
             offline=not result,
             mock=settings.MOCK_API,
@@ -229,7 +251,11 @@ def lookup(inn):
         "Token " + settings.DADATA_TOKEN,
         dict(query=inn),
     )
-    (company,) = response["suggestions"]
+    choices = [branch_data(inn, c) for c in response["suggestions"]]
+    return choices if len(choices) > 1 else choices[0]
+
+
+def branch_data(inn, company):
     data = company["data"]
     if data["inn"] != inn:
         raise ValueError
@@ -248,6 +274,20 @@ def lookup(inn):
 @login_required
 def clients(request, pk=None):
     obj = get_object_or_404(Client, pk=pk) if pk else Client()
+    branches = []
+    salt = f"branch-{request.user.pk}-{pk}"
+    if request.method == "POST" and "branch" in request.POST:
+        try:
+            details, stamp = signing.loads(
+                request.POST["branch"], salt=salt, max_age=900
+            )
+        except signing.BadSignature:
+            return HttpResponseBadRequest("Обновите список подразделений.")
+        form = Details(details, instance=obj)
+        if not form.is_valid():
+            return HttpResponseBadRequest()
+        obj.registry, obj.fetched_at = details, datetime.fromisoformat(stamp)
+        return redirect("client", pk=form.save().pk)
     notice = ""
     initial = {}
     if request.method == "POST" and "lookup" in request.POST:
@@ -256,7 +296,13 @@ def clients(request, pk=None):
             inn = Details.base_fields["inn"].clean(request.POST.get("inn", obj.inn))
             initial = lookup(inn)
             received = timezone.now()
-            if obj.pk and obj.inn == inn:
+            if isinstance(initial, list):
+                branches = [
+                    (d, signing.dumps([d, received.isoformat()], salt=salt))
+                    for d in initial
+                ]
+                initial = request.POST.dict()
+            elif obj.pk and obj.inn == inn:
                 obj.registry, obj.fetched_at = initial, received
                 obj.save(update_fields=["registry", "fetched_at"])
             else:
@@ -286,6 +332,7 @@ def clients(request, pk=None):
             form=form,
             obj=obj,
             notice=notice,
+            branches=branches,
             mock=settings.MOCK_API,
             clients=Client.objects.order_by("name"),
         ),

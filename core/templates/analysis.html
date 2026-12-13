@@ -12,5 +12,5 @@
 <h3>Черновик ответа</h3><pre>{{ result.reply }}</pre>
 Проверьте получателя и текст. Существующий ответ откроется без замены.
 <form method="post" action="/assistant/{{ thread.pk }}/">{% csrf_token %}
-<button name="draft" value="{{ key }}">Открыть черновик к последнему письму</button></form>
+{% for id in selected %}<input type="hidden" name="mail" value="{{ id }}">{% endfor %}<button name="draft" value="{{ key }}">Открыть черновик к последнему письму</button></form>
 {% endif %}
