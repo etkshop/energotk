@@ -1,19 +1,11 @@
 {% load l10n %}<!doctype html>
 <html lang="ru"><meta charset="utf-8"><title>Сопоставление платежей</title>
-<style>
-body{background:#f4f6fb;color:#1b2b45;font:15px/1.5 system-ui;margin:3vw}
-table{width:100%;border-spacing:0;border:1px solid #dae1ed;border-radius:12px;background:white}
-td,th{padding:16px;text-align:left;border-bottom:1px solid #e6ebf4;vertical-align:top}
-th,small{color:#596883}small{display:block}td:first-child{width:28%;overflow-wrap:anywhere}
-button,input,select{padding:8px;border-radius:6px;border:1px solid #ced8e7;background:white;font:inherit}
-input{width:114px}select{max-width:380px}summary,button{cursor:pointer;color:#274dbe}
-button:first-of-type{background:#274dbe;color:white}details{margin:8px 0}
-strong{color:#946117}b{font-size:17px}
-</style>
-<a href="/">← Почта</a><h1>Сопоставление платежей</h1>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% include "page.html" with layout="wide" %}
+<main class="compact"><h1>Сопоставление платежей</h1>
 <form method="post" enctype="multipart/form-data">{% csrf_token %}
 <label>Выписка <input style="width:auto" name="statement" type="file" accept=".xlsx,.mxl" required></label>
-<button name="upload">Импортировать</button></form>
+<button class="primary" name="upload">Импортировать</button></form>
 {% if notice %}<p role="status"><strong>{{ notice }}</strong></p>{% endif %}
 <p>Укажите сумму для выбранного счёта. Если платёж покрывает несколько счетов, подтвердите каждую часть отдельно.</p>
 {% for d in pending %}
@@ -53,4 +45,4 @@ strong{color:#946117}b{font-size:17px}
 {% endfor %}
 {% else %}<td colspan="3">Распределено</td></tr>{% endif %}
 {% empty %}<tr><td colspan="4">Нет платежей. Импортируйте выписку XLSX или MXL.</td></tr>{% endfor %}
-</table></html>
+</table></main></body></html>

@@ -2,12 +2,12 @@
 {% block content %}
 <h1>Письмо №{{ item.pk }}</h1>
 <form id="editor" method="post">{% csrf_token %}
-<fieldset {% if item.status != 'draft' %}disabled{% endif %}>{{ form.as_p }}
+<fieldset {% if item.status != 'draft' %}disabled{% endif %}>{% include "fields.html" %}
 {% if templates %}<select id="snippets" aria-label="Шаблон">
 {% for title,text in templates.items %}<option value="{{ text }}">{{ title }}</option>{% endfor %}</select>
 <button type="button" onclick="const field=document.querySelector('#id_body');field.setRangeText(document.querySelector('#snippets').value,field.selectionStart,field.selectionEnd,'end');field.dispatchEvent(new Event('input',{bubbles:true}))">Вставить шаблон</button>{% endif %}</fieldset>
 <div id="actions" {% if item.status != 'draft' %}hidden{% endif %}>
-<button value="send">Отправить</button><button value="save">Сохранить черновик</button>
+<button class="primary" value="send">Отправить</button><button class="primary" value="save">Сохранить черновик</button>
 <a href="/drafts/">Отмена</a></div>
 <button id="undo" value="cancel" hidden>Отменить</button>
 <output aria-live="polite">{{ item.get_status_display }}</output>

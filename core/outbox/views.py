@@ -4,18 +4,47 @@ from math import ceil
 from django import forms
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
+from django.db.models import OuterRef, Subquery
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
-from core.models import Message
+from core.models import Message, Thread
 from core.preferences import templates
 
 from .models import Draft
 
 
+class ThreadChoice(forms.ModelChoiceField):
+    def label_from_instance(self, obj):
+        return f"№{obj.pk} · {obj.latest or 'Без темы'}"
+
+
+def latest():
+    return Message.objects.order_by("-sent_at", "-pk")
+
+
 class Editor(forms.ModelForm):
+    thread = ThreadChoice(
+        label="В ответ на тред",
+        required=False,
+        empty_label="Новое письмо",
+        queryset=Thread.objects.annotate(
+            latest=Subquery(
+                latest().filter(thread_id=OuterRef("pk")).values("subject")[:1]
+            )
+        )
+        .exclude(latest=None)
+        .order_by("-pk"),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.reply_id:
+            self.initial["thread"] = self.instance.reply.thread_id
+        self.order_fields(["thread", "recipient", "subject", "body"])
+
     class Meta:
         model = Draft
         fields = ["recipient", "subject", "body"]
@@ -27,8 +56,14 @@ class Editor(forms.ModelForm):
 def drafts(request):
     if request.method == "GET":
         return render(request, "drafts.html", {"items": Draft.objects.order_by("-pk")})
-    if "reply" in request.POST:
-        msg = get_object_or_404(Message, pk=request.POST["reply"])
+    if "reply" in request.POST or request.POST.get("thread"):
+        if "reply" in request.POST:
+            msg = get_object_or_404(Message, pk=request.POST["reply"])
+        else:
+            thread = get_object_or_404(Thread, pk=request.POST["thread"])
+            msg = latest().filter(thread=thread).first()
+            if not msg:
+                return JsonResponse({"error": "Пустой тред"}, status=400)
         item, _ = Draft.objects.exclude(status="sent").get_or_create(
             reply=msg,
             defaults={"recipient": msg.sender, "subject": ("Re: " + msg.subject)[:255]},
@@ -87,6 +122,25 @@ def editor(request, pk):
             return JsonResponse(
                 {"error": "Проверьте адрес, тему и текст письма."}, status=400
             )
+        if "thread" in request.POST:
+            thread = form.cleaned_data["thread"]
+            if not thread:
+                item.reply = None
+            elif not item.reply_id or item.reply.thread_id != thread.pk:
+                item.reply = latest().select_for_update().filter(thread=thread).first()
+                if (
+                    not item.reply
+                    or Draft.objects.exclude(status="sent")
+                    .exclude(pk=item.pk)
+                    .filter(reply=item.reply)
+                    .exists()
+                ):
+                    return JsonResponse(
+                        {
+                            "error": "Для письма уже есть активный ответ. Выберите другой тред."
+                        },
+                        status=400,
+                    )
         if action == "send":
             item.status = "queued"
             item.due = timezone.now() + timedelta(seconds=7)

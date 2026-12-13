@@ -3,13 +3,14 @@ from django.urls import path
 
 from statements.views import review
 
-from . import assistant, preferences, queues, reports
+from . import assistant, mailboxes, preferences, queues, reports
 from .cards import invoices, pdf
 from .demo import demo
 from .outbox.views import drafts, editor
 from .views import confirm, inbox
 
 urlpatterns = [
+    path("settings/mail/<int:index>/<str:protocol>/", mailboxes.configure),
     path("settings/", preferences.options),
     path("presence/<int:pk>/", reports.heartbeat),
     *[

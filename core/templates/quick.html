@@ -1,0 +1,18 @@
+<dialog id="quick"><input type="search" aria-label="Поиск" placeholder="Поиск в текущей очереди и разделах">
+<div><a href="/drafts/">Исходящие</a><a href="/invoices/">Счета</a><a href="/clients/">Клиенты</a>
+<a href="/settings/">Настройки</a><a href="/reports/funnel/">Отчёты</a></div></dialog>
+<script>
+(()=>{
+ const menu=document.querySelector('#quick'),query=menu.querySelector('input');
+ for(const row of document.querySelectorAll('a[data-thread]')){
+   const link=document.createElement('a'); link.href=row.href;
+   link.textContent=row.querySelector('.subject').textContent+' · '+row.querySelector('.sender').textContent;
+   menu.querySelector('div').append(link);
+ }
+ const show=()=>{menu.showModal();query.focus();query.select()};
+ document.querySelector('#search').onclick=show;
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();show()}});
+ query.oninput=()=>{for(const a of menu.querySelectorAll('a'))a.hidden=!a.textContent.toLowerCase().includes(query.value.toLowerCase())};
+ query.onkeydown=e=>{if(e.code==='Enter')menu.querySelector('a:not([hidden])')?.click()};
+})();
+</script>

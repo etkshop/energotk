@@ -1,0 +1,42 @@
+<form id="compose" hidden action="/drafts/" method="post" target="composer">{% csrf_token %}
+{% if current %}<input type="hidden" name="thread" value="{{ current.pk }}">{% endif %}
+{% if invoice.thread_id %}<input type="hidden" name="thread" value="{{ invoice.thread_id }}">{% endif %}
+</form>
+<button id="floating" form="compose" title="Написать (C)" aria-label="Создать письмо"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M3 7h8M7 3v8"/></svg></button>
+<dialog id="composeWindow" aria-label="Новое письмо"><div><strong>Новое письмо</strong><button type="button" aria-label="Закрыть" onclick="this.closest('dialog').close()">✕</button></div></dialog>
+<script>
+(()=>{
+ const composer=document.getElementById('compose'),modal=document.getElementById('composeWindow');
+ document.querySelectorAll('.rail a:not(.brand)').forEach(link=>{
+  if(location.pathname!=='/' && location.pathname.split('/')[1]===link.pathname.split('/')[1])link.setAttribute('aria-current','page');
+ });
+ if(window!==window.top){
+  document.body.classList.add('embedded');
+  document.addEventListener('click',event=>{
+   if(event.target.closest('#actions a')){event.preventDefault();parent.document.querySelector('#composeWindow').close()}
+  });
+  return;
+ }
+ composer.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(modal.open)return;
+  if(composer.elements.thread && typeof heartbeat==='function'){
+   try{
+    const names=await heartbeat();
+    if(names.length&&!confirm('Коллега '+names.join(', ')+' уже работает с этим тредом. Продолжить?'))return;
+   }catch{if(!confirm('Не удалось проверить занятость. Продолжить?'))return}
+  }
+  if(modal.open)return;
+  const frame=document.createElement('iframe');
+  frame.name='composer';frame.title='Редактор письма';
+  modal.append(frame);
+  modal.showModal();
+  composer.submit();
+ });
+ modal.addEventListener('close',()=>modal.querySelector('iframe')?.remove());
+ document.addEventListener('keydown',e=>{
+  if(e.code!=='KeyC'||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.isContentEditable||e.target.closest?.('input,textarea,select'))return;
+  e.preventDefault();composer.requestSubmit();
+ });
+})();
+</script>

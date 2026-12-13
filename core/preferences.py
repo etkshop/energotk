@@ -11,6 +11,7 @@ from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
 from .assistant import analyze, lookup
+from .mailboxes import mail_forms
 from .models import Invoice, Preferences, UIState, User
 from .reports import label
 
@@ -123,7 +124,9 @@ def options(request):
                 if region.strip() and region.strip() in seen:
                     form.add_error(None, "Регион указан несколько раз.")
                     return render(
-                        request, "options.html", dict(form=form, regions=regions)
+                        request,
+                        "options.html",
+                        dict(form=form, regions=regions, servers=mail_forms()),
                     )
                 seen.add(region.strip())
         items = values["skus"].splitlines() + values.pop("csv")
@@ -141,6 +144,7 @@ def options(request):
         dict(
             form=form,
             regions=regions,
+            servers=mail_forms(),
             check=check,
             saved="saved" in request.GET,
             ai=bool(settings.AI_API_KEY),

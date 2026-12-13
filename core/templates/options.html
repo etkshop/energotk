@@ -11,7 +11,8 @@
 {% for f in form %}{% if f.name|slice:":4" != "user" %}
 {% if f.name == 'days' %}<h2>Личные настройки</h2>Одинаковые часы начала и окончания отключают тихий режим.{% endif %}
 <p>{{ f.label_tag }} {{ f }} {{ f.errors }}</p>{% endif %}{% endfor %}
-<button>Сохранить</button></form>
+<button class="primary">Сохранить</button></form>
+{% include "servers.html" %}
 <h2>Ключи API</h2>
 <p>Ключи меняются только в .env</p>
 <p>AI_API_KEY · {{ ai|yesno:"задан,не задан" }}<br>DADATA_TOKEN · {{ dadata|yesno:"задан,не задан" }}</p>

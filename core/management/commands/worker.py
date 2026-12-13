@@ -3,6 +3,7 @@ from time import sleep
 from django.core.management.base import BaseCommand
 from django.db import close_old_connections, transaction
 
+from core.mailboxes import sync_one
 from core.models import Job
 from core.outbox.worker import deliver_one
 
@@ -10,7 +11,10 @@ from core.outbox.worker import deliver_one
 @transaction.atomic
 def process_one():
     job = (
-        Job.objects.select_for_update(skip_locked=True).filter(status="pending").first()
+        Job.objects.select_for_update(skip_locked=True)
+        .filter(status="pending")
+        .exclude(kind="imap")
+        .first()
     )
     if not job:
         return False
@@ -26,7 +30,7 @@ class Command(BaseCommand):
 
     def handle(self, once, **options):
         while True:
-            processed = deliver_one() or process_one()
+            processed = deliver_one() or sync_one() or process_one()
             if once:
                 return
             close_old_connections()
