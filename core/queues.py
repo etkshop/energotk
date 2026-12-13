@@ -157,11 +157,11 @@ def update(request):
                 Thread.objects.select_for_update(), pk=data.get("thread")
             )
             flag = data.get("flag")
-            if flag not in ("waiting", "done", "carrier"):
+            if flag not in ("waiting", "done", "carrier", "is_request"):
                 return HttpResponseBadRequest()
             obj = (
                 t
-                if flag == "carrier"
+                if flag in ("carrier", "is_request")
                 else ThreadMark.objects.get_or_create(user=user, thread=t)[0]
             )
             setattr(obj, flag, not getattr(obj, flag))

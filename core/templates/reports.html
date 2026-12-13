@@ -4,17 +4,20 @@
 <p><a href="/reports/funnel/">Воронка</a> · <a href="/reports/conversion/">Конверсия</a> · <a href="/reports/response-time/">Время реакции</a> · <a href="/settings/">Настройки</a></p>
 {% if kind == "funnel" %}
 <h1>Воронка по менеджерам</h1>
-<table><tr><th>Менеджер</th><th>Заявки</th><th>Счета</th><th>Оплаты</th><th>Отгрузки</th></tr>
-{% for manager,values in rows.items %}<tr><th>{{ manager }}</th>{% for v in values %}<td>{{ v }}</td>{% endfor %}</tr>{% empty %}<tr><td>Нет данных</td></tr>{% endfor %}</table>
-<p>Заявка — тред с датированным входящим письмом. Остальные этапы считаются по актуальным счетам. В оплатах учтена полная сумма, в отгрузках — подтверждение 📦.</p>
+<table><tr><th>Менеджер</th><th>Входящие треды</th><th>Подтверждённые заявки</th><th>Счета</th><th>Оплаты</th><th>Отгрузки</th></tr>
+{% for manager,values in rows.items %}<tr><th>{{ manager }}</th>{% for v in values %}<td>{{ v }}</td>{% endfor %}</tr>{% empty %}<tr><td>Нет данных</td></tr>{% endfor %}<tr><th>Всего</th>{% for v in totals %}<th>{{ v }}</th>{% endfor %}</tr></table>
+<p>Входящие учитываются один раз на тред. Заявки отмечаются менеджером вручную. Остальные этапы считаются по актуальным счетам. В оплатах учтена полная сумма, в отгрузках — подтверждение 📦.</p>
 {% elif kind == "conversion" %}
 <h1>Счёт → оплата</h1>
-{% if total %}<h2>{{ rate|floatformat:1 }} %</h2>Полностью оплачено {{ paid }} из {{ total }}. Частичные оплаты · {{ partial }}
+{% if total %}<h2>{{ rate|floatformat:1 }} %</h2>Полностью оплачено {{ paid }} из {{ total }}. Частичные оплаты · {{ partial }} из {{ total }} ({{ partial_rate|floatformat:1 }} %)
+{% for bill,date in coverage %}<article>Счёт № {{ bill.number }} · Дата полного покрытия · {{ date|date:"d.m.Y"|default:"нет даты" }}</article>{% endfor %}
 <p>Средний срок до полной оплаты по известным датам · {{ mean|floatformat:1|default:"—" }} дн.</p>{% else %}Нет счетов{% endif %}
 {% else %}
 <h1>Время реакции</h1>
 От первого входящего до первого исходящего письма в треде, в календарных минутах.
 <h2>Медиана · {{ median|floatformat:1|default:"—" }} мин.</h2>
+<h3>Без ответа · {{ unanswered|length }}</h3>
+{% for age,id in unanswered %}<article><a href="/thread/{{ id }}/">Тред №{{ id }}</a> · {% if age == None %}нет даты входящего{% else %}ожидает {{ age|floatformat:1 }} мин.{% endif %}</article>{% endfor %}
 <h3>Самые долгие ответы</h3>
 {% for mins,id in worst %}<article><a href="/thread/{{ id }}/">Тред №{{ id }}</a> · {{ mins|floatformat:1 }} мин.</article>{% empty %}Нет ответов{% endfor %}
 {% endif %}

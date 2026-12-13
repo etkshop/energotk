@@ -16,6 +16,7 @@ class Client(m.Model):
 
 
 class Thread(m.Model):
+    is_request = m.BooleanField(default=False)
     assistant = m.JSONField(default=dict, blank=True)
     carrier = m.BooleanField(default=False)
     client = m.ForeignKey(Client, m.PROTECT, null=True)

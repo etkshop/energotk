@@ -165,6 +165,8 @@ def merge_threads(target, others):
         for other in {pair.left_id, pair.right_id} - others - {target}:
             left, right = sorted((target, other))
             MergeRequest.objects.get_or_create(left_id=left, right_id=right)
+    if Thread.objects.filter(pk__in=others, is_request=True).exists():
+        Thread.objects.filter(pk=target).update(is_request=True)
     Invoice.objects.filter(thread_id__in=others).update(thread_id=target)
     Message.objects.filter(thread_id__in=others).update(thread_id=target)
     ThreadKey.objects.filter(thread_id__in=others).update(thread_id=target)

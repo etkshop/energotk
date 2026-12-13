@@ -59,6 +59,7 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <span>{{ t.subject|default:"Без темы" }}</span><span><small>{{ t.sender }}</small></span></a>
 <form class="controls" method="post" action="/queues/?q={{ active }}">{% csrf_token %}
 <input type="hidden" name="thread" value="{{ t.pk }}">
+<button name="flag" value="is_request" aria-pressed="{{ t.is_request|yesno:'true,false' }}">Заявка</button>
 <button name="flag" value="waiting" aria-pressed="{{ t.mark.waiting|yesno:'true,false,false' }}">⏳ Жду</button>
 <button name="flag" value="done" aria-pressed="{{ t.mark.done|yesno:'true,false,false' }}">✓ Обработано</button>
 <button name="flag" value="carrier" aria-pressed="{{ t.carrier|yesno:'true,false' }}">🚚 ТК</button>
