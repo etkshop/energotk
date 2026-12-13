@@ -10,6 +10,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "core",
+    "core.outbox",
     "statements",
 ]
 MIDDLEWARE = [
@@ -43,3 +44,6 @@ LOGIN_URL = LOGOUT_REDIRECT_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 TIME_ZONE = os.getenv("APP_TIME_ZONE", "UTC")
 MEDIA_ROOT = "/app/media"
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = "/app/outgoing"
+DEFAULT_FROM_EMAIL = "manager@example.test"

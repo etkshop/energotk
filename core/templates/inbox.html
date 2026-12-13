@@ -36,6 +36,7 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <input type="checkbox" id="list" {% if not current %}checked{% endif %} aria-label="Список переписок">
 <input type="checkbox" id="panel" aria-label="Скрыть сведения">
 <nav aria-label="Разделы">
+<a href="/drafts/" style="color:white;padding:8px" title="Написать · Черновики" aria-label="Черновики">✎</a>
 <label for="list"><svg viewBox="0 0 24 24"><title>Почта</title><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg></label>
 <a href="/invoices/" title="Счета" style="color:white;padding:8px">▤</a>
 <svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
@@ -66,7 +67,12 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <button name="remove" value="{{ alarm.pk }}" title="Снять напоминание">×</button>{% endfor %}
 </form>
 {% empty %}<p>Здесь пока нет писем</p>{% endfor %}</div></section>
-<main><header>Письмо <small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
+<main><header>Письмо
+{% if current %}<form method="post" action="/drafts/">{% csrf_token %}
+<select name="reply" aria-label="На какое письмо ответить" style="max-width:210px">
+{% for msg in messages %}<option value="{{ msg.pk }}"{% if forloop.last %} selected{% endif %}>{{ msg.sender }} · {{ msg.sent_at|date:"d.m H:i" }} · {{ msg.subject }}</option>{% endfor %}
+</select><button style="width:auto;font-size:14px">Ответить</button></form>{% endif %}
+<small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
 {% if current %}<div class="scroll">{% for msg in messages %}
 <article><div id="m{{ msg.pk }}"></div>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
 <h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre>

@@ -1,0 +1,58 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<h1>Письмо №{{ item.pk }}</h1>
+<form id="editor" method="post">{% csrf_token %}
+<fieldset {% if item.status != 'draft' %}disabled{% endif %}>{{ form.as_p }}</fieldset>
+<div id="actions" {% if item.status != 'draft' %}hidden{% endif %}>
+<button value="send">Отправить</button><button value="save">Сохранить черновик</button>
+<a href="/drafts/">Отмена</a></div>
+<button id="undo" value="cancel" hidden>Отменить</button>
+<output aria-live="polite">{{ item.get_status_display }}</output>
+</form>
+<script>
+const form=document.querySelector('#editor'), fields=form.querySelector('fieldset'),
+  actions=document.querySelector('#actions'), undo=document.querySelector('#undo'),
+  notice=form.querySelector('output');
+let revision={{ item.revision }}, dirty=false, busy=false, polling=false, pending=false;
+form.oninput=()=>{dirty=true; notice.textContent='Изменения не сохранены'};
+async function sync(action){
+  if(busy){if(action==='cancel') pending=true; return}
+  busy=true;
+  const data=new FormData(form);
+  data.set('revision',revision);
+  data.set('action',action);
+  if(action==='send') fields.disabled=true;
+  if(action==='save'||action==='send') dirty=false;
+  for(const button of actions.querySelectorAll('button')) button.disabled=true;
+  try{
+    const response=await fetch(action?'':'?status',action?{method:'POST',body:data}:{cache:'no-store'});
+    const result=await response.json();
+    if(!response.ok){
+      notice.textContent=result.error;
+      if(response.status===409){clearInterval(auto);polling=false;actions.hidden=undo.hidden=true}
+      else fields.disabled=false;
+      return;
+    }
+    if(!action&&result.status==="draft"){polling=false;location.reload();return}
+    revision=result.revision;
+    polling=['queued','sending'].includes(result.status);
+    actions.hidden=fields.disabled=result.status!=='draft';
+    undo.hidden=!result.seconds;
+    notice.textContent=result.seconds?'До отправки '+result.seconds+' с':dirty?'Изменения не сохранены':
+      result.status==='draft'?'Черновик сохранён':result.label;
+  }catch{
+    notice.textContent='Нет связи. Проверьте состояние письма перед повторной отправкой.';
+    if(action==='save') dirty=true;
+    if(action==='send'||action==='cancel') polling=true;
+  }finally{
+    busy=false;
+    for(const button of actions.querySelectorAll('button')) button.disabled=false;
+    if(pending){pending=false;sync('cancel')}
+    else if(polling) setTimeout(()=>{if(polling) sync()},300);
+  }
+}
+form.onsubmit=e=>{e.preventDefault();sync(e.submitter.value)};
+const auto=setInterval(()=>{if(dirty&&!fields.disabled) sync('save')},5000);
+if(fields.disabled) sync();
+</script>
+{% endblock %}

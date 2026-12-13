@@ -6,6 +6,7 @@ from statements.views import review
 from . import queues
 from .cards import invoices, pdf
 from .demo import demo
+from .outbox.views import drafts, editor
 from .views import confirm, inbox
 
 urlpatterns = [
@@ -22,4 +23,6 @@ urlpatterns = [
     path("logout/", LogoutView.as_view()),
     path("", inbox),
     path("thread/<int:pk>/", inbox, name="thread"),
+    path("drafts/", drafts),
+    path("drafts/<int:pk>/", editor, name="editor"),
 ]
