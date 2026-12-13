@@ -28,7 +28,7 @@ def dashboard(user, threads, active):
         "reminders": "Напоминания",
     }
     groups = {labels["late"]: [], labels["carrier"]: [], "Отгружено без УПД": []}
-    cutoff = timezone.localdate() - timedelta(days=days)
+    cutoff = timezone.localdate() - timedelta(days=days - 1)
     flags = defaultdict(set)
     linked = set(Invoice.objects.values_list("thread_id", flat=True))
     bills = (
@@ -44,13 +44,17 @@ def dashboard(user, threads, active):
         if not bill.paid and bill.issued and bill.issued <= cutoff:
             tags.add("late")
             groups[labels["late"]].append(bill)
-        if bill.paid and not (bill.thread and bill.thread.carrier):
+        if (
+            bill.paid
+            and not bill.shipment_confirmed_at
+            and not (bill.thread and bill.thread.carrier)
+        ):
             tags.add("carrier")
             groups[labels["carrier"]].append(bill)
         if bill.shipment_confirmed_at:
             if not bill.upd:
                 groups["Отгружено без УПД"].append(bill)
-        elif bill.total and bill.paid >= bill.total:
+        if not bill.upd and bill.total and bill.paid >= bill.total:
             tags.add("upd")
     reminders = defaultdict(list)
     for alarm in (

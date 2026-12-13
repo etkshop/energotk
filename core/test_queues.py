@@ -4,7 +4,7 @@ import pytest
 from django.utils import timezone
 
 from .mail import ingest
-from .models import Allocation, Invoice, Payment, Reminder, User
+from .models import Allocation, Document, Invoice, Payment, Reminder, User
 
 pytestmark = pytest.mark.django_db
 
@@ -24,7 +24,7 @@ def test_transition(client, mail):
         thread=mail.thread,
         number="A",
         total=100,
-        issued=timezone.localdate() - timedelta(days=3),
+        issued=timezone.localdate() - timedelta(days=2),
     )
     assert counts()["new"] == 0 and counts()["late"] == 1
     client.post("/queues/", {"days": 4})
@@ -39,8 +39,10 @@ def test_transition(client, mail):
     client.post("/queues/", {"thread": mail.thread_id, "flag": "carrier"})
     assert not counts()["carrier"]
     client.post("/queues/", {"ship": bill.pk})
-    assert not counts()["upd"]
+    assert counts()["upd"] == 1
     assert client.get("/digest/").context["groups"]["Отгружено без УПД"] == [bill]
+    Document.objects.create(invoice=bill, kind="upd", version=1, digest="test")
+    assert not counts()["upd"]
 
 
 def test_reply_and_reminder(client, mail):
@@ -69,7 +71,6 @@ def test_reply_and_reminder(client, mail):
 
 
 def test_digest_and_queues_are_distinct(client, mail):
-    from .models import Document
 
     bill = Invoice.objects.create(
         thread=mail.thread, number="A", total=200, shipment_confirmed_at=timezone.now()
@@ -81,7 +82,7 @@ def test_digest_and_queues_are_distinct(client, mail):
         reason="test",
     )
     counts = client.get("/").context["counts"]
-    assert counts["carrier"] == 1 and counts["upd"] == 0
+    assert counts["carrier"] == 0 and counts["upd"] == 0
     Document.objects.create(invoice=bill, kind="upd", version=1, digest="test")
     assert not client.get("/digest/").context["groups"]["Отгружено без УПД"]
     client.post("/queues/", {"thread": mail.thread_id, "flag": "done"})
