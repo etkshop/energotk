@@ -42,8 +42,8 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <a href="/clients/" style="color:inherit;padding:0" title="Клиенты"><svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></a>
 <a href="/?q=reminders" style="color:inherit;padding:0"><svg viewBox="0 0 24 24"><title>Напоминания</title><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 21h4"/></svg></a>
 <a href="/statements/" style="color:white;text-decoration:none" title="Выписка">₽</a>
-<svg viewBox="0 0 24 24"><title>Отчёты</title><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg>
-<svg viewBox="0 0 24 24"><title>Настройки</title><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+<a href="/reports/funnel/" style="color:inherit;padding:0"><svg viewBox="0 0 24 24"><title>Отчёты</title><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg></a>
+<a href="/settings/" style="color:inherit;padding:0"><svg viewBox="0 0 24 24"><title>Настройки</title><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></a>
 <form action="/logout/" method="post">{% csrf_token %}<button title="Выйти" aria-label="Выйти">↪</button></form>
 </nav>
 <section><header>Почта <a href="/demo/">Демо M3</a> <small>Переписок · {{ threads|length }}</small></header>
@@ -73,7 +73,7 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 {% for msg in messages %}<option value="{{ msg.pk }}"{% if forloop.last %} selected{% endif %}>{{ msg.sender }} · {{ msg.sent_at|date:"d.m H:i" }} · {{ msg.subject }}</option>{% endfor %}
 </select><button style="width:auto;font-size:14px">Ответить</button></form>{% endif %}
 <small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
-{% if current %}<div class="scroll">{% for msg in messages %}
+{% if current %}<div class="scroll">{% include "presence.html" %}{% for msg in messages %}
 <article><div id="m{{ msg.pk }}"></div>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
 <h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre>
 <form class="controls" method="post" action="/queues/?q={{ active }}&open={{ current.pk }}">{% csrf_token %}

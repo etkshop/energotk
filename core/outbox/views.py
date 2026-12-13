@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from core.models import Message
+from core.preferences import templates
 
 from .models import Draft
 
@@ -62,7 +63,9 @@ def editor(request, pk):
         if "status" in request.GET:
             return state(item)
         return render(
-            request, "editor.html", dict(item=item, form=Editor(instance=item))
+            request,
+            "editor.html",
+            dict(item=item, form=Editor(instance=item), templates=templates(item)),
         )
     item = get_object_or_404(Draft.objects.select_for_update(), pk=pk)
     action = request.POST.get("action")

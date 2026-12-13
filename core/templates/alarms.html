@@ -9,6 +9,7 @@ async function refreshReminders(){
    a.textContent='⏰ '+(item.subject||'Без темы')+' · Открыть'
    return a
  })
+ if(res.headers.get("X-Digest")){const link=document.createElement("a");link.href="/digest/";link.textContent="Открыть утренний дайджест";links.unshift(link)}
  document.getElementById('notices').replaceChildren(...links)
 }
 refreshReminders()

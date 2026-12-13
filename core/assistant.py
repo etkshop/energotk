@@ -70,9 +70,9 @@ def rules(messages):
     return dict(delivery=facts, items=items, summary=[], reply="")
 
 
-def analyze(messages, on_sent):
+def analyze(messages, on_sent, *, mock=False):
     result = rules(messages)
-    if settings.MOCK_API:
+    if mock or settings.MOCK_API:
         on_sent()
         result.update(
             summary=[
@@ -232,8 +232,8 @@ class Details(forms.ModelForm):
         widgets = {key: forms.TextInput for key in fields}
 
 
-def lookup(inn):
-    if settings.MOCK_API:
+def lookup(inn, *, mock=False):
+    if mock or settings.MOCK_API:
         return dict(
             inn=inn,
             name="Учебная компания " + inn[-2:],

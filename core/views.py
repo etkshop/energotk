@@ -4,11 +4,13 @@ from django.db import connection, transaction
 from django.db.models import Count, F, OuterRef
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .mail import merge_threads
 from .models import MergeRequest, Message, Thread
 from .queues import dashboard
+from .reports import Presence, readers
 
 
 @login_required
@@ -27,6 +29,10 @@ def inbox(request, pk=None):
         .order_by(F("last").desc(nulls_last=True), "-id")
     )
     current = get_object_or_404(Thread, pk=pk) if pk else None
+    if current:
+        Presence.objects.update_or_create(
+            thread=current, user=request.user, defaults={"seen": timezone.now()}
+        )
     messages = current.message_set.order_by("sent_at", "id") if current else []
     return render(
         request,
@@ -36,6 +42,7 @@ def inbox(request, pk=None):
             **dashboard(request.user, threads, request.GET.get("q", "inbox")),
             messages=messages,
             current=current,
+            readers=readers(current, request.user) if current else [],
         ),
     )
 
