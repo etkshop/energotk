@@ -1,0 +1,10 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<h1>Черновики и отправка</h1>
+<form method="post">{% csrf_token %}<button>Написать письмо</button></form>
+<p>Общие черновики доступны всем менеджерам.</p>
+{% for item in items %}
+<article><a href="{% url 'editor' item.pk %}">{{ item.subject|default:"Без темы" }} · №{{ item.pk }}</a>
+<br>{{ item.recipient }} · {{ item.get_status_display }}</article>
+{% endfor %}
+{% endblock %}

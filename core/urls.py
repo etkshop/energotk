@@ -5,9 +5,12 @@ from statements.views import review
 
 from .cards import invoices
 from .demo import demo
+from .outbox.views import drafts, editor
 from .views import confirm, inbox
 
 urlpatterns = [
+    path("drafts/", drafts),
+    path("drafts/<int:pk>/", editor, name="editor"),
     path("invoices/", invoices, name="invoices"),
     path("invoices/<int:pk>/", invoices, name="invoice"),
     path("demo/", demo, name="demo"),

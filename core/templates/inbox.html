@@ -28,6 +28,7 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 <input type="checkbox" id="list" aria-label="Список переписок">
 <input type="checkbox" id="panel" aria-label="Скрыть сведения">
 <nav aria-label="Разделы">
+<a href="/drafts/" style="color:white;padding:8px" title="Написать · Черновики" aria-label="Черновики">✎</a>
 <label for="list"><svg viewBox="0 0 24 24"><title>Почта</title><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg></label>
 <a href="/invoices/" title="Счета" style="color:white;padding:8px">▤</a>
 <svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
@@ -46,7 +47,7 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 <main><header>Письмо <small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
 {% if current %}<div class="scroll">{% for msg in messages %}
 <article>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
-<h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre></article>
+<h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre><form method="post" action="/drafts/">{% csrf_token %}<button name="reply" value="{{ msg.pk }}">Ответить</button></form></article>
 {% endfor %}</div>{% else %}
 <p><strong>Письмо не выбрано</strong>Откройте список переписок слева</p>{% endif %}</main>
 <aside class="peek"><header>Сведения</header><div>{% for bill in current.invoice_set.all %}{% if bill.document_set.exists %}<a href="{% url 'invoice' bill.pk %}">Счёт {{ bill.number }}</a>{% endif %}{% empty %}<p>Нет связанных данных</p>{% endfor %}</div></aside></html>

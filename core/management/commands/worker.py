@@ -4,6 +4,7 @@ from django.core.management.base import BaseCommand
 from django.db import close_old_connections, transaction
 
 from core.models import Job
+from core.outbox.worker import deliver_one
 
 
 @transaction.atomic
@@ -25,7 +26,7 @@ class Command(BaseCommand):
 
     def handle(self, once, **options):
         while True:
-            processed = process_one()
+            processed = deliver_one() or process_one()
             if once:
                 return
             close_old_connections()
