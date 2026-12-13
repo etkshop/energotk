@@ -29,7 +29,7 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 <input type="checkbox" id="panel" aria-label="Скрыть сведения">
 <nav aria-label="Разделы">
 <label for="list"><svg viewBox="0 0 24 24"><title>Почта</title><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg></label>
-<svg viewBox="0 0 24 24"><title>Счета</title><path d="M5 2h14v20H5z M9 7h6M9 12h6M9 17h3"/></svg>
+<a href="/invoices/" title="Счета" style="color:white;padding:8px">▤</a>
 <svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
 <svg viewBox="0 0 24 24"><title>Напоминания</title><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 21h4"/></svg>
 <a href="/statements/" style="color:white;text-decoration:none" title="Выписка">₽</a>
@@ -49,4 +49,4 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 <h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre></article>
 {% endfor %}</div>{% else %}
 <p><strong>Письмо не выбрано</strong>Откройте список переписок слева</p>{% endif %}</main>
-<aside class="peek"><header>Сведения</header><p>Нет связанных данных</p></aside></html>
+<aside class="peek"><header>Сведения</header><div>{% for bill in current.invoice_set.all %}{% if bill.document_set.exists %}<a href="{% url 'invoice' bill.pk %}">Счёт {{ bill.number }}</a>{% endif %}{% empty %}<p>Нет связанных данных</p>{% endfor %}</div></aside></html>

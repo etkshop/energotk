@@ -25,19 +25,23 @@ class Message(m.Model):
 
 
 class Invoice(m.Model):
+    buyer = m.TextField(blank=True)
+    buyer_inn = m.CharField(max_length=12, blank=True)
     client = m.ForeignKey(Client, m.PROTECT, null=True)
     thread = m.ForeignKey(Thread, m.PROTECT, null=True)
     replaces = m.ForeignKey("self", m.PROTECT, null=True)
     number = m.TextField()
     issued = m.DateField(null=True)
-    total = m.DecimalField(max_digits=18, decimal_places=2)
+    total = m.DecimalField(max_digits=18, decimal_places=2, null=True, blank=True)
     vat = m.DecimalField(max_digits=18, decimal_places=2, null=True)
     shipment_confirmed_at = m.DateTimeField(null=True)
 
 
 class Document(m.Model):
     invoice = m.ForeignKey(Invoice, m.PROTECT)
-    source = m.ForeignKey(Message, m.PROTECT)
+    source = m.ForeignKey(Message, m.PROTECT, null=True)
+    filename = m.TextField(blank=True)
+    ocr = m.BooleanField(default=False)
     kind = m.CharField(max_length=10, choices={"invoice": "Счёт", "upd": "УПД"})
     version = m.PositiveIntegerField()
     digest = m.CharField(max_length=64, unique=True)
@@ -124,3 +128,11 @@ class MergeRequest(m.Model):
 
     class Meta:
         unique_together = ("left", "right")
+
+
+class InvoiceItem(m.Model):
+    invoice = m.ForeignKey(Invoice, m.CASCADE)
+    sku = m.TextField()
+    name = m.TextField()
+    quantity = m.DecimalField(max_digits=18, decimal_places=4)
+    price = m.DecimalField(max_digits=18, decimal_places=2)

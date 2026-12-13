@@ -11,12 +11,12 @@ from django.db import transaction
 from openpyxl import load_workbook
 
 from core.models import Payment
-from statements.models import StatementRow
+from statements.models import PossibleDuplicate, StatementRow
 
 HEADERS = ("дата", "сумма", "плательщик", "инн", "назначение платежа")
 
 
-def save_row(day, amount, payer, inn, purpose):
+def save_row(day, amount, payer, inn, purpose, reference, origin):
     if isinstance(day, datetime):
         day = day.date()
     if not isinstance(day, date):
@@ -33,13 +33,22 @@ def save_row(day, amount, payer, inn, purpose):
     ):
         raise ValueError
     payer, purpose = payer.strip(), purpose.strip()
-    key = json.dumps([day.isoformat(), format(amount, ".2f"), payer, inn, purpose])
+    identity = [day.isoformat(), format(amount, ".2f"), payer, inn, purpose]
+    if reference:
+        identity.append(reference)
+    key = json.dumps(identity)
     payment, created = Payment.objects.get_or_create(
         bank_key=sha256(key.encode()).hexdigest(),
         defaults=dict(paid_on=day, amount=amount, payer_inn=inn, purpose=purpose),
     )
     if created:
-        StatementRow.objects.create(payment=payment, payer=payer)
+        StatementRow.objects.create(
+            payment=payment, payer=payer, reference=reference, origin=origin
+        )
+    elif not reference and payment.statementrow.origin != origin:
+        PossibleDuplicate.objects.get_or_create(
+            original=payment.statementrow, origin=origin
+        )
     return int(created)
 
 
@@ -52,12 +61,34 @@ def import_file(path):
         if any(headers.count(h) != 1 for h in HEADERS):
             raise CommandError("Проверьте заголовки выписки")
         columns = [headers.index(h) for h in HEADERS]
+        ids = [
+            "уин",
+            "номер платёжного документа",
+            "номер платежного документа",
+            "номер документа",
+            "№ документа",
+            "номер п/п",
+        ]
+        fingerprint = sha256(path.read_bytes()).hexdigest()
         count = 0
         for n, row in enumerate(rows, 2):
             if all(x is None for x in row):
                 continue
             try:
-                count += save_row(*(row[i] for i in columns))
+                values = [row[headers.index(h)] for h in ids if h in headers]
+                if any(isinstance(v, float) or str(v).startswith("=") for v in values):
+                    raise ValueError
+                reference = next(
+                    (
+                        str(v).strip()
+                        for v in values
+                        if v is not None and str(v).strip() not in ("", "0")
+                    ),
+                    "",
+                )
+                count += save_row(
+                    *(row[i] for i in columns), reference, f"{fingerprint}:{n}"
+                )
             except (ValueError, ValidationError, IndexError):
                 raise CommandError(
                     f"Строка {n} требует уточнения. Импорт файла отменён."

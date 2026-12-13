@@ -3,10 +3,13 @@ from django.urls import path
 
 from statements.views import review
 
+from .cards import invoices
 from .demo import demo
 from .views import confirm, inbox
 
 urlpatterns = [
+    path("invoices/", invoices, name="invoices"),
+    path("invoices/<int:pk>/", invoices, name="invoice"),
     path("demo/", demo, name="demo"),
     path("merge/<int:pk>/", confirm, name="merge"),
     path("login/", LoginView.as_view(template_name="login.html")),

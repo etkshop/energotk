@@ -12,12 +12,19 @@ strong{color:#946117}b{font-size:17px}
 </style>
 <a href="/">← Почта</a><h1>Сопоставление платежей</h1>
 <p>Укажите сумму для выбранного счёта. Если платёж покрывает несколько счетов, подтвердите каждую часть отдельно.</p>
+{% for d in pending %}
+<form method="post">{% csrf_token %}<strong>Неоднозначное поступление без номера документа или УИН</strong>
+{{ d.original.payment.paid_on }} · {{ d.original.payer }} · ИНН {{ d.original.payment.payer_inn }} · {{ d.original.payment.amount }} ₽ · {{ d.original.payment.purpose }} · строка {{ d.origin|slice:"64:" }}
+<input type="hidden" name="duplicate" value="{{ d.pk }}">
+<button name="decision" value="new">Подтвердить отдельный платёж</button>
+<button name="decision" value="same">Это повтор</button></form>
+{% endfor %}
 <table><thead><tr><th>Платёж</th><th>Кандидат</th><th>Уверенность</th><th>Действие</th></tr></thead>
 {% for p in payments %}
 <tr><td rowspan="{{ p.candidates|length|add:1 }}"><b>{{ p.amount }} ₽</b> · {{ p.paid_on|date:"d.m.Y" }}
-<br>{{ p.statementrow.payer }}<small>ИНН {{ p.payer_inn }}</small>{{ p.purpose }}
+<br>{{ p.statementrow.payer }} {{ p.statementrow.reference }}<small>ИНН {{ p.payer_inn }}</small>{{ p.purpose }}
 {% for a in p.allocation_set.all %}<small>№ {{ a.invoice.number }} · {{ a.amount }} ₽ · {{ a.reason }}</small>{% endfor %}
-<br>Остаток <b>{{ p.left }} ₽</b></td>
+<br>Нераспределённый остаток <b>{{ p.left }} ₽</b></td>
 {% if p.left > 0 %}
 <td colspan="3">{% if p.candidates|length > 1 %}<strong>Несколько кандидатов — выберите вручную</strong>
 {% elif not p.candidates %}Нет совпадений · требуется уточнение{% endif %}
@@ -26,13 +33,13 @@ strong{color:#946117}b{font-size:17px}
 <input type="hidden" name="payment" value="{{ p.pk }}">
 <input type="hidden" name="remaining" value="{{ p.left|unlocalize }}">
 <select name="invoice" required aria-label="Счёт"><option value="">Выберите счёт</option>
-{% for i in invoices %}<option value="{{ i.pk }}">№ {{ i.number }} · {{ i.client.name }} · оплачено {{ i.paid }} из {{ i.total }} ₽</option>{% endfor %}
+{% for i in invoices %}<option value="{{ i.pk }}">№ {{ i.number }} · {% firstof i.buyer i.client.name %} · оплачено {{ i.paid }} из {{ i.total }} ₽</option>{% endfor %}
 </select>
 <input type="number" step=".01" min=".01" name="amount" required placeholder="Сумма" aria-label="Сумма вручную">
 <button name="action" value="manual">Подтвердить</button></form></details></td></tr>
 {% for i in p.candidates %}
-<tr><td><b>№ {{ i.number }}</b><br>{{ i.client.name }}<small>Оплачено {{ i.paid }} из {{ i.total }} ₽</small></td>
-<td>{% if p.candidates|length > 1 %}Неоднозначно{% elif p.reason == "Номер счёта" and i.client.inn == p.payer_inn %}Совпали номер и ИНН{% else %}Нужна проверка{% endif %}<small>{{ p.reason }}</small>{% if i.client.inn != p.payer_inn %}<br><strong>ИНН отличается</strong>{% endif %}</td>
+<tr><td><b>№ {{ i.number }}</b><br>{% firstof i.buyer i.client.name %}<small>Оплачено {{ i.paid }} из {{ i.total }} ₽</small></td>
+<td>{% if p.candidates|length > 1 %}Неоднозначно{% elif p.reason == "Номер счёта" and i.match_inn == p.payer_inn %}Совпали номер и ИНН{% else %}Нужна проверка{% endif %}<small>{{ p.reason }}</small>{% if i.match_inn != p.payer_inn %}<br><strong>ИНН отличается</strong>{% endif %}</td>
 <td><form method="post">{% csrf_token %}
 <input type="hidden" name="payment" value="{{ p.pk }}"><input type="hidden" name="invoice" value="{{ i.pk }}">
 <input type="hidden" name="remaining" value="{{ p.left|unlocalize }}">

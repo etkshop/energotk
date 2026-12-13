@@ -11,4 +11,4 @@ jobs:
       - run: docker compose exec -T web ruff check .
       - run: docker compose exec -T web python manage.py makemigrations --check --dry-run
       - run: docker compose exec -T web python manage.py migrate --check
-      - run: docker compose run --rm --no-deps -v "$PWD/samples/mail:/app/samples/mail:ro" web pytest -q
+      - run: docker compose run --rm --no-deps -v "$PWD/samples/mail:/app/samples/mail:ro" -v "$PWD/samples/invoices:/app/samples/invoices:ro" web pytest -q
