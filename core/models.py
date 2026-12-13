@@ -3,6 +3,12 @@ from django.db import models as m
 
 
 class Client(m.Model):
+    kpp = m.TextField(blank=True)
+    ogrn = m.TextField(blank=True)
+    address = m.TextField(blank=True)
+    status = m.TextField(blank=True)
+    registry = m.JSONField(default=dict, blank=True)
+    fetched_at = m.DateTimeField(null=True)
     name = m.TextField()
     inn = m.CharField(max_length=12, blank=True)
     region = m.TextField(blank=True)
@@ -10,6 +16,7 @@ class Client(m.Model):
 
 
 class Thread(m.Model):
+    assistant = m.JSONField(default=dict, blank=True)
     carrier = m.BooleanField(default=False)
     client = m.ForeignKey(Client, m.PROTECT, null=True)
 

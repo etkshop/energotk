@@ -39,7 +39,7 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <a href="/drafts/" style="color:white;padding:8px" title="Написать · Черновики" aria-label="Черновики">✎</a>
 <label for="list"><svg viewBox="0 0 24 24"><title>Почта</title><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg></label>
 <a href="/invoices/" title="Счета" style="color:white;padding:8px">▤</a>
-<svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+<a href="/clients/" style="color:inherit;padding:0" title="Клиенты"><svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></a>
 <a href="/?q=reminders" style="color:inherit;padding:0"><svg viewBox="0 0 24 24"><title>Напоминания</title><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 21h4"/></svg></a>
 <a href="/statements/" style="color:white;text-decoration:none" title="Выписка">₽</a>
 <svg viewBox="0 0 24 24"><title>Отчёты</title><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg>
@@ -67,7 +67,7 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <button name="remove" value="{{ alarm.pk }}" title="Снять напоминание">×</button>{% endfor %}
 </form>
 {% empty %}<p>Здесь пока нет писем</p>{% endfor %}</div></section>
-<main><header>Письмо
+<main><header>{% if current %}<button id="askAI" style="font-size:14px;width:auto">AI-помощник</button>{% else %}Письмо{% endif %}
 {% if current %}<form method="post" action="/drafts/">{% csrf_token %}
 <select name="reply" aria-label="На какое письмо ответить" style="max-width:210px">
 {% for msg in messages %}<option value="{{ msg.pk }}"{% if forloop.last %} selected{% endif %}>{{ msg.sender }} · {{ msg.sent_at|date:"d.m H:i" }} · {{ msg.subject }}</option>{% endfor %}
@@ -81,6 +81,6 @@ article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 <button name="message" value="{{ msg.pk }}">Напомнить</button></form></article>
 {% endfor %}</div>{% else %}
 <p><strong>Письмо не выбрано</strong>Откройте список переписок слева</p>{% endif %}</main>
-<aside class="peek"><header>Сведения</header><div>{% for bill in current.invoice_set.all %}<form class="controls" method="post" action="/queues/?open={{ current.pk }}">{% csrf_token %}
+{% if current %}{% include "helper.html" %}{% endif %}<aside class="peek"><header>Сведения</header><div>{% if current.client_id %}<a href="/clients/{{ current.client_id }}/">{{ current.client.name }}</a>{% endif %}{% for bill in current.invoice_set.all %}<form class="controls" method="post" action="/queues/?open={{ current.pk }}">{% csrf_token %}
 <button name="ship" value="{{ bill.pk }}" aria-pressed="{{ bill.shipment_confirmed_at|yesno:'true,false' }}">📦 № {{ bill.number }} · Отгрузка</button></form>
 {% if bill.document_set.exists %}<a href="{% url 'invoice' bill.pk %}">Счёт {{ bill.number }}</a>{% endif %}{% empty %}<p>Нет связанных данных</p>{% endfor %}</div></aside>{% include "alarms.html" %}</html>
