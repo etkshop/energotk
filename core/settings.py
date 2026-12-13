@@ -40,5 +40,6 @@ TEMPLATES = [
     }
 ]
 LOGIN_URL = LOGOUT_REDIRECT_URL = "/login/"
-LOGIN_REDIRECT_URL = "/demo/"
+LOGIN_REDIRECT_URL = "/"
+TIME_ZONE = os.getenv("APP_TIME_ZONE", "UTC")
 MEDIA_ROOT = "/app/media"
