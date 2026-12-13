@@ -1,16 +1,20 @@
 <div class="filters">
-{% for key,title,n in queues %}<a href="/?q={{ key }}" {% if active == key %}aria-current="page"{% endif %}><b>{{ n }}</b>{{ title }}</a>{% endfor %}
+{% for key,title,n in queues %}<a href="/?q={{ key }}{% if folder %}&amp;folder={{ folder|urlencode }}{% endif %}" {% if active == key %}aria-current="page"{% endif %}><b>{{ n }}</b>{{ title }}</a>{% endfor %}
 </div>
-<form hx-preserve id="threshold" class="controls" action="/queues/?q={{ active }}" method="post">{% csrf_token %}
+{% if folders %}<nav class="filters" aria-label="Папки">
+<a href="/?q=all" {% if not folder %}aria-current="page"{% endif %}>Все папки</a>
+{% for name,count in folders.items %}<a href="/?q=all&amp;folder={{ name|urlencode }}" {% if folder == name %}aria-current="page"{% endif %}><b>{{ count }}</b>{{ name }}</a>{% endfor %}
+</nav>{% endif %}
+<form hx-preserve id="threshold" class="controls" action="/queues/?q={{ active }}{% if folder %}&amp;folder={{ folder|urlencode }}{% endif %}" method="post">{% csrf_token %}
 <label>Дней <input type="number" min="1" max="3650" name="days" value="{{ days }}"></label><button>Применить</button>
 <a href="/digest/">Дайджест</a></form>
 {% include "merges.html" %}{% for t in threads %}
 <div class="line">
-<a data-thread="{{ t.pk }}" href="{% url 'thread' t.pk %}?q={{ active }}" {% if current.pk == t.pk %}aria-current="page"{% endif %} title="{{ t.sender }} · {{ t.subject }}">
+<a data-thread="{{ t.pk }}" href="{% url 'thread' t.pk %}?q={{ active }}{% if folder %}&amp;folder={{ folder|urlencode }}{% endif %}" {% if current.pk == t.pk %}aria-current="page"{% endif %} title="{{ t.sender }} · {{ t.subject }}">
 <span class="sender">{{ t.sender|default:"Без отправителя" }}</span>
 <span class="subject">{% if t.warning %}<strong class="risk">⚠ Конфликт версий </strong>{% endif %}{{ t.subject|default:"Без темы" }}</span>
 {% if t.size > 1 %}<small>{{ t.size }}</small>{% endif %}<time>{{ t.last|date:"d.m H:i" }}</time></a>
-<form class="tags" method="post" action="/queues/?q={{ active }}{% if current %}&amp;open={{ current.pk }}{% endif %}">{% csrf_token %}
+<form class="tags" method="post" action="/queues/?q={{ active }}{% if folder %}&amp;folder={{ folder|urlencode }}{% endif %}{% if current %}&amp;open={{ current.pk }}{% endif %}">{% csrf_token %}
 <input type="hidden" name="thread" value="{{ t.pk }}">
 <button name="flag" value="is_request" title="Заявка" aria-label="Заявка" aria-pressed="{{ t.is_request|yesno:'true,false' }}"><svg class="icon" viewBox="0 0 24 24"><path d="M5 21V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0"/></svg></button>
 <button name="flag" value="waiting" title="Жду ответа" aria-label="Жду ответа" aria-pressed="{{ t.mark.waiting|yesno:'true,false,false' }}"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>

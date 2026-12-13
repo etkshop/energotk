@@ -9,7 +9,7 @@
 {% for key,title,n in queues %}{% if active == key %}{{ title }}{% endif %}{% endfor %}
 <button id="search" title="Поиск по очереди" style="margin-left:auto;padding:4px"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> <kbd>Ctrl K</kbd></button>
 {% include "write.html" %}</header>
-<div class="scroll" id="sidebar" hx-get="?sidebar=1&amp;q={{ active|urlencode }}" hx-trigger="every 5s" hx-swap="innerHTML">{% include "sidebar.html" %}</div></section>
+<div class="scroll" id="sidebar" hx-get="?sidebar=1&amp;q={{ active|urlencode }}{% if folder %}&amp;folder={{ folder|urlencode }}{% endif %}" hx-trigger="every 5s" hx-swap="innerHTML">{% include "sidebar.html" %}</div></section>
 <main><header>{% if current %}<button id="askAI" >AI-помощник</button>{% else %}Письмо{% endif %}
 {% if current %}<form method="post" action="/drafts/">{% csrf_token %}
 <select name="reply" aria-label="На какое письмо ответить" >
@@ -19,7 +19,7 @@
 {% if current %}<div class="scroll">{% include "presence.html" %}{% for msg in messages %}
 <article><div id="m{{ msg.pk }}"></div>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
 <h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre>
-<form class="controls" method="post" action="/queues/?q={{ active }}&open={{ current.pk }}">{% csrf_token %}
+<form class="controls" method="post" action="/queues/?q={{ active }}{% if folder %}&amp;folder={{ folder|urlencode }}{% endif %}&open={{ current.pk }}">{% csrf_token %}
 <label>🔔 {% now "T" %} <input type="datetime-local" name="due" required></label>
 <button name="message" value="{{ msg.pk }}">Напомнить</button></form></article>
 {% endfor %}</div>{% else %}

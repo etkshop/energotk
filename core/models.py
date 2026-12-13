@@ -1,5 +1,8 @@
+from datetime import timedelta
+
 from django.contrib.auth.models import User
 from django.db import models as m
+from django.utils import timezone
 
 
 class Client(m.Model):
@@ -23,6 +26,8 @@ class Thread(m.Model):
 
 
 class Message(m.Model):
+    folder=m.CharField(max_length=1024,blank=True)
+    is_outgoing=m.BooleanField(default=False)
     conflict = m.BooleanField(default=False)
     thread = m.ForeignKey(Thread, m.PROTECT)
     message_id = m.TextField(blank=True)
@@ -130,6 +135,7 @@ class ThreadKey(m.Model):
 
 
 class Delivery(m.Model):
+    unread=m.BooleanField(default=False)
     message = m.ForeignKey(Message, m.CASCADE)
     mailbox = m.TextField()
     folder = m.TextField()
@@ -195,7 +201,19 @@ class Presence(m.Model):
         unique_together = ("thread", "user")
 
 
+def initial_date():
+    return timezone.localdate()-timedelta(days=14)
+
+
+def initial_folders():
+    return ["INBOX","Sent"]
+
+
 class MailboxSettings(m.Model):
+    sync_from_date=m.DateField(default=initial_date,null=True,blank=True)
+    available_folders=m.JSONField(default=list)
+    sync_folders=m.JSONField(default=initial_folders)
+    sent_folder=m.TextField(default="Sent")
     mailbox = m.EmailField()
     protocol = m.CharField(max_length=4, choices={"imap": "IMAP", "smtp": "SMTP"})
     host = m.CharField(max_length=253)

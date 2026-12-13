@@ -64,7 +64,17 @@ def dashboard(user, threads, active):
     personal = {m.thread_id: m for m in ThreadMark.objects.filter(user=user)}
     counts = Counter()
     visible = []
+    incoming = set(
+        Message.objects.filter(is_outgoing=False).values_list("thread_id", flat=True)
+    )
     for t in threads:
+        if t.pk not in incoming:
+            counts["all"] += 1
+            if active == "all":
+                t.alarms = reminders[t.pk]
+                t.mark = personal.get(t.pk)
+                visible.append(t)
+            continue
         t.mark = personal.get(t.pk)
         t.alarms = reminders[t.pk]
         queues = {"inbox", "all"}

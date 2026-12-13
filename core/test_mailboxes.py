@@ -47,6 +47,7 @@ def test_settings(login, protocol):
             else "core.mailboxes.smtplib.SMTP_SSL"
         ) as server,
     ):
+        server.return_value.list.return_value = ("OK", [b'() "/" INBOX'])
         assert login.post(url, dict(data, check=1)).json()["ok"]
         server.return_value.login.assert_called_once_with(data["login"], "test_secret")
         server.return_value.sendmail.assert_not_called()

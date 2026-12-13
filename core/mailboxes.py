@@ -2,7 +2,6 @@ import base64
 import hashlib
 import imaplib
 import ipaddress
-import re
 import smtplib
 import socket
 import ssl
@@ -19,8 +18,9 @@ from django.utils import timezone
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods
 
+from .folders import discover, quoted
 from .mail import ingest
-from .models import Delivery, Job, MailboxSettings
+from .models import Delivery, Job, MailboxSettings, initial_date, initial_folders
 
 ADDRESSES = ("sales@energotk.ru", "etk2001@mail.ru")
 PORTS = {"imap": 993, "smtp": 465}
@@ -54,11 +54,15 @@ def mail_forms():
             obj = configs.get((address, protocol))
             initial = (
                 {k: getattr(obj, k) for k in ("host", "port", "login", "ssl")}
-                if obj
+                if obj and obj.host
                 else dict(port=port, login=address)
             )
             form = Server(initial=initial, auto_id=f"{protocol}{index}_%s")
-            if obj:
+            if protocol == "imap":
+                form.start_date = obj.sync_from_date if obj else initial_date()
+                form.selected = obj.sync_folders if obj else initial_folders()
+                form.folders = (obj.available_folders if obj else []) or form.selected
+            if obj and obj.encrypted_password:
                 form.fields["password"].widget.attrs["placeholder"] = "••••••••"
             forms_list.append((protocol, form, obj))
         yield index, address, forms_list
@@ -140,7 +144,9 @@ def configure(request, index, protocol):
     ).first() or MailboxSettings(**key)
     if secret:
         obj.encrypted_password = cipher().encrypt(secret.encode()).decode()
-    elif not obj.pk or any(getattr(obj, k) != v for k, v in values.items()):
+    elif not obj.encrypted_password or any(
+        getattr(obj, k) != v for k, v in values.items()
+    ):
         return JsonResponse(dict(ok=False, message="Введите пароль для этих настроек."))
     if obj.host != values["host"] or obj.login != values["login"]:
         obj.last_sync = None
@@ -148,11 +154,45 @@ def configure(request, index, protocol):
         setattr(obj, name, value)
     if checking:
         try:
-            with connection(obj):
-                pass
+            with connection(obj) as client:
+                if protocol == "imap":
+                    names, sent = discover(checked(client.list()))
+                    selected = [n for n in obj.sync_folders if n in names]
+                    defaults = dict(available_folders=names, sent_folder=sent)
+                    if not obj.pk or not obj.revision:
+                        selected = ["INBOX"] + ([sent] if sent in names else [])
+                        defaults.update(
+                            port=993, sync_folders=selected, status="Не настроено"
+                        )
+                    query.update_or_create(**key, defaults=defaults)
+                    return JsonResponse(
+                        dict(
+                            ok=True,
+                            message="✓ Подключение установлено",
+                            folders=names,
+                            selected=selected,
+                        )
+                    )
         except (OSError, ValueError, InvalidToken, imaplib.IMAP4.error) as error:
             return JsonResponse(dict(ok=False, message=failure(error)))
         return JsonResponse(dict(ok=True, message="✓ Подключение установлено"))
+    if protocol == "imap":
+        if "sync_from_date" in request.POST:
+            try:
+                obj.sync_from_date = forms.DateField(required=False).clean(
+                    request.POST["sync_from_date"]
+                )
+            except forms.ValidationError:
+                return JsonResponse(dict(ok=False, message="Проверьте дату."))
+        if "sync_folders" in request.POST or "choose" in request.POST:
+            selected = list(dict.fromkeys(request.POST.getlist("sync_folders")))
+            if not selected or not set(selected) <= set(
+                obj.available_folders or initial_folders()
+            ):
+                return JsonResponse(
+                    dict(ok=False, message="Выберите папки из списка сервера.")
+                )
+            obj.sync_folders = selected
     obj.revision += 1
     obj.status = "Сохранено"
     obj.save()
@@ -179,27 +219,20 @@ def checked(result):
     return data
 
 
-def folders(client):
-    folders = ["INBOX"]
-    for line in checked(client.list()):
-        if not line:
-            continue
-        match = re.match(rb'\((.*?)\) (?:NIL|"[^"]*") (.+)', line)
-        if match:
-            name = match[2].decode("ascii", errors="replace").strip('"')
-            if b"\\sent" in match[1].lower().split() or name.lower() in (
-                "sent",
-                "sent items",
-                "sent messages",
-                "&BB4EQgQ,BEAEMAQyBDsENQQ9BD0ESwQ1-".lower(),
-            ):
-                folders.append(name)
-    return list(dict.fromkeys(folders))
+def folders(client, obj):
+    if not obj.available_folders and obj.sync_folders == initial_folders():
+        names, sent = discover(checked(client.list()))
+        obj.sent_folder = sent
+        obj.sync_folders = ["INBOX"] + ([sent] if sent in names else [])
+        MailboxSettings.objects.filter(pk=obj.pk, revision=obj.revision).update(
+            available_folders=names, sent_folder=sent, sync_folders=obj.sync_folders
+        )
+    return obj.sync_folders
 
 
-def refresh(client, obj, folder, cursor=None):
+def refresh(client, obj, folder, cursor=None, stop=None):
     if cursor is None:
-        checked(client.select('"' + folder + '"', readonly=True))
+        checked(client.select(quoted(folder), readonly=True))
         validity = int(client.response("UIDVALIDITY")[1][0])
         client.response("EXISTS")
         known = set(
@@ -213,21 +246,45 @@ def refresh(client, obj, folder, cursor=None):
         validity, last = cursor
         known = set()
         query = ("UID", f"{last + 1}:*")
+    if date := obj.sync_from_date:
+        month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[
+            date.month - 1
+        ]
+        query = (() if cursor is None else query) + (
+            "SINCE",
+            f"{date.day:02}-{month}-{date.year}",
+        )
     for uid in sorted(checked(client.uid("SEARCH", None, *query))[0].split(), key=int):
+        if stop and stop.is_set():
+            return validity, last
         n = int(uid)
         if n <= last:
             continue
         if n not in known:
             parts = checked(client.uid("FETCH", uid, "(BODY.PEEK[])"))
             raw = next(p[1] for p in parts if isinstance(p, tuple))
-            ingest(raw, (obj.mailbox, folder, validity, n))
+            ingest(
+                raw,
+                (obj.mailbox, folder, validity, n),
+                outgoing=folder == obj.sent_folder
+                or folder.casefold() in ("sent", "отправленные"),
+            )
         last = n
+    unseen = checked(
+        client.uid("SEARCH", None, "UNSEEN", *(query[-2:] if date else ()))
+    )[0].split()
+    copies = Delivery.objects.filter(
+        mailbox=obj.mailbox, folder=folder, uidvalidity=validity
+    )
+    ids = [int(uid) for uid in unseen]
+    copies.filter(unread=False, uid__in=ids).update(unread=True)
+    copies.filter(unread=True).exclude(uid__in=ids).update(unread=False)
     return validity, last
 
 
 def synchronize(obj):
     with connection(obj) as client:
-        for folder in folders(client):
+        for folder in folders(client, obj):
             refresh(client, obj, folder)
 
 
