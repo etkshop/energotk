@@ -1,8 +1,10 @@
+from importlib.resources import files
+
 from django.contrib.auth.decorators import login_required
 from django.contrib.postgres.aggregates import BoolOr
 from django.db import connection, transaction
 from django.db.models import Count, F, OuterRef
-from django.http import HttpResponseBadRequest
+from django.http import FileResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -11,6 +13,11 @@ from .mail import merge_threads
 from .models import MergeRequest, Message, Thread
 from .queues import dashboard
 from .reports import Presence, readers
+
+
+def htmx(request):
+    asset = files("django_htmx").joinpath("static/django_htmx/htmx.min.js")
+    return FileResponse(asset.open("rb"), content_type="text/javascript")
 
 
 @login_required
@@ -29,20 +36,21 @@ def inbox(request, pk=None):
         .order_by(F("last").desc(nulls_last=True), "-id")
     )
     current = get_object_or_404(Thread, pk=pk) if pk else None
-    if current:
+    partial = request.GET.get("sidebar") == "1"
+    if current and not partial:
         Presence.objects.update_or_create(
             thread=current, user=request.user, defaults={"seen": timezone.now()}
         )
     messages = current.message_set.order_by("sent_at", "id") if current else []
     return render(
         request,
-        "inbox.html",
+        "sidebar.html" if partial else "inbox.html",
         dict(
             merges=MergeRequest.objects.all(),
             **dashboard(request.user, threads, request.GET.get("q", "inbox")),
             messages=messages,
             current=current,
-            readers=readers(current, request.user) if current else [],
+            readers=readers(current, request.user) if current and not partial else [],
         ),
     )
 

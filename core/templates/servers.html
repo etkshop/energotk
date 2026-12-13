@@ -10,8 +10,8 @@
 {% for field in fields %}<div class="field"><label for="{{ field.id_for_label }}">{% if field.name == "ssl" %}{{ field }} {{ field.label }}{% else %}{{ protocol|upper }}-{{ field.label|lower }}{% endif %}</label>
 {% if field.name != "ssl" %}{{ field }}{% endif %}</div>{% endfor %}
 <button class="primary">Сохранить</button><button name="check" value="1">Проверить подключение</button>
-<p role="status" class="{% if 'Ошибка' in obj.status %}risk{% else %}ok{% endif %}">{{ obj.status }}</p>
-{% if protocol == 'imap' %}<small>Последняя синхронизация: {% if obj.last_sync %}{{ obj.last_sync|timesince }} назад{% else %}ещё не выполнялась{% endif %}</small>{% endif %}
+<p role="status" class="{% if 'Ошибка' in obj.status %}risk{% else %}ok{% endif %}">{% if protocol == 'smtp' %}{{ obj.status }}{% endif %}</p>
+{% if protocol == 'imap' %}<small>Статус: <span>{{ obj.status|default:"Не настроено" }}</span></small>{% endif %}
 </form>
 {% endfor %}</div></section>
 {% endfor %}
@@ -20,14 +20,12 @@ for(const account of document.querySelectorAll('.protocol')){
  const sync=async()=>{
   const result=await fetch(account.action,{cache:'no-store'});
   if(!result.ok||result.redirected)return;
-  const data=await result.json(), current=account.querySelector('[role=status]');
+  const data=await result.json(), current=account.querySelector('small span');
   current.textContent=data.message;
   current.className=data.ok?'ok':'risk';
-  account.querySelector('small').textContent='Последняя синхронизация: '+data.last;
-  if(data.running)setTimeout(sync,3000)
  };
  account.addEventListener('refresh',()=>setTimeout(sync,1000));
- if(account.dataset.protocol==='imap'&&['В очереди','Синхронизация…'].includes(account.querySelector('[role=status]').textContent))sync();
+ if(account.dataset.protocol==='imap')setInterval(sync,5000);
  account.onsubmit=async event=>{
   event.preventDefault();
   const status=account.querySelector('[role=status]'), data=new FormData(account);
@@ -43,7 +41,7 @@ for(const account of document.querySelectorAll('.protocol')){
     secret.value='';secret.placeholder='••••••••';
     if(value.sync)account.closest('.pair').querySelector('[data-protocol=imap]').dispatchEvent(new Event('refresh'));
    }
-   status.textContent=value.message;
+   status.textContent=value.sync?'✓ Сохранено':value.message;
    status.className=value.ok?'ok':'risk';
   }catch{status.className='risk';status.textContent='Ошибка подключения'}
   finally{for(const btn of account.querySelectorAll('button'))btn.disabled=false}
