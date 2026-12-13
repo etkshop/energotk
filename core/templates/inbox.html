@@ -44,10 +44,15 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 <b>{% if t.warning %}⚠ Конфликт версий {% endif %}{{ t.size }}</b><small>{{ t.last|date:"d.m.Y H:i" }}</small>
 <span>{{ t.subject|default:"Без темы" }}</span><span><small>{{ t.sender }}</small></span></a>
 {% empty %}<p>Здесь пока нет писем</p>{% endfor %}</div></section>
-<main><header>Письмо <small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
+<main><header>Письмо
+{% if current %}<form method="post" action="/drafts/">{% csrf_token %}
+<select name="reply" aria-label="На какое письмо ответить" style="max-width:210px">
+{% for msg in messages %}<option value="{{ msg.pk }}"{% if forloop.last %} selected{% endif %}>{{ msg.sender }} · {{ msg.sent_at|date:"d.m H:i" }} · {{ msg.subject }}</option>{% endfor %}
+</select><button style="width:auto;font-size:14px">Ответить</button></form>{% endif %}
+<small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
 {% if current %}<div class="scroll">{% for msg in messages %}
 <article>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
-<h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre><form method="post" action="/drafts/">{% csrf_token %}<button name="reply" value="{{ msg.pk }}">Ответить</button></form></article>
+<h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre></article>
 {% endfor %}</div>{% else %}
 <p><strong>Письмо не выбрано</strong>Откройте список переписок слева</p>{% endif %}</main>
 <aside class="peek"><header>Сведения</header><div>{% for bill in current.invoice_set.all %}{% if bill.document_set.exists %}<a href="{% url 'invoice' bill.pk %}">Счёт {{ bill.number }}</a>{% endif %}{% empty %}<p>Нет связанных данных</p>{% endfor %}</div></aside></html>
