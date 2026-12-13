@@ -32,12 +32,14 @@ def sources(folder, targets):
 
 
 @transaction.atomic
-def store(path, digest, matches):
+def store(path, digest, matches, *, require_number=False):
 
     doc = Document.objects.filter(digest=digest).first()
     if not doc:
         data = path.read_bytes()
         fields, items, ocr = parse(data)
+        if require_number and not fields["number"]:
+            raise ValueError("Не распознан номер счёта")
         invoice = Invoice.objects.create(**fields)
         for item in items:
             item.invoice = invoice

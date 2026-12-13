@@ -40,7 +40,7 @@ def test_reports(client, manager):
         m.Allocation.objects.create(
             payment=payment, invoice=bill, amount=50, reason="test"
         )
-    assert client.get("/reports/funnel/").context["rows"]["Иван"] == [1, 1, 1, 1]
+    assert client.get("/reports/funnel/").context["rows"]["Иван"] == [1, 0, 1, 1, 1]
     result = client.get("/reports/conversion/").context
     assert result["rate"] == 100 and result["mean"] == 3
     assert client.get("/reports/response-time/").context["median"] == 15
@@ -130,3 +130,50 @@ def test_templates_and_quiet_hours(manager, client, settings):
         clock.return_value.strftime.return_value = "09:00"
         response = client.get("/alerts/")
         assert response.json() and response["X-Digest"] == "1"
+
+
+def test_pilot_reports(client, manager):
+    now = timezone.now()
+    t = m.Thread.objects.create()
+    m.Message.objects.create(
+        thread=t,
+        digest="in",
+        sender="buyer@example.test",
+        sent_at=now - timedelta(hours=2),
+    )
+    assert not t.is_request
+    for value in (True, False, True):
+        client.post("/queues/", {"thread": t.pk, "flag": "is_request"})
+        t.refresh_from_db()
+        assert t.is_request == value
+    assert client.get("/reports/funnel/").context["totals"] == [1, 1, 0, 0, 0]
+    response = client.get("/reports/response-time/").context
+    assert response["median"] is None
+    age, pk = response["unanswered"][0]
+    assert pk == t.pk and 120 <= age < 121
+    m.Message.objects.create(
+        thread=t, digest="out", sender="sales@energotk.ru", sent_at=now
+    )
+    response = client.get("/reports/response-time/").context
+    assert response["median"] == 120 and not response["unanswered"]
+
+
+def test_partial_and_full(client, manager):
+    today = timezone.localdate()
+    a, b = [
+        m.Invoice.objects.create(
+            number=str(n), total=100, issued=today - timedelta(days=5)
+        )
+        for n in range(2)
+    ]
+    for i, (bill, amount) in enumerate([(a, 60), (b, 25), (a, 50), (a, 1)]):
+        p = m.Payment.objects.create(
+            bank_key=str(i), amount=amount, paid_on=today - timedelta(days=3 - i)
+        )
+        m.Allocation.objects.create(
+            payment=p, invoice=bill, amount=amount, reason="test"
+        )
+    result = client.get("/reports/conversion/").context
+    assert result["rate"] == result["partial_rate"] == 50
+    assert result["coverage"] == [(a, today - timedelta(days=1))]
+    assert result["mean"] == 4
