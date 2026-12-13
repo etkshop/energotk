@@ -2,6 +2,7 @@ import json
 import re
 from datetime import date, datetime
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from zipfile import BadZipFile
 
@@ -12,6 +13,7 @@ from openpyxl import load_workbook
 
 from core.models import Payment
 from statements.models import PossibleDuplicate, StatementRow
+from statements.mxl import MxlColumnsError, table_rows
 
 HEADERS = ("дата", "сумма", "плательщик", "инн", "назначение платежа")
 
@@ -52,11 +54,21 @@ def save_row(day, amount, payer, inn, purpose, reference, origin):
     return int(created)
 
 
-@transaction.atomic
 def import_file(path):
-    book = load_workbook(path, read_only=True)
+    return import_bytes(path.read_bytes(), path.suffix.lower())
+
+
+@transaction.atomic
+def import_bytes(raw, extension):
+    book = None
     try:
-        rows = book.active.iter_rows(values_only=True)
+        if extension == ".mxl":
+            rows = table_rows(raw, HEADERS)
+        elif extension == ".xlsx":
+            book = load_workbook(BytesIO(raw), read_only=True)
+            rows = book.active.iter_rows(values_only=True)
+        else:
+            raise CommandError("Выберите .xlsx или .mxl")
         headers = [str(x).strip().lower() for x in next(rows, ())]
         if any(headers.count(h) != 1 for h in HEADERS):
             raise CommandError("Проверьте заголовки выписки")
@@ -69,7 +81,7 @@ def import_file(path):
             "№ документа",
             "номер п/п",
         ]
-        fingerprint = sha256(path.read_bytes()).hexdigest()
+        fingerprint = sha256(raw).hexdigest()
         count = 0
         for n, row in enumerate(rows, 2):
             if all(x is None for x in row):
@@ -95,7 +107,8 @@ def import_file(path):
                 ) from None
         return count
     finally:
-        book.close()
+        if book:
+            book.close()
 
 
 class Command(BaseCommand):
@@ -104,11 +117,21 @@ class Command(BaseCommand):
 
     def handle(self, path, **options):
         source = Path(path)
-        files = [source] if source.is_file() else sorted(source.glob("*.xlsx"))
+        files = (
+            [source]
+            if source.is_file()
+            else sorted(
+                p
+                for p in source.glob("*")
+                if p.is_file() and p.suffix.lower() in (".xlsx", ".mxl")
+            )
+        )
         if not files:
-            raise CommandError("Нет выписок .xlsx")
+            raise CommandError("Нет выписок .xlsx или .mxl")
         for file in files:
             try:
                 self.stdout.write(f"Новых платежей: {import_file(file)}")
+            except MxlColumnsError as error:
+                self.stderr.write(str(error))
             except (BadZipFile, OSError):
-                raise CommandError("Не удалось прочитать выписку XLSX") from None
+                raise CommandError("Не удалось прочитать выписку") from None

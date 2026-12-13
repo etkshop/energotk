@@ -1,15 +1,20 @@
 from decimal import Decimal
 from hashlib import sha256
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 from django import forms
 from django.contrib.auth.decorators import login_required
+from django.core.management.base import CommandError
 from django.db import transaction
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
+from openpyxl.utils.exceptions import InvalidFileException
 
 from core.models import Allocation, Invoice, Payment
 
+from .management.commands.import_statements import import_bytes
 from .matching import balance, outstanding, suggestions
 from .models import PossibleDuplicate, Rejection, StatementRow
 
@@ -93,6 +98,40 @@ def resolve(request):
 @login_required
 @require_http_methods(["GET", "POST"])
 def review(request):
+    notice = request.session.pop("statement_notice", "")
+    if request.method == "POST" and (
+        "statement" in request.FILES or "upload" in request.POST
+    ):
+        file = request.FILES.get("statement")
+        try:
+            if not file or file.size > 20 * 1024 * 1024:
+                raise CommandError("Выберите выписку до 20 МБ.")
+            extension = Path(file.name).suffix.lower()
+            if extension == ".xlsx":
+                with ZipFile(file) as workbook:
+                    if (
+                        sum(item.file_size for item in workbook.infolist())
+                        > 100 * 1024 * 1024
+                    ):
+                        raise CommandError(
+                            "Разделите большую выписку на несколько файлов."
+                        )
+                file.seek(0)
+            count = import_bytes(file.read(), extension)
+            request.session["statement_notice"] = f"Новых платежей: {count}"
+        except CommandError as error:
+            request.session["statement_notice"] = str(error)
+        except (
+            BadZipFile,
+            InvalidFileException,
+            OSError,
+            KeyError,
+            ValueError,
+            SyntaxError,
+            RuntimeError,
+        ):
+            request.session["statement_notice"] = "Не удалось прочитать файл выписки."
+        return redirect("statements")
     if request.method == "POST":
         return resolve(request) if "duplicate" in request.POST else decide(request)
     invoices = outstanding()
@@ -109,6 +148,7 @@ def review(request):
         request,
         "statements.html",
         dict(
+            notice=notice,
             payments=payments,
             invoices=invoices,
             pending=PossibleDuplicate.objects.filter(decision="").select_related(

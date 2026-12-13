@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<table><tr><td>Учебная выписка</td></tr></table>
+<table>
+<tr><td colspan="6">Поступления за 13 декабря</td></tr>
+<tr><th>Дата</th><th>Плательщик</th><th>ИНН</th><th>Сумма</th><th>Назначение&nbsp;платежа</th><th>УИН</th></tr>
+<tr><td>13.12.2026</td><td>ООО Пример</td><td>0000000001</td><td>1&nbsp;200,50</td><td>Счёт № ЭТ-101</td><td>00123</td></tr>
+<tr><td>13.12.2026</td><td>ООО Тест</td><td>0000000002</td><td>500</td><td>Аванс</td><td>00124</td></tr>
+</table></html>

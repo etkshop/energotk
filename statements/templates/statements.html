@@ -11,6 +11,10 @@ button:first-of-type{background:#274dbe;color:white}details{margin:8px 0}
 strong{color:#946117}b{font-size:17px}
 </style>
 <a href="/">← Почта</a><h1>Сопоставление платежей</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<label>Выписка <input style="width:auto" name="statement" type="file" accept=".xlsx,.mxl" required></label>
+<button name="upload">Импортировать</button></form>
+{% if notice %}<p role="status"><strong>{{ notice }}</strong></p>{% endif %}
 <p>Укажите сумму для выбранного счёта. Если платёж покрывает несколько счетов, подтвердите каждую часть отдельно.</p>
 {% for d in pending %}
 <form method="post">{% csrf_token %}<strong>Неоднозначное поступление без номера документа или УИН</strong>
@@ -48,5 +52,5 @@ strong{color:#946117}b{font-size:17px}
 <button name="action" value="reject" formnovalidate>Отклонить</button></form></td></tr>
 {% endfor %}
 {% else %}<td colspan="3">Распределено</td></tr>{% endif %}
-{% empty %}<tr><td colspan="4">Нет платежей. Импортируйте выписку XLSX.</td></tr>{% endfor %}
+{% empty %}<tr><td colspan="4">Нет платежей. Импортируйте выписку XLSX или MXL.</td></tr>{% endfor %}
 </table></html>

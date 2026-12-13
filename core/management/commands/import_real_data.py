@@ -9,6 +9,7 @@ from django.db import OperationalError, transaction
 
 from core.mail import ingest
 from statements.management.commands.import_statements import import_file
+from statements.mxl import MxlColumnsError
 
 from .import_invoices import OUTGOING, store
 
@@ -31,7 +32,11 @@ def read_mail(path, attachments):
 
 class Command(BaseCommand):
     help = "Импорт писем, счетов и выписок с отдельной транзакцией на файл"
-    formats = {"mail": ".eml", "invoices": ".pdf", "statements": ".xlsx"}
+    formats = {
+        "mail": (".eml",),
+        "invoices": (".pdf",),
+        "statements": (".xlsx", ".mxl"),
+    }
 
     def add_arguments(self, parser):
         for kind in self.formats:
@@ -49,12 +54,12 @@ class Command(BaseCommand):
                 for p in folder.iterdir()
                 if p.is_file() and not p.is_symlink() and not p.name.startswith(".")
             )
-        for kind, ext in self.formats.items():
+        for kind, extensions in self.formats.items():
             ok = 0
             for index, path in enumerate(files[kind], 1):
                 reason = "неподдерживаемый формат"
                 try:
-                    if path.suffix.lower() != ext:
+                    if path.suffix.lower() not in extensions:
                         raise ValueError
                     reason = "файл не распознан"
                     with transaction.atomic():
@@ -72,6 +77,8 @@ class Command(BaseCommand):
                     raise
                 except Exception as error:
                     # File names and parser exceptions can include client details.
+                    if isinstance(error, MxlColumnsError):
+                        reason = str(error)
                     token = sha256(path.name.encode()).hexdigest()[:12]
                     self.stderr.write(
                         f"Пропущен {kind} №{index} [{token}] — {reason} ({type(error).__name__})"
