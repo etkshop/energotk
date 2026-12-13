@@ -84,3 +84,39 @@ def test_attachment_and_reissue(tmp_path, settings, client):
     call_command("import_invoices", mail=str(tmp_path))
     bill.refresh_from_db()
     assert bill.buyer == "Тест" and bill.replaces == previous
+
+
+def test_candidates_and_versions(tmp_path, settings, client):
+    settings.MEDIA_ROOT = tmp_path / "store"
+    for i in range(2):
+        msg = EmailMessage()
+        msg["From"] = "sales@energotk.ru"
+        msg["Message-ID"] = f"<{i}@example.test>"
+        msg.add_attachment(
+            files[0].read_bytes(),
+            maintype="application",
+            subtype="pdf",
+            filename="copy.pdf",
+        )
+        (tmp_path / f"{i}.eml").write_bytes(msg.as_bytes())
+        call_command("import_invoices", mail=str(tmp_path))
+    doc = Document.objects.get(filename=files[0].name)
+    assert not doc.invoice.thread_id and not doc.source_id
+    client.force_login(User.objects.create_user("test"))
+    page = client.get(f"/invoices/{doc.invoice_id}/")
+    assert len(page.context["candidates"]) == 2 and page.content.count(b"<iframe") == 2
+    assert b"<mark>" in page.content
+    target = page.context["candidates"][0]
+    client.post(f"/invoices/{doc.invoice_id}/", {"choose": target.thread_id})
+    call_command("import_invoices", mail=str(tmp_path))
+    assert Invoice.objects.get(pk=doc.invoice_id).thread_id == target.thread_id
+    assert not Invoice.current().filter(number=doc.invoice.number).exists()
+    response = client.post(f"/invoices/{doc.invoice_id}/", {"version": doc.invoice_id})
+    call_command("import_invoices", mail=str(tmp_path))
+    assert Invoice.current().get(number=doc.invoice.number).pk == doc.invoice_id
+    assert response.status_code == 302
+    assert (
+        Invoice.objects.filter(number=doc.invoice.number, active_version=True).count()
+        == 1
+    )
+    assert client.get(f"/pdf/{doc.pk}/")["Content-Type"] == "application/pdf"

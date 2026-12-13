@@ -3,12 +3,17 @@ from django.urls import path
 
 from statements.views import review
 
-from .cards import invoices
+from . import queues
+from .cards import invoices, pdf
 from .demo import demo
 from .outbox.views import drafts, editor
 from .views import confirm, inbox
 
 urlpatterns = [
+    path("pdf/<int:pk>/", pdf, name="pdf"),
+    path("queues/", queues.update),
+    path("digest/", queues.digest),
+    path("alerts/", queues.alerts),
     path("invoices/", invoices, name="invoices"),
     path("invoices/<int:pk>/", invoices, name="invoice"),
     path("demo/", demo, name="demo"),

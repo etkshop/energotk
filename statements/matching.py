@@ -14,9 +14,7 @@ def balance(payment):
 
 def outstanding():
     invoices = (
-        Invoice.objects.exclude(
-            pk__in=Invoice.objects.filter(replaces__isnull=False).values("replaces")
-        )
+        Invoice.current()
         .select_related("client")
         .annotate(paid=Sum("allocation__amount", default=Decimal(0)))
         .order_by("pk")

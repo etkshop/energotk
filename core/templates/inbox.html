@@ -13,7 +13,7 @@ section,main,.peek{min-height:0;min-width:0}
 pre{white-space:pre-wrap;font:15px/1.6 system-ui}
 a{display:block;color:inherit;text-decoration:none;padding:16px 22px;border-bottom:1px solid #e3e8ef}
 a:hover,a[aria-current]{background:#edf3ff}a span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
-b{float:right;color:#315ecc}label{cursor:pointer}input{position:absolute;opacity:0}
+b{float:right;color:#315ecc}label{cursor:pointer}body>input{position:absolute;opacity:0}
 body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 #panel:checked~.peek{display:none}
 @media(max-width:1575px){
@@ -24,25 +24,48 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 }
 @media(min-width:1576px){#list{display:none}}
 #list:focus-visible~nav label,#panel:focus-visible~main label{outline:2px solid #6298ff}
+.filters{display:grid;grid-template-columns:1fr 1fr;padding:8px;gap:3px}
+.filters a,.controls a{padding:6px;border-radius:6px;font-size:13px;border:0}
+.controls{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 14px}
+.controls button{width:auto;height:auto;background:#edf2fa;padding:5px 9px;color:#234372;font-size:14px}
+.controls button[aria-pressed=true]{background:#244fc3;color:white}
+.controls input{font:inherit;max-width:190px}
+#notices{position:fixed;bottom:10px;right:12px;max-height:24vh;overflow:auto;max-width:380px;background:#ffedc4;border-radius:10px}
+article:has(:target){background:#fff7de}.peek>div{overflow:auto}
 </style>
-<input type="checkbox" id="list" aria-label="Список переписок">
+<input type="checkbox" id="list" {% if not current %}checked{% endif %} aria-label="Список переписок">
 <input type="checkbox" id="panel" aria-label="Скрыть сведения">
 <nav aria-label="Разделы">
 <a href="/drafts/" style="color:white;padding:8px" title="Написать · Черновики" aria-label="Черновики">✎</a>
 <label for="list"><svg viewBox="0 0 24 24"><title>Почта</title><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg></label>
 <a href="/invoices/" title="Счета" style="color:white;padding:8px">▤</a>
 <svg viewBox="0 0 24 24"><title>Клиенты</title><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
-<svg viewBox="0 0 24 24"><title>Напоминания</title><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 21h4"/></svg>
+<a href="/?q=reminders" style="color:inherit;padding:0"><svg viewBox="0 0 24 24"><title>Напоминания</title><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 21h4"/></svg></a>
 <a href="/statements/" style="color:white;text-decoration:none" title="Выписка">₽</a>
 <svg viewBox="0 0 24 24"><title>Отчёты</title><path d="M3 3v18h18M8 16v-6m5 6V4m5 12V8"/></svg>
 <svg viewBox="0 0 24 24"><title>Настройки</title><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
 <form action="/logout/" method="post">{% csrf_token %}<button title="Выйти" aria-label="Выйти">↪</button></form>
 </nav>
-<section><header>Входящие <a href="/demo/">Демо M3</a> <small>Переписок · {{ threads|length }}</small></header>
-<div class="scroll">{% include "merges.html" %}{% for t in threads %}
-<a data-thread="{{ t.pk }}" href="{% url 'thread' t.pk %}" {% if current.pk == t.pk %}aria-current="page"{% endif %}>
+<section><header>Почта <a href="/demo/">Демо M3</a> <small>Переписок · {{ threads|length }}</small></header>
+<div class="scroll"><div class="filters">
+{% for key,title,n in queues %}<a href="/?q={{ key }}" {% if active == key %}aria-current="page"{% endif %}><b>{{ n }}</b>{{ title }}</a>{% endfor %}
+</div>
+<form class="controls" action="/queues/?q={{ active }}" method="post">{% csrf_token %}
+<label>Дней <input type="number" min="1" max="3650" name="days" value="{{ days }}"></label><button>Применить</button>
+<a href="/digest/">Дайджест</a></form>
+{% include "merges.html" %}{% for t in threads %}
+<a data-thread="{{ t.pk }}" href="{% url 'thread' t.pk %}?q={{ active }}" {% if current.pk == t.pk %}aria-current="page"{% endif %}>
 <b>{% if t.warning %}⚠ Конфликт версий {% endif %}{{ t.size }}</b><small>{{ t.last|date:"d.m.Y H:i" }}</small>
 <span>{{ t.subject|default:"Без темы" }}</span><span><small>{{ t.sender }}</small></span></a>
+<form class="controls" method="post" action="/queues/?q={{ active }}">{% csrf_token %}
+<input type="hidden" name="thread" value="{{ t.pk }}">
+<button name="flag" value="waiting" aria-pressed="{{ t.mark.waiting|yesno:'true,false,false' }}">⏳ Жду</button>
+<button name="flag" value="done" aria-pressed="{{ t.mark.done|yesno:'true,false,false' }}">✓ Обработано</button>
+<button name="flag" value="carrier" aria-pressed="{{ t.carrier|yesno:'true,false' }}">🚚 ТК</button>
+{% for alarm in t.alarms %}
+<a href="/thread/{{ t.pk }}/#m{{ alarm.message_id }}">⏰ {{ alarm.due|date:"d.m.Y H:i" }}</a>
+<button name="remove" value="{{ alarm.pk }}" title="Снять напоминание">×</button>{% endfor %}
+</form>
 {% empty %}<p>Здесь пока нет писем</p>{% endfor %}</div></section>
 <main><header>Письмо
 {% if current %}<form method="post" action="/drafts/">{% csrf_token %}
@@ -51,8 +74,13 @@ body:has(#panel:checked){grid-template-columns:56px 420fr minmax(720px,1444fr)}
 </select><button style="width:auto;font-size:14px">Ответить</button></form>{% endif %}
 <small>{{ user.username }} · {{ user.groups.first.name }}</small><label for="panel">Сведения ⇄</label></header>
 {% if current %}<div class="scroll">{% for msg in messages %}
-<article>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
-<h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre></article>
+<article><div id="m{{ msg.pk }}"></div>{% if msg.conflict %}<strong>⚠ Конфликт версий</strong>{% endif %}<small>{{ msg.sender }} · {{ msg.sent_at|date:"d.m.Y H:i" }}</small>
+<h3>{{ msg.subject|default:"Без темы" }}</h3><pre>{{ msg.body }}</pre>
+<form class="controls" method="post" action="/queues/?q={{ active }}&open={{ current.pk }}">{% csrf_token %}
+<label>🔔 {% now "T" %} <input type="datetime-local" name="due" required></label>
+<button name="message" value="{{ msg.pk }}">Напомнить</button></form></article>
 {% endfor %}</div>{% else %}
 <p><strong>Письмо не выбрано</strong>Откройте список переписок слева</p>{% endif %}</main>
-<aside class="peek"><header>Сведения</header><div>{% for bill in current.invoice_set.all %}{% if bill.document_set.exists %}<a href="{% url 'invoice' bill.pk %}">Счёт {{ bill.number }}</a>{% endif %}{% empty %}<p>Нет связанных данных</p>{% endfor %}</div></aside></html>
+<aside class="peek"><header>Сведения</header><div>{% for bill in current.invoice_set.all %}<form class="controls" method="post" action="/queues/?open={{ current.pk }}">{% csrf_token %}
+<button name="ship" value="{{ bill.pk }}" aria-pressed="{{ bill.shipment_confirmed_at|yesno:'true,false' }}">📦 № {{ bill.number }} · Отгрузка</button></form>
+{% if bill.document_set.exists %}<a href="{% url 'invoice' bill.pk %}">Счёт {{ bill.number }}</a>{% endif %}{% empty %}<p>Нет связанных данных</p>{% endfor %}</div></aside>{% include "alarms.html" %}</html>

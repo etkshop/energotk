@@ -8,6 +8,7 @@ from django.views.decorators.http import require_POST
 
 from .mail import merge_threads
 from .models import MergeRequest, Message, Thread
+from .queues import dashboard
 
 
 @login_required
@@ -32,7 +33,7 @@ def inbox(request, pk=None):
         "inbox.html",
         dict(
             merges=MergeRequest.objects.all(),
-            threads=threads,
+            **dashboard(request.user, threads, request.GET.get("q", "inbox")),
             messages=messages,
             current=current,
         ),

@@ -1,0 +1,16 @@
+<div id="notices" role="status"></div>
+<script>
+async function refreshReminders(){
+ const res=await fetch('/alerts/')
+ if(!res.ok || res.redirected) return
+ const links=(await res.json()).map(item=>{
+   const a=document.createElement('a')
+   a.href='/thread/'+item.thread+'/#m'+item.message
+   a.textContent='⏰ '+(item.subject||'Без темы')+' · Открыть'
+   return a
+ })
+ document.getElementById('notices').replaceChildren(...links)
+}
+refreshReminders()
+setInterval(refreshReminders,30000)
+</script>

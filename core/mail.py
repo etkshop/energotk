@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 
 from django.db import connection, transaction
 
-from .models import Delivery, MergeRequest, Message, Thread, ThreadKey
+from .models import Delivery, MergeRequest, Message, Thread, ThreadKey, ThreadMark
 
 
 class Text(HTMLParser):
@@ -135,6 +135,18 @@ def persist(mid, keys, digest, delivery, fields):
         msg = Message.objects.create(
             message_id=mid, digest=digest, thread_id=thread_id, **fields
         )
+        if msg.sender and msg.sender.lower() not in {
+            "sales@energotk.ru",
+            "etk2001@mail.ru",
+        }:
+            previous = Message.objects.filter(thread_id=thread_id).exclude(pk=msg.pk)
+            if (
+                not msg.sent_at
+                or not previous.filter(sent_at__gte=msg.sent_at).exists()
+            ):
+                ThreadMark.objects.filter(thread_id=thread_id).update(
+                    done=False, waiting=False
+                )
     else:
         msg.thread_id = thread_id
     if delivery:

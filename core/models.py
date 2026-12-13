@@ -10,6 +10,7 @@ class Client(m.Model):
 
 
 class Thread(m.Model):
+    carrier = m.BooleanField(default=False)
     client = m.ForeignKey(Client, m.PROTECT, null=True)
 
 
@@ -25,6 +26,22 @@ class Message(m.Model):
 
 
 class Invoice(m.Model):
+    @classmethod
+    def current(cls):
+        active = cls.objects.filter(active_version=True)
+        active = active.exclude(
+            pk__in=active.filter(replaces__isnull=False).values("replaces")
+        )
+        # Unresolved PDF versions must not be counted as separate debts.
+        same = active.filter(
+            number=m.OuterRef("number"),
+            issued=m.OuterRef("issued"),
+            document__kind="invoice",
+        ).exclude(pk=m.OuterRef("pk"))
+        has_pdf = Document.objects.filter(invoice=m.OuterRef("pk"), kind="invoice")
+        return active.exclude(m.Exists(has_pdf) & m.Exists(same))
+
+    active_version = m.BooleanField(default=True)
     buyer = m.TextField(blank=True)
     buyer_inn = m.CharField(max_length=12, blank=True)
     client = m.ForeignKey(Client, m.PROTECT, null=True)
@@ -38,6 +55,7 @@ class Invoice(m.Model):
 
 
 class Document(m.Model):
+    chosen = m.BooleanField(default=False)
     invoice = m.ForeignKey(Invoice, m.PROTECT)
     source = m.ForeignKey(Message, m.PROTECT, null=True)
     filename = m.TextField(blank=True)
@@ -136,3 +154,21 @@ class InvoiceItem(m.Model):
     name = m.TextField()
     quantity = m.DecimalField(max_digits=18, decimal_places=4)
     price = m.DecimalField(max_digits=18, decimal_places=2)
+
+
+class ThreadMark(m.Model):
+    user = m.ForeignKey(User, m.CASCADE)
+    thread = m.ForeignKey(Thread, m.CASCADE)
+    waiting = m.BooleanField(default=False)
+    done = m.BooleanField(default=False)
+
+    class Meta:
+        unique_together = ("user", "thread")
+
+
+class Candidate(m.Model):
+    document = m.ForeignKey(Document, m.CASCADE)
+    message = m.ForeignKey(Message, m.CASCADE)
+
+    class Meta:
+        unique_together = ("document", "message")
