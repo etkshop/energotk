@@ -1,0 +1,31 @@
+<style>
+#help{width:100%;padding:12px;overflow-wrap:anywhere;background:#eef4fc}
+#help button{width:auto;height:auto;font-size:14px}
+#help a{color:#185aba;padding:8px 0}
+#help td,#help th{text-align:left;padding:5px;border-bottom:1px solid #ccd7e8}
+@media(max-width:1100px){#help{max-height:46vh;overflow:auto}}
+</style>
+<div id="help" hidden>
+<button type="button" style="float:right" onclick="this.parentNode.hidden=true">Закрыть</button>
+<strong>AI-помощник · черновик</strong>
+<div id="analysis" aria-live="polite"></div></div>
+<script>
+document.querySelector('#askAI').onclick=async function(){
+ const box=document.querySelector('#help'), result=document.querySelector('#analysis');
+ if(innerWidth>=1100){
+   document.querySelector('#panel').checked=false;
+   document.querySelector('.peek>div').prepend(box);
+ }else document.querySelector('main .scroll').prepend(box);
+ box.parentNode.scrollTop=0;
+ box.hidden=false;
+ this.disabled=true;
+ result.textContent='Разбираем переписку…';
+ try{
+   const response=await fetch('/assistant/{{ current.pk }}/',{method:'POST',
+     headers:{'X-CSRFToken':document.querySelector('[name=csrfmiddlewaretoken]').value}});
+   if(!response.ok||response.redirected) throw Error();
+   result.innerHTML=await response.text();
+ }catch{result.textContent='AI недоступен'}
+ finally{this.disabled=false}
+}
+</script>

@@ -1,0 +1,16 @@
+{% if offline %}<strong>AI недоступен · локальные правила</strong>{% elif mock %}<strong>Тестовая заглушка · пример, данные вымышлены</strong>{% endif %}
+<h3>Выжимка</h3>
+{% for line in result.summary %}<div>{{ line }}</div>{% empty %}Нет выжимки{% endfor %}
+<h3>Заявка</h3>
+<table><tr><th>Позиция</th><th>Количество</th></tr>
+{% for name,quantity in result.items %}<tr><td>{{ name }}</td><td>{{ quantity }}</td></tr>{% empty %}<tr><td>Нет позиций</td></tr>{% endfor %}</table>
+<h3>Доставка</h3>
+{% for label,value,source in result.delivery %}
+<a href="#m{{ source }}">{{ label }} · {{ value }} ↗ письмо №{{ source }}</a>
+{% empty %}Нет подтверждённых данных{% endfor %}
+{% if result.reply %}
+<h3>Черновик ответа</h3><pre>{{ result.reply }}</pre>
+Проверьте получателя и текст. Существующий ответ откроется без замены.
+<form method="post" action="/assistant/{{ thread.pk }}/">{% csrf_token %}
+<button name="draft" value="{{ key }}">Открыть черновик к последнему письму</button></form>
+{% endif %}

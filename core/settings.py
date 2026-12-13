@@ -47,3 +47,8 @@ MEDIA_ROOT = "/app/media"
 EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = "/app/outgoing"
 DEFAULT_FROM_EMAIL = "manager@example.test"
+MOCK_API = os.getenv("MOCK_API") == "1"
+AI_API_KEY = os.getenv("AI_API_KEY")
+AI_MODEL = os.getenv("AI_MODEL")
+AI_STRONG_MODEL = os.getenv("AI_STRONG_MODEL")
+DADATA_TOKEN = os.getenv("DADATA_TOKEN")
