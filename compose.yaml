@@ -28,7 +28,7 @@ services:
     ports: ["127.0.0.1:8000:8000"]
     command: python manage.py runserver 0.0.0.0:8000 --noreload
   worker:
-    volumes: [outgoing:/app/outgoing]
+    volumes: [outgoing:/app/outgoing, pdfs:/app/media]
     <<: *app
     depends_on:
       init: {condition: service_completed_successfully}

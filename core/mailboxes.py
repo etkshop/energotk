@@ -209,7 +209,7 @@ def configure(request, index, protocol):
                 message="В очереди" if protocol == "imap" else "✓ Сохранено",
             )
         )
-    return redirect(f"/settings/#mail{index}")
+    return redirect(f"/mail/settings/#mail{index}")
 
 
 def checked(result):
@@ -237,7 +237,10 @@ def refresh(client, obj, folder, cursor=None, stop=None):
         client.response("EXISTS")
         known = set(
             Delivery.objects.filter(
-                mailbox=obj.mailbox, folder=folder, uidvalidity=validity
+                message__mime_loaded=True,
+                mailbox=obj.mailbox,
+                folder=folder,
+                uidvalidity=validity,
             ).values_list("uid", flat=True)
         )
         last = 0

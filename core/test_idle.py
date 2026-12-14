@@ -69,7 +69,7 @@ def test_push(mailbox, event, client):
     assert monotonic() - markers[0] < 2
     client.force_login(User.objects.create_user("test"))
     page = client.get("/?sidebar=1")
-    assert page.context["counts"]["new"] == 1
+    assert page.context["rows"].count() == 1
     assert b"Request" in page.content and b"<main>" not in page.content
 
 

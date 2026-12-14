@@ -21,8 +21,8 @@ def test_directory(client):
     for user in User.objects.all():
         client.force_login(user)
         page = client.get("/")
-        assert page.content.count(b"data-thread=") == Thread.objects.count()
-        assert sum(t.size for t in page.context["threads"]) == count
+        assert page.content.count(b"data-letter=") == count
+        assert len(page.context["rows"]) == count
 
 
 def test_missing_id_and_delivery():

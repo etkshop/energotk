@@ -1,0 +1,27 @@
+<aside id="contact-panel">
+{% if customer %}
+<h2>{{ customer.name }}</h2>
+{% if customer.inn %}<div>ИНН {{ customer.inn }}</div>{% endif %}
+{% if customer.kpp %}<div>КПП {{ customer.kpp }}</div>{% endif %}
+{% if customer.ogrn %}<div>ОГРН {{ customer.ogrn }}</div>{% endif %}
+{% if customer.region %}<p>{{ customer.region }}</p>{% endif %}
+{% if customer.address %}<p>{{ customer.address }}</p>{% endif %}
+<a href="/clients/{{ customer.pk }}/">Редактировать</a>
+{% if customer.inn %}<form action="/clients/{{ customer.pk }}/" method="post">{% csrf_token %}<button name="lookup" value="mock">Обогатить из DaData · тест</button></form>{% endif %}
+{% for contact in customer.contacts.all %}
+<p><strong>{{ contact.name }}</strong> {{ contact.position }}<br>{{ contact.email }}<br>{{ contact.phone }}</p>
+{% endfor %}
+<a href="/clients/{{ customer.pk }}/contacts/">Контакты</a>
+<h3>Переписка · {{ history.count }}</h3>
+{% if history.first %}Первое письмо · {{ history.first|date:"d.m.Y" }}<br>Последнее · {{ history.last|date:"d.m.Y" }}{% endif %}
+{% endif %}
+{% for bill in linked %}
+<h3><a href="/invoices/{{ bill.pk }}/">Счёт №{{ bill.number }}</a></h3>
+{{ bill.issued|date:"d.m.Y" }} · {{ bill.total }} ₽
+{% include "payment.html" %}
+{% endfor %}
+{% if recent %}<h3>Последние счета</h3>{% for bill in recent %}
+<p><a href="/invoices/{{ bill.pk }}/">№{{ bill.number }}</a> · {{ bill.total }} ₽</p>
+{% endfor %}{% endif %}
+{% if routes %}<h3>История ТК</h3>{% for name,id in routes.items %}<p><a href="/mail/{{ id }}/">{{ name }}</a></p>{% endfor %}{% endif %}
+</aside>

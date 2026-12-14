@@ -1,5 +1,5 @@
 <style>{% include "ui.css" %}</style>
 <body class="workspace {{ layout }}">
 {% include "rail.html" %}
-<div class="topline"><a href="/">Почта</a><a href="/drafts/">Исходящие</a>{% include "write.html" %}</div>
+<div class="topline"><a href="/">Почта</a><a href="/?q=sent">Отправленные</a><a href="/drafts/">Черновики</a><a href="/?q=all">Все письма</a><form action="/" role="search"><input type="hidden" name="q" value="all"><input type="search" name="s" aria-label="Поиск писем" placeholder="Поиск по почте"></form>{% include "write.html" %}</div>
 {% include "compose.html" %}

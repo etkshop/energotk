@@ -1,0 +1,9 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<h1>Без оплаты {{ days }} дн.</h1>
+{% for bill in late %}<article>
+<b>Счёт №{{ bill.number }}</b> от {{ bill.issued }} · {{ bill.total }} ₽ · {% firstof bill.client.name bill.buyer %}
+{% if bill.thread_id %}<a href="/thread/{{ bill.thread_id }}/">Переписка</a>{% endif %}
+<form action="/remind/{{ bill.pk }}/" method="post">{% csrf_token %}<button>Напомнить клиенту</button></form>
+</article>{% empty %}Нет счетов без оплаты за этот срок.{% endfor %}
+{% endblock %}

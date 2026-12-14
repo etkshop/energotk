@@ -216,7 +216,7 @@ def assistant(request, pk):
 
 
 class Details(forms.ModelForm):
-    inn = forms.RegexField(r"^[0-9]{10}([0-9]{2})?$", label="ИНН")
+    inn = forms.RegexField(r"^[0-9]{10}([0-9]{2})?$", label="ИНН", required=False)
 
     class Meta:
         model = Client
@@ -294,7 +294,9 @@ def clients(request, pk=None):
         initial = request.POST.dict()
         try:
             inn = Details.base_fields["inn"].clean(request.POST.get("inn", obj.inn))
-            initial = lookup(inn)
+            if not inn:
+                raise forms.ValidationError("Укажите ИНН")
+            initial = lookup(inn, mock=request.POST.get("lookup") == "mock")
             received = timezone.now()
             if isinstance(initial, list):
                 branches = [
@@ -333,7 +335,7 @@ def clients(request, pk=None):
             obj=obj,
             notice=notice,
             branches=branches,
-            mock=settings.MOCK_API,
+            mock=settings.MOCK_API or request.POST.get("lookup") == "mock",
             clients=Client.objects.order_by("name"),
         ),
     )

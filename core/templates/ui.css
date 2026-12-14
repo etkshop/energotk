@@ -29,7 +29,7 @@ kbd{font:12px system-ui;color:var(--muted);background:var(--list);padding:2px 5p
 .workspace main{max-width:900px;margin:24px auto}
 .workspace.wide main{max-width:1250px;overflow:auto}
 .topline{min-height:56px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
-.topline .write{margin-left:auto}
+.topline{flex-wrap:wrap;padding:6px 0}.topline form[role=search]{flex:1;min-width:120px}.topline .write{margin-left:auto}
 .workspace article,.server,.card{padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow-wrap:anywhere}
 .server{background:var(--list)}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:20px}

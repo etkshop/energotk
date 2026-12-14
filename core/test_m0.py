@@ -22,7 +22,7 @@ def test_access(client):
         auth["password"] = os.environ[name.upper() + "_PASSWORD"]
         assert client.post("/login/", auth).status_code == 302
         page = client.get("/").content.decode()
-        assert 'class="peek"' in page
+        assert 'class="peek"' not in page and 'Входящие' in page
         assert "Менеджер" in page and "Руководитель" not in page
         client.post("/logout/")
         assert client.get("/").status_code == 302

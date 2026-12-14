@@ -81,7 +81,7 @@ def test_sync_folders(manager, cutoff):
     assert conn.select.call_count == 2
     assert Message.objects.count() == (2 if cutoff else 4)
     assert Message.objects.get(subject="Sent2").is_outgoing
-    assert manager.get("/").context["counts"]["new"] == (1 if cutoff else 2)
+    assert manager.get("/").context["rows"].count() == (1 if cutoff else 2)
     page = manager.get("/?folder=Sent&q=all")
     assert page.context["folders"]["Sent"] == (1 if cutoff else 2)
     assert b"Sent2" in page.content and b"Archive2" not in page.content

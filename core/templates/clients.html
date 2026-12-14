@@ -5,14 +5,15 @@
 <p role="status">{{ notice }}</p>
 <form method="post">{% csrf_token %}
 {{ form.inn.label_tag }} {{ form.inn }} {{ form.inn.errors }}
-<button name="lookup" formnovalidate>Обогатить реквизиты</button>
-{% if obj.fetched_at %}<button name="lookup" formnovalidate>Сменить подразделение</button>{% endif %}
+<button name="lookup" value="mock" formnovalidate>Обогатить из DaData · тест</button>
+{% if obj.fetched_at %}<button name="lookup" value="mock" formnovalidate>Сменить подразделение</button>{% endif %}
 {% for d,token in branches %}<p><button name="branch" value="{{ token }}" formnovalidate>{{ d.name }} · КПП {{ d.kpp }} · {{ d.address }}</button></p>{% endfor %}
 {% if obj.fetched_at %}<details><summary>DaData · {{ obj.fetched_at|date:"d.m.Y H:i" }}</summary>
 {% for key,value in obj.registry.items %}<div>{{ value }}</div>{% endfor %}</details>{% endif %}
 {% for field in form %}{% if field.name != "inn" %}<p>{{ field.label_tag }}{{ field }}{{ field.errors }}</p>{% endif %}{% endfor %}
 <button class="primary">Сохранить</button> <a href="/clients/">Новый клиент</a>
 </form>
+{% if obj.pk %}<a href="/clients/{{ obj.pk }}/contacts/">Редактировать контакты</a>{% endif %}
 <h2>Клиенты</h2>
 {% for c in clients %}<article><a href="/clients/{{ c.pk }}/">{{ c.name }} · {{ c.inn }}</a></article>{% endfor %}
 {% endblock %}

@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Barabachka</title>
+<style>{% include "ui.css" %}{% include "mail.css" %}</style>
+<body class="{% if current %}opened{% endif %}">
+<header><a class="brand" href="/">Barabachka</a>
+<form id="search" action="/"><input type="hidden" name="q" value="{{ section }}"><input type="hidden" name="folder" value="{{ folder }}">
+<input type="hidden" name="page" value="{{ page.number }}"><input type="search" name="s" aria-label="Поиск писем" placeholder="Поиск по почте    от:   кому:   тема:   дата:" value="{{ term }}"></form>
+{% include "write.html" %}</header>
+<nav>
+{% for key,label in boxes.items %}
+{% if key == 'all' %}<a href="/drafts/" {% if section == "drafts" %}aria-current="page"{% endif %}>Черновики <b id="draftCount">{{ draft_count }}</b></a>{% endif %}
+<a href="/?q={{ key }}" {% if key == section and not folder %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+<div id="folderMenu">{% include "folder_menu.html" %}</div>
+<div id="late-link">{% include "late_link.html" %}</div>
+<footer><a href="/mail/settings/">Настройки</a>
+<form method="post" action="/logout/">{% csrf_token %}<button title="Выйти">Менеджер · {{ user.username }} · Выйти</button></form></footer>
+</nav>
+<section><h2>{{ title }}</h2><div id="rows">{% include "mail_rows.html" %}</div></section>
+<main>
+<div class="business"><div class="conversation">
+{% if current %}
+<a href="/?{{ query }}">← К списку</a>
+{% if letter %}<a class="thread" href="/thread/{{ current.pk }}/?{{ query }}">Показать как тред</a>{% endif %}
+{% include "presence.html" %}
+{% if linked or transport %}<div class="chips">
+{% for bill in linked %}<a data-invoice="{{ bill.pk }}" href="/invoices/{{ bill.pk }}/">Счёт №{{ bill.number }}</a>
+{% if bill.received %}<a class="{% if bill.covered %}ok{% else %}waiting{% endif %}" href="/invoices/{{ bill.pk }}/">{% if bill.covered %}Оплачен{% else %}Частично{% endif %}</a>{% endif %}{% endfor %}
+{% for name,id in transport.items %}<a href="/mail/{{ id }}/">ТК: {{ name }}</a>{% endfor %}
+</div>{% endif %}
+{% for msg in messages %}
+<article><div class="letter {% if msg.is_outgoing %}out{% endif %}">
+<time>{{ msg.sent_at|date:"d.m.Y H:i" }}</time>
+<h2>{{ msg.subject|default:"Без темы" }}</h2>
+<b>{{ msg.sender }}</b>
+{% if msg.folder == "Тестовая отправка" %}<small>Тестовая копия · клиенту не отправлялась</small>{% endif %}
+{% if msg.recipients %}<p class="muted">Кому · {{ msg.recipients }}</p>{% endif %}
+{% if msg.cc %}<p class="muted">Копия · {{ msg.cc }}</p>{% endif %}
+{% if msg.conflict %}<p class="risk">Конфликт версий письма</p>{% endif %}
+<div class="body">{% if msg.rich %}{{ msg.rich|safe }}{% else %}{{ msg.body|linebreaksbr }}{% endif %}</div>
+{% for part in msg.part_set.all %}
+<div class="file"><a download href="/part/{{ part.pk }}/">↓ {{ part.name }}</a>
+{% if part.mime == 'application/pdf' %}<details><summary>Посмотреть PDF</summary><iframe title="{{ part.name }}" loading="lazy" src="/part/{{ part.pk }}/?preview=1"></iframe></details>
+{% elif part.mime == 'image/png' or part.mime == 'image/jpeg' or part.mime == 'image/gif' or part.mime == 'image/webp' %}<img loading="lazy" alt="{{ part.name }}" src="/part/{{ part.pk }}/?preview=1">{% endif %}</div>
+{% endfor %}
+<div class="actions">
+<form action="/drafts/" method="post">{% csrf_token %}<input type="hidden" name="reply" value="{{ msg.pk }}">
+<button title="Ответить (R)" name="mode" value="reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7v-4h3q5 0 8 4 0-10-11-10z"/></svg></button>
+<button title="Ответить всем (A)" name="mode" value="all"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M14 6l-6 6 6 6v-4q5 0 8 4 0-9-8-9z"/></svg></button>
+<button title="Переслать (F)" name="mode" value="forward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4h-3q-5 0-8 4 0-10 11-10z"/></svg></button>
+</form>
+<form method="post" action="/mail/{{ msg.pk }}/flag/?{{ query }}">{% csrf_token %}
+<button name="action" value="archive" title="Архив (E)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9 M10 13h4"/></svg></button>
+<button name="action" value="trash" title="Удалить (Backspace)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7"/></svg></button>
+<button name="action" value="spam" title="Спам (#)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z M12 7v6 M12 16v.5"/></svg></button>
+<button name="action" value="unread" title="Отметить непрочитанным"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></button>
+<button name="action" value="star" title="Важное">{{ msg.mark.star|yesno:"★,☆" }}</button>
+{% if msg.mark.location %}<button name="action" value="restore" title="Вернуть">Вернуть</button>{% endif %}
+</form></div></div></article>
+{% endfor %}
+{% else %}<div class="empty"><h2>{% if section == "drafts" %}Выберите черновик{% else %}Выберите письмо{% endif %}</h2><kbd>C</kbd> Написать　<kbd>Ctrl K</kbd> Поиск</div>{% endif %}
+</div>{% if customer or linked %}{% include "contact_panel.html" %}{% endif %}</div></main>
+{% include "compose.html" %}
+<script>{% include "mail.js" %}</script>
+</body></html>

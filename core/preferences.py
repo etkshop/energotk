@@ -12,7 +12,7 @@ from openpyxl.utils.exceptions import InvalidFileException
 
 from .assistant import analyze, lookup
 from .mailboxes import mail_forms
-from .models import Invoice, Preferences, UIState, User
+from .models import Invoice, Preferences, RegionAssignment, UIState, User
 from .reports import label
 
 
@@ -91,7 +91,7 @@ class Options(forms.Form):
 
 
 @login_required
-def options(request):
+def options(request, embedded=False):
     config, _ = Preferences.objects.get_or_create(pk=1)
     state, _ = UIState.objects.get_or_create(user=request.user)
     defaults = dict(template="", followup="", skus="", domains="")
@@ -116,6 +116,11 @@ def options(request):
         key = f"user{user.pk}"
         form.fields[key] = lines(label(user))
         regions.append(form[key])
+    if embedded:
+        for field in regions:
+            field.label = "Регионы · " + field.label
+            field.field.label = field.label
+        return form
     if not check and form.is_valid():
         values = form.cleaned_data
         seen = set()
@@ -129,6 +134,13 @@ def options(request):
                         dict(form=form, regions=regions, servers=mail_forms()),
                     )
                 seen.add(region.strip())
+        for field in regions:
+            user_id = int(field.name[4:])
+            assigned = RegionAssignment.objects.filter(user_id=user_id)
+            desired = {v.strip() for v in values[field.name].splitlines() if v.strip()}
+            assigned.exclude(region__in=desired).delete()
+            for region in desired:
+                RegionAssignment.objects.get_or_create(user_id=user_id, region=region)
         items = values["skus"].splitlines() + values.pop("csv")
         values["skus"] = "\n".join(dict.fromkeys(i.strip() for i in items if i.strip()))
         state.state.update(
@@ -137,7 +149,9 @@ def options(request):
         state.save()
         config.data = values
         config.save()
-        return redirect("/settings/?saved=1")
+        return redirect(
+            "/settings/" if "business" in request.POST else "/legacy/settings/?saved=1"
+        )
     return render(
         request,
         "options.html",

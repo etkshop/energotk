@@ -1,5 +1,4 @@
 from collections import Counter, defaultdict
-from datetime import timedelta
 
 from django import forms
 from django.contrib.auth.decorators import login_required
@@ -11,6 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from .business import carriers, unpaid
 from .models import Document, Invoice, Message, Reminder, Thread, ThreadMark, UIState
 
 
@@ -28,7 +28,7 @@ def dashboard(user, threads, active):
         "reminders": "Напоминания",
     }
     groups = {labels["late"]: [], labels["carrier"]: [], "Отгружено без УПД": []}
-    cutoff = timezone.localdate() - timedelta(days=days - 1)
+    late_ids = set(unpaid(user).values_list("pk", flat=True))
     flags = defaultdict(set)
     linked = set(Invoice.objects.values_list("thread_id", flat=True))
     bills = (
@@ -41,13 +41,17 @@ def dashboard(user, threads, active):
     )
     for bill in bills:
         tags = flags[bill.thread_id]
-        if not bill.paid and bill.issued and bill.issued <= cutoff:
+        if bill.pk in late_ids:
             tags.add("late")
             groups[labels["late"]].append(bill)
         if (
-            bill.paid
+            bill.total
+            and bill.paid >= bill.total
             and not bill.shipment_confirmed_at
-            and not (bill.thread and bill.thread.carrier)
+            and not (
+                bill.thread
+                and (bill.thread.carrier or carriers(bill.thread.message_set.all()))
+            )
         ):
             tags.add("carrier")
             groups[labels["carrier"]].append(bill)

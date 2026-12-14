@@ -15,10 +15,23 @@ def mail(client):
     return ingest(b"From: a@example.test\nMessage-ID: <a@test>\n\nHello")
 
 
+def legacy_counts(client):
+    from .models import Thread
+    from .queues import dashboard
+
+    return dashboard(
+        User.objects.get(pk=client.session["_auth_user_id"]),
+        Thread.objects.all(),
+        "all",
+    )["counts"]
+
+
 def test_transition(client, mail):
     def counts():
-        return client.get("/").context["counts"]
+        return legacy_counts(client)
 
+    mail.sent_at = timezone.now() - timedelta(days=5)
+    mail.save()
     assert counts()["new"] == 1
     bill = Invoice.objects.create(
         thread=mail.thread,
@@ -51,23 +64,22 @@ def test_reply_and_reminder(client, mail):
     assert Reminder.objects.get().message == mail
     for flag in ("waiting", "done"):
         client.post("/queues/", {"thread": mail.thread_id, "flag": flag})
-    counts = client.get("/").context["counts"]
+    counts = legacy_counts(client)
     assert counts["all"] == counts["inbox"] == counts["reminders"] == 1
     assert not counts["new"] and not counts["waiting"]
     reply = (
         b"From: a@example.test\nMessage-ID: <b@test>\nIn-Reply-To: <a@test>\n\nReply"
     )
     ingest(reply)
-    page = client.get("/")
-    assert page.context["counts"]["new"] == 1 and not page.context["counts"]["waiting"]
+    assert legacy_counts(client)["new"] == 1 and not legacy_counts(client)["waiting"]
     assert Reminder.objects.get().message == mail
     assert client.get("/alerts/").json()[0]["message"] == mail.pk
     client.post("/queues/", {"thread": mail.thread_id, "flag": "done"})
     ingest(reply)
-    assert not client.get("/").context["counts"]["new"]
+    assert not legacy_counts(client)["new"]
     client.force_login(User.objects.create_user("other"))
     assert not client.get("/alerts/").json()
-    assert client.get("/").context["counts"]["new"] == 1
+    assert legacy_counts(client)["new"] == 1
 
 
 def test_digest_and_queues_are_distinct(client, mail):
@@ -81,10 +93,10 @@ def test_digest_and_queues_are_distinct(client, mail):
         amount=50,
         reason="test",
     )
-    counts = client.get("/").context["counts"]
+    counts = legacy_counts(client)
     assert counts["carrier"] == 0 and counts["upd"] == 0
     Document.objects.create(invoice=bill, kind="upd", version=1, digest="test")
     assert not client.get("/digest/").context["groups"]["Отгружено без УПД"]
     client.post("/queues/", {"thread": mail.thread_id, "flag": "done"})
     ingest(b"From: sales@energotk.ru\nIn-Reply-To: <a@test>\n\nSent")
-    assert client.get("/").context["counts"]["carrier"] == 0
+    assert legacy_counts(client)["carrier"] == 0
