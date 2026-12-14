@@ -2,5 +2,5 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Исходящие · Barabachka</title>
 {% include "page.html" %}
-<main {% if item %}class="editor"{% endif %}>{% if item %}<small>Тестовый режим · Письма сохраняются в файл</small>{% endif %}
+<main {% if item %}class="editor"{% endif %}>{% if item %}<small>Выбор SMTP в поле «От кого» включает реальную отправку. По умолчанию используется тестовый файл.</small>{% endif %}
 {% block content %}{% endblock %}</main></html>

@@ -1,0 +1,22 @@
+{% if section == "drafts" %}
+{% for item in items %}<div class="row"><a style="padding-left:16px" href="/drafts/{{ item.pk }}/"><strong>{{ item.subject|default:"Без темы" }}</strong><small>{{ item.recipient }}</small></a></div>
+{% empty %}<p>Нет черновиков</p>{% endfor %}
+{% if pending %}<h3>Состояние отправки</h3>{% for item in pending %}<p><a href="/drafts/{{ item.pk }}/">{{ item.subject }} · {{ item.get_status_display }}</a></p>{% endfor %}{% endif %}
+{% else %}
+{% for row in rows %}
+{% ifchanged row.group %}<h3>{{ row.group }}</h3>{% endifchanged %}
+<div class="row {% if row.unread %}unread{% endif %} {% if row.pk == letter or not letter and current.pk == row.thread_id %}chosen{% endif %}">
+<form method="post" action="/mail/{{ row.pk }}/flag/?{{ query }}">{% csrf_token %}
+<button name="action" value="star" title="Важное" aria-pressed="{{ row.star|yesno:'true,false,false' }}">{% if row.star %}★{% else %}☆{% endif %}</button></form>
+<a data-letter="{{ row.pk }}" href="/mail/{{ row.pk }}/?{{ query }}">
+<time>{{ row.sent_at|date:"d.m.y H:i" }}</time>
+<span>{% if row.is_outgoing %}Кому · {{ row.recipients }}{% else %}{{ row.sender|default:"Без отправителя" }}{% endif %}</span>
+<strong>{% if row.attached %}⌕ {% endif %}{{ row.subject|default:"Без темы" }}</strong>
+<small>{{ row.preview }}</small></a>
+</div>
+{% empty %}<p class="muted">Здесь пока нет писем</p>{% endfor %}
+{% endif %}
+{% if page.has_other_pages %}<p>
+{% if page.has_previous %}<a href="/?{{ base }}&amp;page={{ page.previous_page_number }}">← Назад</a>{% endif %}
+ · {{ page.number }} / {{ page.paginator.num_pages }} ·
+{% if page.has_next %}<a href="/?{{ base }}&amp;page={{ page.next_page_number }}">Далее →</a>{% endif %}</p>{% endif %}

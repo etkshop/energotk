@@ -3,14 +3,29 @@
 <h1>Письмо №{{ item.pk }}</h1>
 <form id="editor" method="post">{% csrf_token %}
 <fieldset {% if item.status != 'draft' %}disabled{% endif %}>{% include "fields.html" %}
-{% if templates %}<select id="snippets" aria-label="Шаблон">
-{% for title,text in templates.items %}<option value="{{ text }}">{{ title }}</option>{% endfor %}</select>
-<button type="button" onclick="const field=document.querySelector('#id_body');field.setRangeText(document.querySelector('#snippets').value,field.selectionStart,field.selectionEnd,'end');field.dispatchEvent(new Event('input',{bubbles:true}))">Вставить шаблон</button>{% endif %}</fieldset>
+<link rel="stylesheet" href="/assets/quill.snow.css">
+<style>
+#editor .field:has(#id_body){display:none}
+#editor .ql-editor{min-height:180px;font:14px/1.6 system-ui}
+#editor blockquote{border-left:3px solid #d1d5db;color:#6b7280;padding-left:12px}
+#uploads{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#uploads label{background:var(--tint);padding:5px;border-radius:6px}
+#editor.drag{outline:2px dashed var(--accent)}
+#editor fieldset{margin-bottom:16px}
+</style>
+<div id="rich"></div>
+<div id="uploads"></div>
+<label class="btn">＋ Прикрепить файлы<input hidden id="files" type="file" multiple></label><small>или перетащите сюда · до 10 МБ</small>
+<select id="snippets" aria-label="Вставить шаблон"><option value="">Вставить шаблон</option>
+{% for entry in templates %}<option value="{{ entry.pk }}">{{ entry.title }}</option>{% endfor %}</select>
+{% for entry in templates %}<textarea hidden id="snippet{{ entry.pk }}">{{ entry.text }}</textarea>{% endfor %}
+</fieldset>
+<script src="/assets/quill.js"></script>
 <div id="actions" {% if item.status != 'draft' %}hidden{% endif %}>
 <button class="primary" value="send">Отправить</button><button class="primary" value="save">Сохранить черновик</button>
 <a href="/drafts/">Отмена</a></div>
 <button id="undo" value="cancel" hidden>Отменить</button>
-<output aria-live="polite">{{ item.get_status_display }}</output>
+<output aria-live="polite">{% if item.status == "sent" and item.sender %}Отправлено через SMTP{% else %}{{ item.get_status_display }}{% endif %}</output>
 </form>
 <script>
 const form=document.querySelector('#editor'), fields=form.querySelector('fieldset'),
@@ -18,13 +33,51 @@ const form=document.querySelector('#editor'), fields=form.querySelector('fieldse
   notice=form.querySelector('output');
 let revision={{ item.revision }}, dirty=false, busy=false, polling=false, pending=false;
 form.oninput=()=>{dirty=true; notice.textContent='Изменения не сохранены'};
+const editor=new Quill('#rich',{theme:'snow',formats:['bold','italic','underline','strike','blockquote','list'],modules:{toolbar:[['bold','italic','underline','strike'],['blockquote',{'list':'ordered'},{'list':'bullet'}],['clean']]}});
+const body=form.querySelector('#id_body'),input=form.querySelector('#files'),uploads=document.querySelector('#uploads');
+editor.clipboard.dangerouslyPasteHTML(body.value);
+editor.enable(!fields.disabled);
+editor.on('text-change',()=>form.oninput());
+document.querySelector('#snippets').onchange=function(){
+ if(!this.value)return;
+ const pos=editor.getSelection(true).index, text=document.querySelector('#snippet'+this.value).value;
+ editor.insertText(pos,text);editor.setSelection(pos+text.length);
+ this.value='';
+};
+let additions=[],stored=[{% for file in item.upload_set.all %}{id:{{ file.pk }},name:'{{ file.name|escapejs }}'},{% endfor %}];
+const removed=new Set();
+function listFiles(){
+ uploads.replaceChildren();
+ for(const file of [...stored,...additions]){
+  if(removed.has(file.id))continue;
+  const btn=document.createElement('button');btn.type='button';btn.textContent=file.name+' ×';
+  btn.onclick=()=>{if(file.id)removed.add(file.id);else additions=additions.filter(x=>x!==file);form.oninput();listFiles()};
+  uploads.append(btn);
+ }
+}
+listFiles();
+function add(files){
+ if(fields.disabled||busy)return;
+ const next=[...additions,...files];
+ if(next.reduce((n,f)=>n+f.size,0)>10*1024*1024){notice.textContent='Общий размер вложений до 10 МБ';return}
+ additions=next;listFiles();form.oninput();
+}
+input.onchange=()=>{add(input.files);input.value=''};
+form.addEventListener('dragover',e=>{e.preventDefault();form.classList.add('drag')});
+form.ondragleave=()=>form.classList.remove('drag');
+form.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();form.classList.remove('drag');add(e.dataTransfer.files)},true);
 async function sync(action){
+  if(action==='send'&&form.elements.sender.value&&!confirm('Отправить через SMTP с '+form.elements.sender.value+' на '+form.elements.recipient.value+'?'))return;
   if(busy){if(action==='cancel') pending=true; return}
   busy=true;
+  body.value=editor.getSemanticHTML();
   const data=new FormData(form);
+  additions.forEach(f=>data.append('files',f));
+  removed.forEach(id=>data.append('remove',id));
+  uploads.inert=true;
   data.set('revision',revision);
   data.set('action',action);
-  if(action==='send') fields.disabled=true;
+  if(action==='send'){fields.disabled=true;editor.disable()}
   if(action==='save'||action==='send') dirty=false;
   for(const button of actions.querySelectorAll('button')) button.disabled=true;
   try{
@@ -37,6 +90,7 @@ async function sync(action){
       return;
     }
     if(!action&&result.status==="draft"){polling=false;location.reload();return}
+    if(action){stored=result.uploads;removed.clear();additions=[];listFiles()}
     revision=result.revision;
     polling=['queued','sending'].includes(result.status);
     actions.hidden=fields.disabled=result.status!=='draft';
@@ -48,7 +102,7 @@ async function sync(action){
     if(action==='save') dirty=true;
     if(action==='send'||action==='cancel') polling=true;
   }finally{
-    busy=false;
+    busy=false;uploads.inert=false;editor.enable(!fields.disabled);
     for(const button of actions.querySelectorAll('button')) button.disabled=false;
     if(pending){pending=false;sync('cancel')}
     else if(polling) setTimeout(()=>{if(polling) sync()},300);
@@ -56,6 +110,6 @@ async function sync(action){
 }
 form.onsubmit=e=>{e.preventDefault();sync(e.submitter.value)};
 const auto=setInterval(()=>{if(dirty&&!fields.disabled) sync('save')},5000);
-if(fields.disabled) sync();
+if(fields.disabled&&'{{ item.status }}'!=='sent') sync();
 </script>
 {% endblock %}

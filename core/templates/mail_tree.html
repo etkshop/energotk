@@ -1,0 +1,5 @@
+{% for label,node in nodes.items %}
+{% if node.children %}<details><summary>{{ label }}</summary>{% endif %}
+{% if node.name %}<a href="/?q=all&amp;folder={{ node.name|urlencode }}" {% if node.name == folder %}aria-current="page"{% endif %}>{{ label }} <b>{{ node.count }}</b></a>{% endif %}
+{% if node.children %}{% include "mail_tree.html" with nodes=node.children %}</details>{% endif %}
+{% endfor %}

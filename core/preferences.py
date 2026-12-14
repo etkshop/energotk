@@ -137,7 +137,7 @@ def options(request):
         state.save()
         config.data = values
         config.save()
-        return redirect("/settings/?saved=1")
+        return redirect("/legacy/settings/?saved=1")
     return render(
         request,
         "options.html",

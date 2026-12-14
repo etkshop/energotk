@@ -26,8 +26,13 @@ class Thread(m.Model):
 
 
 class Message(m.Model):
-    folder=m.CharField(max_length=1024,blank=True)
-    is_outgoing=m.BooleanField(default=False)
+    mime_loaded = m.BooleanField(default=False)
+    recipients = m.TextField(blank=True)
+    cc = m.TextField(blank=True)
+    reply_to = m.TextField(blank=True)
+    rich = m.TextField(blank=True)
+    folder = m.CharField(max_length=1024, blank=True)
+    is_outgoing = m.BooleanField(default=False)
     conflict = m.BooleanField(default=False)
     thread = m.ForeignKey(Thread, m.PROTECT)
     message_id = m.TextField(blank=True)
@@ -135,7 +140,7 @@ class ThreadKey(m.Model):
 
 
 class Delivery(m.Model):
-    unread=m.BooleanField(default=False)
+    unread = m.BooleanField(default=False)
     message = m.ForeignKey(Message, m.CASCADE)
     mailbox = m.TextField()
     folder = m.TextField()
@@ -202,18 +207,18 @@ class Presence(m.Model):
 
 
 def initial_date():
-    return timezone.localdate()-timedelta(days=14)
+    return timezone.localdate() - timedelta(days=14)
 
 
 def initial_folders():
-    return ["INBOX","Sent"]
+    return ["INBOX", "Sent"]
 
 
 class MailboxSettings(m.Model):
-    sync_from_date=m.DateField(default=initial_date,null=True,blank=True)
-    available_folders=m.JSONField(default=list)
-    sync_folders=m.JSONField(default=initial_folders)
-    sent_folder=m.TextField(default="Sent")
+    sync_from_date = m.DateField(default=initial_date, null=True, blank=True)
+    available_folders = m.JSONField(default=list)
+    sync_folders = m.JSONField(default=initial_folders)
+    sent_folder = m.TextField(default="Sent")
     mailbox = m.EmailField()
     protocol = m.CharField(max_length=4, choices={"imap": "IMAP", "smtp": "SMTP"})
     host = m.CharField(max_length=253)
@@ -226,4 +231,28 @@ class MailboxSettings(m.Model):
     status = m.TextField(blank=True)
 
     class Meta:
-        unique_together = ("mailbox","protocol")
+        unique_together = ("mailbox", "protocol")
+
+
+class MailFlag(m.Model):
+    user = m.ForeignKey(User, m.CASCADE)
+    message = m.ForeignKey(Message, m.CASCADE)
+    unread = m.BooleanField(null=True)
+    star = m.BooleanField(default=False)
+    location = m.CharField(max_length=10, blank=True)
+
+    class Meta:
+        unique_together = ("user", "message")
+
+
+class Part(m.Model):
+    message = m.ForeignKey(Message, m.CASCADE)
+    name = m.TextField()
+    mime = m.TextField()
+    data = m.BinaryField()
+
+
+class Snippet(m.Model):
+    user = m.ForeignKey(User, m.CASCADE)
+    title = m.CharField(max_length=120)
+    text = m.TextField()

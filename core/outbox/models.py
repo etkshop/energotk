@@ -2,8 +2,9 @@ from django.db import models
 
 
 class Draft(models.Model):
+    sender = models.EmailField(blank=True)
     reply = models.ForeignKey("core.Message", null=True, on_delete=models.PROTECT)
-    recipient = models.CharField(max_length=254, blank=True)
+    recipient = models.CharField(max_length=2000, blank=True)
     subject = models.CharField(max_length=255, blank=True)
     body = models.TextField(blank=True)
     revision = models.PositiveIntegerField(default=0)
@@ -28,3 +29,9 @@ class Draft(models.Model):
                 name="one_active_reply",
             )
         ]
+
+
+class Upload(models.Model):
+    draft = models.ForeignKey(Draft, models.CASCADE)
+    name = models.TextField()
+    data = models.BinaryField()

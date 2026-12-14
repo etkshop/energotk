@@ -29,6 +29,7 @@ class Command(BaseCommand):
             db.Invoice,
             db.Reminder,
             db.Delivery,
+            db.Part, db.MailFlag,
             db.Message,
             db.ThreadKey,
             db.MergeRequest,

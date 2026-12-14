@@ -8,7 +8,8 @@ from html.parser import HTMLParser
 
 from django.db import connection, transaction
 
-from .models import Delivery, MergeRequest, Message, Thread, ThreadKey, ThreadMark
+from .models import Delivery, MergeRequest, Message, Part, Thread, ThreadKey, ThreadMark
+from .rich import clean
 
 
 class Text(HTMLParser):
@@ -47,6 +48,7 @@ def fingerprint(mail, mid):
     return digest.hexdigest()
 
 
+@transaction.atomic
 def ingest(raw, delivery=None, *, outgoing=False):
     mail = BytesParser(policy=policy.default).parsebytes(raw)
     mid = next(iter(identifiers(mail.get("Message-ID", ""))), "")
@@ -64,6 +66,11 @@ def ingest(raw, delivery=None, *, outgoing=False):
     if date and not date.tzinfo:
         date = date.replace(tzinfo=UTC)
     fields = dict(
+        mime_loaded=True,
+        recipients=", ".join(str(x) for x in mail.get_all("To", [])),
+        cc=", ".join(str(x) for x in mail.get_all("Cc", [])),
+        reply_to=parseaddr(str(mail.get("Reply-To", "")))[1],
+        rich=clean(html.get_content()) if (html := mail.get_body(("html",))) else "",
         folder=delivery[1] if delivery else "",
         is_outgoing=outgoing,
         subject=str(mail.get("Subject", "")),
@@ -71,7 +78,26 @@ def ingest(raw, delivery=None, *, outgoing=False):
         body=body,
         sender=parseaddr(str(mail.get("From", "")))[1],
     )
-    return persist(mid, keys, fingerprint(mail, mid), delivery, fields)
+    msg = persist(mid, keys, fingerprint(mail, mid), delivery, fields)
+    if not msg.mime_loaded:
+        for field in ("recipients", "cc", "reply_to", "rich", "mime_loaded"):
+            setattr(msg, field, fields[field])
+        msg.save()
+    if mail.is_multipart() and not msg.part_set.exists():
+        for attachment in mail.walk():
+            if attachment.is_multipart() or not (
+                attachment.get_filename()
+                or attachment.get_content_disposition() == "attachment"
+                or attachment.get_content_maintype() == "image"
+            ):
+                continue
+            Part.objects.create(
+                message=msg,
+                name=attachment.get_filename() or "attachment",
+                mime=attachment.get_content_type(),
+                data=attachment.get_payload(decode=True) or b"",
+            )
+    return msg
 
 
 @transaction.atomic

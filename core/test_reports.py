@@ -59,7 +59,7 @@ def test_presence(client, manager):
 
 
 def test_settings(client, manager):
-    page = client.get("/settings/")
+    page = client.get("/legacy/settings/")
     values = dict(
         page.context["form"].initial,
         days=5,
@@ -68,15 +68,15 @@ def test_settings(client, manager):
         csv=SimpleUploadedFile("a.csv", b"A\nB"),
         **{f"user{manager.pk}": "Москва"},
     )
-    assert client.post("/settings/", values).status_code == 302
-    assert client.get("/").context["days"] == 5
+    assert client.post("/legacy/settings/", values).status_code == 302
+    assert m.UIState.objects.get(user=manager).state["days"] == 5
     book = Workbook()
     book.active.append(["C"])
     stream = BytesIO()
     book.save(stream)
     values["csv"] = SimpleUploadedFile("a.xlsx", stream.getvalue())
     values["skus"] = "A\nB"
-    client.post("/settings/", values)
+    client.post("/legacy/settings/", values)
     config = m.Preferences.objects.get().data
     assert config["skus"] == "A\nB\nC" and config["template"] == "{счёт}"
     assert config[f"user{manager.pk}"] == "Москва"
@@ -110,7 +110,7 @@ def test_templates_and_quiet_hours(manager, client, settings):
 
     settings.MOCK_API = False
     with patch("core.assistant.api", side_effect=AssertionError):
-        assert client.post("/settings/", {"check": "1"}).context["check"]
+        assert client.post("/legacy/settings/", {"check": "1"}).context["check"]
     m.Preferences.objects.update_or_create(
         pk=1, defaults={"data": {"template": "{клиент} {счёт} {сумма}"}}
     )

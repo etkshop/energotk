@@ -1,0 +1,16 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<h1>Почтовые настройки</h1>
+<form method="post">{% csrf_token %}<label>Моя подпись<textarea name="signature" rows="3">{{ signature }}</textarea></label>
+<button class="primary">Сохранить подпись</button></form>
+<h2>Шаблоны писем</h2>
+{% for entry in snippets %}
+<details><summary>{{ entry.title }}</summary>
+<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ entry.pk }}">
+<input name="title" value="{{ entry.title }}" required maxlength="120"><textarea name="text" required>{{ entry.text }}</textarea>
+<button>Сохранить</button><button name="delete" value="1" class="risk" formnovalidate>Удалить</button></form></details>
+{% endfor %}
+<form method="post">{% csrf_token %}<input name="title" placeholder="Название шаблона" maxlength="120" required>
+<textarea name="text" placeholder="Текст шаблона" required></textarea><button class="primary">Добавить шаблон</button></form>
+{% include "servers.html" %}
+{% endblock %}

@@ -6,13 +6,23 @@ from statements.views import review
 from . import assistant, mailboxes, preferences, queues, reports
 from .cards import invoices, pdf
 from .demo import demo
+from .mail_ui import flag, inbox, options, part, quill
 from .outbox.views import drafts, editor
-from .views import confirm, htmx, inbox
+from .views import confirm, htmx
 
 urlpatterns = [
+    path("mail/settings/", options),
+    path("mail/<int:letter>/", inbox),
+    path("mail/<int:pk>/flag/", flag),
+    path("part/<int:pk>/", part),
+    *[
+        path("assets/" + asset, quill, {"asset": asset})
+        for asset in ("quill.js", "quill.snow.css")
+    ],
     path("assets/htmx.min.js", htmx),
     path("settings/mail/<int:index>/<str:protocol>/", mailboxes.configure),
-    path("settings/", preferences.options),
+    path("settings/", options),
+    path("legacy/settings/", preferences.options),
     path("presence/<int:pk>/", reports.heartbeat),
     *[
         path(f"reports/{kind}/", reports.report, {"kind": kind})
