@@ -230,11 +230,14 @@ def folders(client, obj):
     return obj.sync_folders
 
 
-def refresh(client, obj, folder, cursor=None, stop=None):
-    if cursor is None:
+def refresh(client, obj, folder, cursor=None, stop=None, *, reselect=False):
+    if cursor is None or reselect:
         checked(client.select(quoted(folder), readonly=True))
         validity = int(client.response("UIDVALIDITY")[1][0])
         client.response("EXISTS")
+        if cursor and cursor[0] != validity:
+            cursor = None
+    if cursor is None:
         known = set(
             Delivery.objects.filter(
                 message__mime_loaded=True,
