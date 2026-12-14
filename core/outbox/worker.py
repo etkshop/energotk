@@ -8,8 +8,6 @@ from django.utils import timezone
 from django.utils.html import strip_tags
 
 from core.mail import ingest
-from core.mailboxes import connection
-from core.models import MailboxSettings
 
 from .models import Draft
 
@@ -47,16 +45,12 @@ def deliver_one():
         message.attach_alternative(item.body, "text/html")
         for upload in item.upload_set.all():
             message.attach(upload.name, bytes(upload.data))
-        if item.sender:
-            account = MailboxSettings.objects.get(protocol="smtp", mailbox=item.sender)
-            raw = message.message().as_bytes(linesep="\r\n")
-            with connection(account) as smtp:
-                refused = smtp.sendmail(item.sender, message.to, raw)
-                if not refused:
-                    result = "sent"
-                    ingest(raw, outgoing=True)
-        elif message.send() == 1:
+        if message.send() == 1:
             result = "sent"
+            if item.sender or item.reply_id or item.upload_set.exists():
+                copy = ingest(message.message().as_bytes(), outgoing=True)
+                copy.folder = "Тестовая отправка"
+                copy.save(update_fields=["folder"])
     except Exception:
         # Even a disconnect after acceptance must not trigger a retry.
         pass

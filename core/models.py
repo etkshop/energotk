@@ -6,6 +6,7 @@ from django.utils import timezone
 
 
 class Client(m.Model):
+    domain = m.CharField(max_length=253, null=True, unique=True)
     kpp = m.TextField(blank=True)
     ogrn = m.TextField(blank=True)
     address = m.TextField(blank=True)
@@ -26,6 +27,7 @@ class Thread(m.Model):
 
 
 class Message(m.Model):
+    imported_at = m.DateTimeField(default=timezone.now, editable=False)
     mime_loaded = m.BooleanField(default=False)
     recipients = m.TextField(blank=True)
     cc = m.TextField(blank=True)
@@ -256,3 +258,11 @@ class Snippet(m.Model):
     user = m.ForeignKey(User, m.CASCADE)
     title = m.CharField(max_length=120)
     text = m.TextField()
+
+
+class Contact(m.Model):
+    client = m.ForeignKey(Client, m.CASCADE, related_name="contacts")
+    email = m.EmailField(unique=True)
+    name = m.CharField(max_length=200, blank=True)
+    phone = m.CharField(max_length=80, blank=True)
+    position = m.CharField(max_length=200, blank=True)

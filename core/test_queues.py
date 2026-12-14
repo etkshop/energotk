@@ -30,6 +30,8 @@ def test_transition(client, mail):
     def counts():
         return legacy_counts(client)
 
+    mail.sent_at = timezone.now() - timedelta(days=5)
+    mail.save()
     assert counts()["new"] == 1
     bill = Invoice.objects.create(
         thread=mail.thread,

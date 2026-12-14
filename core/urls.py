@@ -3,7 +3,7 @@ from django.urls import path
 
 from statements.views import review
 
-from . import assistant, mailboxes, preferences, queues, reports
+from . import assistant, business, mailboxes, preferences, queues, reports
 from .cards import invoices, pdf
 from .demo import demo
 from .mail_ui import flag, inbox, options, part, quill
@@ -11,6 +11,9 @@ from .outbox.views import drafts, editor
 from .views import confirm, htmx
 
 urlpatterns = [
+    path("unpaid/", business.late),
+    path("remind/<int:pk>/", business.remind),
+    path("clients/<int:pk>/contacts/", business.contacts),
     path("mail/settings/", options),
     path("mail/<int:letter>/", inbox),
     path("mail/<int:pk>/flag/", flag),

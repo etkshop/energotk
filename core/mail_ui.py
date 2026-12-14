@@ -21,6 +21,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from .business import panel, threshold, unpaid
 from .models import (
     Delivery,
     MailFlag,
@@ -80,11 +81,13 @@ def options(request):
                 return HttpResponseBadRequest()
         return redirect("/mail/settings/")
     from .mailboxes import mail_forms
+    from .preferences import options as business_options
 
     return render(
         request,
         "mail_settings.html",
         dict(
+            business_form=business_options(request, embedded=True),
             snippets=snippets,
             signature=state.state.get("signature", ""),
             servers=mail_forms(),
@@ -269,6 +272,9 @@ def inbox(request, pk=None, letter=None, drafts=False):
         request,
         "mail_refresh.html" if partial else "mail_home.html",
         dict(
+            **(panel(current) if not partial else {}),
+            overdue=unpaid(user).count(),
+            days=threshold(user),
             rows=rows,
             base=base,
             page=page,

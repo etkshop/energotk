@@ -41,3 +41,13 @@ blockquote{border-left:3px solid #d1d5db;margin:12px 0;padding-left:14px;color:v
 .file iframe{width:100%;height:55vh;border:0}
 @media(max-width:980px){body{grid-template-columns:160px 1fr}header{grid-template-columns:160px 1fr auto}body.opened section,body:not(.opened) main{display:none}}
 @media(max-width:600px){body{display:flex;flex-direction:column}header,nav{display:flex;padding:8px;flex:none}.brand{display:none}nav{flex-direction:row;overflow:auto;white-space:nowrap}nav footer{display:flex;margin:0;padding:0}nav details{margin:0;padding:0}section,main{flex:1}}
+.business{display:flex;align-items:flex-start;gap:20px;container-type:inline-size}
+.conversation{flex:1;min-width:0;width:100%}
+#contact-panel{width:260px;max-width:100%;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--list);overflow-wrap:anywhere}
+#contact-panel h2{margin-top:0}
+#contact-panel h3{border-top:1px solid var(--line);padding-top:12px}
+#contact-panel button{padding-left:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.chips a{background:var(--tint);padding:5px 10px;border-radius:20px;font-weight:600}
+.chips .ok{background:#ecfdf5}.chips .waiting{background:#fffbeb}
+@media(max-width:1150px){.business{flex-direction:column}#contact-panel{width:100%}}

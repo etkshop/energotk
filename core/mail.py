@@ -97,6 +97,9 @@ def ingest(raw, delivery=None, *, outgoing=False):
                 mime=attachment.get_content_type(),
                 data=attachment.get_payload(decode=True) or b"",
             )
+    from .business import remember
+
+    remember(msg, parseaddr(str(mail.get("From", "")))[0])
     return msg
 
 

@@ -32,12 +32,16 @@ def sources(folder, targets):
 
 
 @transaction.atomic
-def store(path, digest, matches, *, require_number=False):
+def store(path, digest, matches, *, require_number=False, attachment=None):
 
     doc = Document.objects.filter(digest=digest).first()
     if not doc:
-        data = path.read_bytes()
+        data = attachment if attachment is not None else path.read_bytes()
         fields, items, ocr = parse(data)
+        if attachment is not None and not all(
+            fields.get(key) for key in ("number", "issued", "total", "buyer_inn")
+        ):
+            return
         if require_number and not fields["number"]:
             raise ValueError("Не распознан номер счёта")
         invoice = Invoice.objects.create(**fields)
@@ -67,11 +71,14 @@ def store(path, digest, matches, *, require_number=False):
     if not sources:
         return
     source = sources[0] if len(sources) == 1 else None
-    if doc.source != source:
+    if doc.source != source or (
+        source and not doc.invoice.client_id and source.thread.client_id
+    ):
         doc.source = source
         doc.save(update_fields=["source"])
-        doc.invoice.thread = source.thread if source else None
-        doc.invoice.save(update_fields=["thread"])
+        from core.business import bind
+
+        bind(doc.invoice, source.thread if source else None)
 
 
 class Command(BaseCommand):

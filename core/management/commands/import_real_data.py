@@ -1,6 +1,7 @@
 from collections import defaultdict
 from email import policy
 from email.parser import BytesParser
+from email.utils import parseaddr
 from hashlib import sha256
 from pathlib import Path
 
@@ -19,7 +20,9 @@ def read_mail(path, attachments):
     mail = BytesParser(policy=policy.default).parsebytes(raw)
     if not any(mail.get(field) for field in ("From", "To", "Message-ID")):
         raise ValueError
-    msg = ingest(raw)
+    msg = ingest(
+        raw, outgoing=parseaddr(str(mail.get("From", "")))[1].lower() in OUTGOING
+    )
     if msg.sender.lower() in OUTGOING:
         hashes = {
             sha256(part.get_payload(decode=True) or b"").hexdigest()

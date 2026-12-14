@@ -1,0 +1,4 @@
+{% if bill.received %}<div class="{% if bill.covered %}ok{% else %}waiting{% endif %}">
+<strong>{% if bill.covered %}Оплачен{% else %}Частично оплачен{% endif %}</strong>
+<div>Оплачено {{ bill.received }} из {{ bill.total }} ₽</div>
+{% if not bill.covered %}Остаток {{ bill.balance }} ₽{% endif %}</div>{% endif %}

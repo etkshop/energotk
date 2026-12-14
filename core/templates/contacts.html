@@ -1,0 +1,7 @@
+{% extends "outgoing.html" %}
+{% block content %}
+<h1>Контакты · {{ customer.name }}</h1>
+<form method="post">{% csrf_token %}{{ contacts.management_form }}{{ contacts.non_form_errors }}
+{% for form in contacts %}<fieldset class="card">{% include "fields.html" %}</fieldset>{% endfor %}
+<button class="primary">Сохранить</button></form>
+{% endblock %}

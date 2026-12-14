@@ -12,5 +12,22 @@
 {% endfor %}
 <form method="post">{% csrf_token %}<input name="title" placeholder="Название шаблона" maxlength="120" required>
 <textarea name="text" placeholder="Текст шаблона" required></textarea><button class="primary">Добавить шаблон</button></form>
+<h2>Импорт выписки</h2>
+<form action="/statements/" method="post" enctype="multipart/form-data">{% csrf_token %}
+<input type="file" name="statement" accept=".xlsx,.mxl" required>
+<button class="primary" name="upload">Импортировать</button> <a href="/statements/">Сопоставление оплат</a></form>
+<h2>Работа со счетами</h2>
+<a href="/invoices/">Счета</a> · <a href="/unpaid/">Без оплаты</a> · <a href="/digest/">Утренний дайджест</a> · <a href="/clients/">Контрагенты</a>
+<form action="/legacy/settings/" method="post" enctype="multipart/form-data">{% csrf_token %}
+<input type="hidden" name="business" value="1">
+{% for field in business_form %}{% if field.name == 'template' or field.name == 'followup' or field.name == 'digest' or field.name == 'start' or field.name == 'end' %}{{ field.as_hidden }}{% else %}
+<p>{{ field.label_tag }} {{ field }} {{ field.errors }}</p>{% endif %}{% endfor %}
+<button class="primary">Сохранить настройки</button></form>
+<h2>Ключи API</h2>
+<p>Тестовые заглушки. Настоящие ключи не требуются.</p>
+<label>DaData<input disabled placeholder="Тестовый режим"></label>
+<label>AI<input disabled placeholder="Тестовый режим"></label>
+<button type="button" onclick="this.nextElementSibling.hidden=false">Проверить подключение</button>
+<output hidden>Заглушки доступны. Внешние подключения отключены.</output>
 {% include "servers.html" %}
 {% endblock %}

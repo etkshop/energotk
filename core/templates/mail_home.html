@@ -12,20 +12,28 @@
 <a href="/?q={{ key }}" {% if key == section and not folder %}aria-current="page"{% endif %}>{{ label }}</a>
 {% endfor %}
 <div id="folderMenu">{% include "folder_menu.html" %}</div>
+<div id="late-link">{% include "late_link.html" %}</div>
 <footer><a href="/mail/settings/">Настройки</a>
 <form method="post" action="/logout/">{% csrf_token %}<button title="Выйти">Менеджер · {{ user.username }} · Выйти</button></form></footer>
 </nav>
 <section><h2>{{ title }}</h2><div id="rows">{% include "mail_rows.html" %}</div></section>
 <main>
+<div class="business"><div class="conversation">
 {% if current %}
 <a href="/?{{ query }}">← К списку</a>
 {% if letter %}<a class="thread" href="/thread/{{ current.pk }}/?{{ query }}">Показать как тред</a>{% endif %}
 {% include "presence.html" %}
+{% if linked or transport %}<div class="chips">
+{% for bill in linked %}<a data-invoice="{{ bill.pk }}" href="/invoices/{{ bill.pk }}/">Счёт №{{ bill.number }}</a>
+{% if bill.received %}<a class="{% if bill.covered %}ok{% else %}waiting{% endif %}" href="/invoices/{{ bill.pk }}/">{% if bill.covered %}Оплачен{% else %}Частично{% endif %}</a>{% endif %}{% endfor %}
+{% for name,id in transport.items %}<a href="/mail/{{ id }}/">ТК: {{ name }}</a>{% endfor %}
+</div>{% endif %}
 {% for msg in messages %}
 <article><div class="letter {% if msg.is_outgoing %}out{% endif %}">
 <time>{{ msg.sent_at|date:"d.m.Y H:i" }}</time>
 <h2>{{ msg.subject|default:"Без темы" }}</h2>
 <b>{{ msg.sender }}</b>
+{% if msg.folder == "Тестовая отправка" %}<small>Тестовая копия · клиенту не отправлялась</small>{% endif %}
 {% if msg.recipients %}<p class="muted">Кому · {{ msg.recipients }}</p>{% endif %}
 {% if msg.cc %}<p class="muted">Копия · {{ msg.cc }}</p>{% endif %}
 {% if msg.conflict %}<p class="risk">Конфликт версий письма</p>{% endif %}
@@ -51,7 +59,7 @@
 </form></div></div></article>
 {% endfor %}
 {% else %}<div class="empty"><h2>{% if section == "drafts" %}Выберите черновик{% else %}Выберите письмо{% endif %}</h2><kbd>C</kbd> Написать　<kbd>Ctrl K</kbd> Поиск</div>{% endif %}
-</main>
+</div>{% if customer or linked %}{% include "contact_panel.html" %}{% endif %}</div></main>
 {% include "compose.html" %}
 <script>{% include "mail.js" %}</script>
 </body></html>

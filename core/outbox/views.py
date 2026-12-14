@@ -56,7 +56,7 @@ class Editor(forms.ModelForm):
             .values_list("mailbox", flat=True)
         )
         self.fields["sender"].choices = [("", "Тестовый файл · без отправки")] + [
-            (a, a + " · SMTP") for a in senders
+            (a, a + " · тест") for a in senders
         ]
         self.order_fields(["sender", "thread", "recipient", "subject", "body"])
 
@@ -158,7 +158,7 @@ def state(item):
     return JsonResponse(
         dict(
             status=item.status,
-            label="Отправлено через SMTP"
+            label="Сохранено в тестовый файл"
             if item.status == "sent" and item.sender
             else item.get_status_display(),
             uploads=list(item.upload_set.values("id", "name")),

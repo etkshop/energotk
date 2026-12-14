@@ -33,7 +33,11 @@ class Command(BaseCommand):
         errors = 0
         for index, file in enumerate(files, 1):
             try:
-                ingest(file.read_bytes(), delivery)
+                ingest(
+                    file.read_bytes(),
+                    delivery,
+                    outgoing=(folder or "").casefold() in ("sent", "отправленные"),
+                )
             except (ValueError, LookupError, OSError):
                 errors += 1
                 self.stderr.write(f"Файл №{index} требует уточнения")

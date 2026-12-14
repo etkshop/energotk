@@ -4,6 +4,7 @@
 <main class="invoices"><a href="/invoices/">Все счета</a>
 {% if invoice %}
 <h1>Счёт {{ invoice.number }}</h1>
+{% include "payment.html" with bill=invoice %}
 {% include "versions.html" %}
 {% for d in invoice.document_set.all %}Источник · {{ d.filename }} {% if d.ocr %}<strong>OCR · проверьте данные</strong>{% endif %}{% endfor %}
 {% if invoice.thread_id %}<a href="{% url 'thread' invoice.thread_id %}">Переписка</a>{% else %} · Нет однозначной связи с письмом{% endif %}

@@ -109,12 +109,11 @@ def test_send(client, letter, settings, tmp_path):
         == 200
     )
     Draft.objects.update(due=timezone.now())
-    with patch("core.outbox.worker.connection") as server:
-        smtp = server.return_value.__enter__.return_value
-        smtp.sendmail.return_value = {}
+    with patch("smtplib.SMTP.sendmail") as smtp:
         assert deliver_one()
-        assert smtp.sendmail.call_args.args[1] == ["x@test.ru", "y@test.ru"]
-        assert b"file.txt" in smtp.sendmail.call_args.args[2]
+        smtp.assert_not_called()
+        raw = next(tmp_path.iterdir()).read_bytes()
+        assert b"x@test.ru, y@test.ru" in raw and b"file.txt" in raw
     assert not client.get("/drafts/").context["items"]
     assert client.get("/?q=sent").context["rows"][0].subject == "Sent"
     assert bytes(Message.objects.get(is_outgoing=True).part_set.get().data) == b"data"

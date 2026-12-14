@@ -25,7 +25,7 @@
 <button class="primary" value="send">Отправить</button><button class="primary" value="save">Сохранить черновик</button>
 <a href="/drafts/">Отмена</a></div>
 <button id="undo" value="cancel" hidden>Отменить</button>
-<output aria-live="polite">{% if item.status == "sent" and item.sender %}Отправлено через SMTP{% else %}{{ item.get_status_display }}{% endif %}</output>
+<output aria-live="polite">{% if item.status == "sent" and item.sender %}Сохранено в тестовый файл{% else %}{{ item.get_status_display }}{% endif %}</output>
 </form>
 <script>
 const form=document.querySelector('#editor'), fields=form.querySelector('fieldset'),
@@ -67,7 +67,7 @@ form.addEventListener('dragover',e=>{e.preventDefault();form.classList.add('drag
 form.ondragleave=()=>form.classList.remove('drag');
 form.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();form.classList.remove('drag');add(e.dataTransfer.files)},true);
 async function sync(action){
-  if(action==='send'&&form.elements.sender.value&&!confirm('Отправить через SMTP с '+form.elements.sender.value+' на '+form.elements.recipient.value+'?'))return;
+
   if(busy){if(action==='cancel') pending=true; return}
   busy=true;
   body.value=editor.getSemanticHTML();

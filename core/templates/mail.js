@@ -15,6 +15,7 @@ async function refresh(){
    fragment.innerHTML=await result.text();
    const folders=fragment.content.querySelector('#newFolders'),menu=document.querySelector('#folderMenu');
    const expanded=Array.from(menu.querySelectorAll('details'),node=>node.open);
+   document.querySelector('#late-link').innerHTML=fragment.content.querySelector('#newLate').innerHTML;
    menu.innerHTML=folders.innerHTML;
    menu.querySelectorAll('details').forEach((node,i)=>node.open=expanded[i]??node.open);
    document.querySelector('#draftCount').textContent=folders.dataset.count;
@@ -33,5 +34,5 @@ document.addEventListener('keydown',e=>{
  const key={KeyR:'reply',KeyA:'all',KeyF:'forward',KeyE:'archive',Backspace:'trash',Digit3:e.shiftKey?'spam':null}[e.code];
  const article=e.target.closest('article')||active||document.querySelector('article:last-of-type');
  if(key&&article){e.preventDefault();article.querySelector('button[value="'+key+'"]').click()}
- if(e.code==='Escape'&&article)location.assign(document.querySelector('main>a').href);
+ if(e.code==='Escape'&&article)location.assign(document.querySelector('.conversation>a').href);
 });

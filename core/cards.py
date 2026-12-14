@@ -5,6 +5,7 @@ from django.db.models import Sum
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
+from .business import bind, totals
 from .models import Document, Invoice, InvoiceItem, Message
 
 
@@ -93,8 +94,7 @@ def invoices(request, pk=None):
         source = get_object_or_404(candidates, thread_id=data["choose"])
         doc.source, doc.chosen = source, True
         doc.save(update_fields=["source", "chosen"])
-        invoice.thread = source.thread
-        invoice.save(update_fields=["thread"])
+        bind(invoice, source.thread)
         return redirect("invoice", pk=pk)
     if data is not None and "version" in data:
         chosen = get_object_or_404(versions, pk=data["version"])
@@ -113,7 +113,7 @@ def invoices(request, pk=None):
         request,
         "invoices.html",
         dict(
-            invoice=invoice,
+            invoice=totals(invoice),
             form=form,
             items=items,
             candidates=candidates,
