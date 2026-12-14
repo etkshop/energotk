@@ -1,5 +1,8 @@
+import re
 import shlex
 from datetime import datetime, timedelta
+from html import unescape
+from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -22,7 +25,9 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .business import Resolution, panel, threshold, unpaid
+from .mailboxes import ADDRESSES
 from .models import (
+    Contact,
     Delivery,
     MailFlag,
     Message,
@@ -162,6 +167,23 @@ def group(msg, today):
     )
 
 
+def body_blocks(text):
+    blocks = []
+    for quote, lines in groupby(text.splitlines(), lambda line: line.startswith(">")):
+        if quote:
+            lines = [line.lstrip(">").lstrip() for line in lines]
+            lines = [
+                line
+                for line in lines
+                if not re.fullmatch(r"(?:-{3,}|.*\bпис?шет:)\s*", line, re.I)
+            ]
+        else:
+            lines = list(lines)
+        if lines:
+            blocks.append((quote, len(lines) > 8, "\n".join(lines)))
+    return blocks
+
+
 @login_required
 def inbox(request, pk=None, letter=None, drafts=False):
     user = request.user
@@ -187,7 +209,22 @@ def inbox(request, pk=None, letter=None, drafts=False):
             .prefetch_related(Prefetch("part_set", queryset=Part.objects.defer("data")))
             .order_by("sent_at", "pk")
         )
+        names = dict(
+            Contact.objects.filter(
+                email__in=[
+                    m.sender.lower() for m in messages if not m.sender_name and m.sender
+                ]
+            ).values_list("email", "name")
+        )
         for msg in messages:
+            msg.display_name = msg.sender_name or names.get(msg.sender.lower())
+            text = msg.body
+            if msg.rich and "&gt;" in msg.rich and not re.search(r"(?m)^>", text):
+                # HTML-only mail can use BR instead of literal line breaks.
+                lines = re.sub(r"<br>|</(?:p|li|pre)>", "\n", msg.rich)
+                text = unescape(re.sub(r"<[^>]+>", "", lines))
+            if not msg.rich or re.search(r"(?m)^>", text):
+                msg.blocks = body_blocks(text)
             mark, _ = MailFlag.objects.get_or_create(user=user, message=msg)
             if mark.unread is not False:
                 mark.unread = False
@@ -260,6 +297,7 @@ def inbox(request, pk=None, letter=None, drafts=False):
     rows = page.object_list
     today = timezone.localdate()
     for msg in rows:
+        msg.show_recipient = msg.is_outgoing or msg.sender.lower() in ADDRESSES
         msg.group = ("★ " if msg.star else "") + group(msg, today)
         msg.unread = (
             msg.personal

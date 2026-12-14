@@ -48,6 +48,16 @@ def fingerprint(mail, mid):
     return digest.hexdigest()
 
 
+def addresses(mail, name):
+    # RFC 2047 §6.2: ignore folding whitespace between adjacent encoded words.
+    values = []
+    for key, raw in mail.raw_items():
+        if key.lower() == name.lower():
+            joined = re.sub(r"(?<=\?=)[ \t\r\n]+(?==\?[^?\s]+\?[bBqQ]\?)", "", raw)
+            values.append(str(mail.policy.header_fetch_parse(key, joined)))
+    return ", ".join(values)
+
+
 @transaction.atomic
 def ingest(raw, delivery=None, *, outgoing=False):
     mail = BytesParser(policy=policy.default).parsebytes(raw)
@@ -67,10 +77,11 @@ def ingest(raw, delivery=None, *, outgoing=False):
     date = getattr(mail.get("Date"), "datetime", None)
     if date and not date.tzinfo:
         date = date.replace(tzinfo=UTC)
+    sender_name, sender = parseaddr(addresses(mail, "From"))
     fields = dict(
         mime_loaded=True,
-        recipients=", ".join(str(x) for x in mail.get_all("To", [])),
-        cc=", ".join(str(x) for x in mail.get_all("Cc", [])),
+        recipients=addresses(mail, "To"),
+        cc=addresses(mail, "Cc"),
         reply_to=parseaddr(str(mail.get("Reply-To", "")))[1],
         rich=clean(html.get_content()) if (html := mail.get_body(("html",))) else "",
         folder=delivery[1] if delivery else "",
@@ -78,9 +89,13 @@ def ingest(raw, delivery=None, *, outgoing=False):
         subject=str(mail.get("Subject", "")),
         sent_at=date,
         body=body,
-        sender=parseaddr(str(mail.get("From", "")))[1],
+        sender=sender,
+        sender_name=sender_name,
     )
     msg = persist(mid, keys, fingerprint(mail, mid), delivery, fields)
+    if sender_name and not msg.sender_name:
+        msg.sender_name = sender_name
+        msg.save(update_fields=["sender_name"])
     if not msg.mime_loaded:
         for field in ("recipients", "cc", "reply_to", "rich", "mime_loaded"):
             setattr(msg, field, fields[field])
@@ -101,7 +116,7 @@ def ingest(raw, delivery=None, *, outgoing=False):
             )
     from .business import remember
 
-    remember(msg, parseaddr(str(mail.get("From", "")))[0])
+    remember(msg, sender_name)
     return msg
 
 
