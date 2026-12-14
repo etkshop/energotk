@@ -43,6 +43,7 @@ class Message(m.Model):
     digest = m.CharField(max_length=64, unique=True)
     subject = m.TextField(blank=True)
     sender = m.EmailField(blank=True)
+    sender_name = m.TextField(blank=True)
     body = m.TextField(blank=True)
     sent_at = m.DateTimeField(null=True)
 

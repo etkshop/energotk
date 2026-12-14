@@ -175,3 +175,60 @@ def test_rehydrate(letter):
     Message.objects.filter(pk=msg.pk).update(mime_loaded=False, recipients="")
     restored = ingest(raw)
     assert restored.pk == msg.pk and restored.recipients == "other@example.test"
+
+
+def test_split_name(client, letter):
+    from base64 import b64encode
+
+    name = "Бурундукова Ксения Игоревна"
+    encoded = "\r\n ".join(
+        "=?UTF-8?B?" + b64encode(chunk.encode()).decode() + "?="
+        for chunk in ("Бурундуков", "а Ксения Иг", "оревна")
+    )
+    msg = ingest(
+        f"From: {encoded} <person@firma.test>\r\nTo: {encoded} <copy@test.ru>\r\n\r\nHi".encode()
+    )
+    page = client.get(f"/mail/{msg.pk}/").content.decode()
+    assert f"{name} &lt;person@firma.test&gt;" in page
+    assert name in msg.recipients
+    assert "Бурундуков а" not in page
+
+
+@pytest.mark.parametrize("size", [8, 9])
+def test_quote_toolbar(client, letter, size):
+    letter.body = "Long line\n" * 150 + "> -----\n> пишет:\n" + "> <example>\n" * size
+    letter.save()
+    html = (
+        client.get(f"/mail/{letter.pk}/")
+        .content.decode()
+        .split("<article>")[1]
+        .split("</article>")[0]
+    )
+    assert html.index('title="Ответить (R)"') < html.index("Long line")
+    assert 'class="letter-head"' in html and 'title="Ещё"' in html
+    assert ('<details class="quote">' in html) == (size > 8)
+    assert ("Показать цитату" in html) == (size > 8)
+    assert "<blockquote>" in html and "&lt;example&gt;" in html
+    assert "пишет:" not in html and "-----" not in html
+
+
+def test_row_addresses(client, letter):
+    letter.sender = "sales@energotk.ru"
+    letter.recipients = "buyer@example.test"
+    letter.save()
+    assert "→ buyer@example.test" in client.get("/?sidebar=1&q=all").content.decode()
+    letter.sender = ""
+    letter.save()
+    assert "Без отправителя" in client.get("/?sidebar=1&q=all").content.decode()
+
+
+def test_html_quote(client, letter):
+    msg = EmailMessage()
+    msg["From"] = "html@example.test"
+    msg.set_content(
+        "<p>Здравствуйте</p>" + "<br>".join(["&gt; строка"] * 9), subtype="html"
+    )
+    result = ingest(msg.as_bytes())
+    html = client.get(f"/mail/{result.pk}/").content.decode()
+    assert '<details class="quote">' in html
+    assert "Здравствуйте" in html

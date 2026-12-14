@@ -30,9 +30,27 @@
 </div>{% endif %}
 {% for msg in messages %}
 <article><div class="letter {% if msg.is_outgoing %}out{% endif %}">
+<div class="letter-head">
+<div class="subject"><h2>{{ msg.subject|default:"Без темы" }}</h2>
 <time>{{ msg.sent_at|date:"d.m.Y H:i" }}</time>
-<h2>{{ msg.subject|default:"Без темы" }}</h2>
-<b>{{ msg.sender }}</b>
+<div class="actions">
+<form action="/drafts/" method="post">{% csrf_token %}<input type="hidden" name="reply" value="{{ msg.pk }}">
+<button title="Ответить (R)" name="mode" value="reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7v-4h3q5 0 8 4 0-10-11-10z"/></svg></button>
+<button title="Ответить всем (A)" name="mode" value="all"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M14 6l-6 6 6 6v-4q5 0 8 4 0-9-8-9z"/></svg></button>
+<button title="Переслать (F)" name="mode" value="forward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4h-3q-5 0-8 4 0-10 11-10z"/></svg></button>
+</form>
+<form method="post" action="/mail/{{ msg.pk }}/flag/?{{ query }}">{% csrf_token %}
+<button name="action" value="archive" title="Архив (E)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9 M10 13h4"/></svg></button>
+<button name="action" value="trash" title="Удалить (Backspace)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7"/></svg></button>
+<button name="action" value="spam" title="Спам (#)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z M12 7v6 M12 16v.5"/></svg></button>
+<details class="more"><summary title="Ещё" aria-label="Ещё">•••</summary><div>
+<button name="action" value="unread" title="Отметить непрочитанным"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></button>
+<button name="action" value="star" title="Важное">{{ msg.mark.star|yesno:"★,☆" }}</button>
+{% if msg.mark.location %}<button name="action" value="restore" title="Вернуть">Вернуть</button>{% endif %}
+</div></details></form></div>
+</div>
+<div class="addresses muted">От: {% if msg.sender %}<b>{% if msg.display_name %}{{ msg.display_name }} &lt;{{ msg.sender }}&gt;{% else %}{{ msg.sender }}{% endif %}</b>{% else %}Без отправителя{% endif %}{% if msg.recipients %} · Кому: {{ msg.recipients }}{% endif %}{% if msg.cc %} · Cc: {{ msg.cc }}{% endif %}</div>
+</div>
 {% if msg.review_inns %}
 <div class="card" role="alert">
 <p class="risk">Возможно, письмо от другой организации</p>
@@ -47,29 +65,17 @@
 </div>
 {% elif msg.manual_client_id %}<a href="/clients/{{ msg.manual_client_id }}/">{{ msg.manual_client.name }}</a>{% endif %}
 {% if msg.folder == "Тестовая отправка" %}<small>Тестовая копия · клиенту не отправлялась</small>{% endif %}
-{% if msg.recipients %}<p class="muted">Кому · {{ msg.recipients }}</p>{% endif %}
-{% if msg.cc %}<p class="muted">Копия · {{ msg.cc }}</p>{% endif %}
 {% if msg.conflict %}<p class="risk">Конфликт версий письма</p>{% endif %}
-<div class="body">{% if msg.rich %}{{ msg.rich|safe }}{% else %}{{ msg.body|linebreaksbr }}{% endif %}</div>
+<div class="body">{% if msg.blocks %}{% for quote,long,text in msg.blocks %}
+{% if quote %}{% if long %}<details class="quote"><summary>Показать цитату</summary>{% endif %}<blockquote>{{ text|linebreaksbr }}</blockquote>{% if long %}</details>{% endif %}
+{% else %}<div>{{ text|linebreaksbr }}</div>{% endif %}
+{% endfor %}{% else %}{{ msg.rich|safe }}{% endif %}</div>
 {% for part in msg.part_set.all %}
 <div class="file"><a download href="/part/{{ part.pk }}/">↓ {{ part.name }}</a>
 {% if part.mime == 'application/pdf' %}<details><summary>Посмотреть PDF</summary><iframe title="{{ part.name }}" loading="lazy" src="/part/{{ part.pk }}/?preview=1"></iframe></details>
 {% elif part.mime == 'image/png' or part.mime == 'image/jpeg' or part.mime == 'image/gif' or part.mime == 'image/webp' %}<img loading="lazy" alt="{{ part.name }}" src="/part/{{ part.pk }}/?preview=1">{% endif %}</div>
 {% endfor %}
-<div class="actions">
-<form action="/drafts/" method="post">{% csrf_token %}<input type="hidden" name="reply" value="{{ msg.pk }}">
-<button title="Ответить (R)" name="mode" value="reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7v-4h3q5 0 8 4 0-10-11-10z"/></svg></button>
-<button title="Ответить всем (A)" name="mode" value="all"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6 M14 6l-6 6 6 6v-4q5 0 8 4 0-9-8-9z"/></svg></button>
-<button title="Переслать (F)" name="mode" value="forward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7v-4h-3q-5 0-8 4 0-10 11-10z"/></svg></button>
-</form>
-<form method="post" action="/mail/{{ msg.pk }}/flag/?{{ query }}">{% csrf_token %}
-<button name="action" value="archive" title="Архив (E)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9 M10 13h4"/></svg></button>
-<button name="action" value="trash" title="Удалить (Backspace)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7m4-7v7"/></svg></button>
-<button name="action" value="spam" title="Спам (#)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z M12 7v6 M12 16v.5"/></svg></button>
-<button name="action" value="unread" title="Отметить непрочитанным"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg></button>
-<button name="action" value="star" title="Важное">{{ msg.mark.star|yesno:"★,☆" }}</button>
-{% if msg.mark.location %}<button name="action" value="restore" title="Вернуть">Вернуть</button>{% endif %}
-</form></div></div></article>
+</div></article>
 {% endfor %}
 {% else %}<div class="empty"><h2>{% if section == "drafts" %}Выберите черновик{% else %}Выберите письмо{% endif %}</h2><kbd>C</kbd> Написать　<kbd>Ctrl K</kbd> Поиск</div>{% endif %}
 </div>{% if customer or linked %}{% include "contact_panel.html" %}{% endif %}</div></main>
