@@ -24,7 +24,9 @@ def mailbox():
 
 
 @pytest.mark.parametrize("event", [b"EXISTS", b"RECENT"])
-def test_push(mailbox, event, client):
+@pytest.mark.parametrize("folder", ["INBOX", "INBOX/Менеджеры/Олеся"])
+def test_push(mailbox, event, client, folder):
+    mailbox.sync_folders = list(dict.fromkeys(["INBOX", folder]))
     stop = Event()
     markers = []
     body = b"From: buyer@example.test\r\nMessage-ID: <test@example.test>\r\nSubject: Request\r\n\r\nOrder"
@@ -64,7 +66,18 @@ def test_push(mailbox, event, client):
     with TCPServer(("127.0.0.1", 0), MockIMAP) as server:
         Thread(target=server.handle_request, daemon=True).start()
         with imaplib.IMAP4(*server.server_address, timeout=3) as conn:
-            idle.session(conn, mailbox, "INBOX", stop, False)
+            if folder == "INBOX":
+                idle.session(conn, mailbox, folder, stop, False)
+            else:
+                group = idle.Subscriptions(mailbox)
+                with patch.object(idle, "connection") as connect:
+                    connect.return_value.__enter__.return_value = conn
+                    # Stop after the server acknowledges the second IDLE.
+                    group.cancel = stop
+                    group.start("INBOX")
+                    group.workers[0].join(4)
+                    assert not group.workers[0].is_alive()
+    assert Message.objects.get().folder == folder
     assert Message.objects.get().body == "Order"
     assert monotonic() - markers[0] < 2
     client.force_login(User.objects.create_user("test"))
@@ -74,6 +87,7 @@ def test_push(mailbox, event, client):
 
 
 def test_reconnect(mailbox):
+    mailbox.available_folders = ["INBOX"]
     stop = MagicMock()
     stop.is_set.side_effect = [False, False, False, False, True]
     with (
@@ -90,25 +104,28 @@ def test_fallback(mailbox):
     stop = Event()
     conn = MagicMock()
     conn.capability.return_value = ("OK", [b"IMAP4rev1"])
+    conn.noop.return_value = ("OK", [])
+    mailbox.sync_folders = ["INBOX"]
     with (
         patch.object(idle, "refresh") as refresh,
         patch.object(stop, "wait", side_effect=[False, True]) as wait,
     ):
         idle.session(conn, mailbox, "INBOX", stop, False)
         assert refresh.call_count == 2
-        assert wait.call_args.args == (30,)
+        assert 14 < wait.call_args.args[0] <= 15
     mailbox.refresh_from_db()
-    assert "30" in mailbox.status
+    assert "15" in mailbox.status
 
 
 def test_keepalive(mailbox):
     stop = Event()
+    mailbox.sync_folders = ["INBOX"]
     conn = MagicMock()
     conn.capability.return_value = ("OK", [b"IMAP4rev1 IDLE"])
     conn.response.return_value = ("EXISTS", [None])
     conn.noop.return_value = ("OK", [])
 
-    def wait(client, event, deadline, ready):
+    def wait(client, event, deadline, ready, **kwargs):
         ready()
         assert deadline == 540
 
@@ -144,3 +161,49 @@ def test_watchers(mailbox):
         assert stop.is_set() and spawn.call_count == 2
         job.refresh_from_db()
         assert job.status == "done"
+
+
+def test_folder_status(mailbox, caplog):
+    mailbox.sync_folders = ["INBOX", "INBOX/Менеджеры/Олеся", "Sent", "A", "B"]
+    group = idle.Subscriptions(mailbox)
+    with caplog.at_level("INFO"):
+        for name in mailbox.sync_folders:
+            group.ready(name)
+    mailbox.refresh_from_db()
+    assert "IDLE: INBOX, INBOX/Менеджеры/Олеся (+3)" in mailbox.status
+    assert "Олеся" not in caplog.text
+    assert "INBOX/" in caplog.text
+
+
+def test_folder_limit(mailbox):
+    mailbox.sync_folders = ["Sent", "INBOX", "INBOX/Sales"]
+    stop = Event()
+    conn = MagicMock()
+    conn.capability.return_value = ("OK", [b"IMAP4rev1 IDLE"])
+    conn.noop.return_value = ("OK", [])
+    conn.response.return_value = ("EXISTS", [None])
+
+    group = idle.Subscriptions(mailbox)
+
+    def wait(client, event, deadline, ready, **kwargs):
+        ready()
+        if wait_mock.call_count == 1:
+            assert group.cancel.wait(2) and kwargs["interrupt"]()
+        else:
+            assert 0 < deadline - monotonic() <= 15
+            stop.set()
+
+    with (
+        patch.object(idle, "connection", side_effect=ConnectionRefusedError),
+        patch.object(idle, "idle_wait", side_effect=wait) as wait_mock,
+        patch.object(idle, "refresh", return_value=(1, 0)) as sync,
+    ):
+        idle.session(conn, mailbox, "INBOX", stop, False, group)
+    assert [c.args[2] for c in sync.call_args_list][-3:] == [
+        "Sent",
+        "INBOX/Sales",
+        "INBOX",
+    ]
+    conn.noop.assert_called_once()
+    mailbox.refresh_from_db()
+    assert "IDLE: INBOX" in mailbox.status and "15" in mailbox.status
