@@ -94,7 +94,7 @@ def invoices(request, pk=None):
         source = get_object_or_404(candidates, thread_id=data["choose"])
         doc.source, doc.chosen = source, True
         doc.save(update_fields=["source", "chosen"])
-        bind(invoice, source.thread)
+        bind(invoice, source.thread, source)
         return redirect("invoice", pk=pk)
     if data is not None and "version" in data:
         chosen = get_object_or_404(versions, pk=data["version"])

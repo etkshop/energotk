@@ -58,6 +58,8 @@ def ingest(raw, delivery=None, *, outgoing=False):
             keys.update(identifiers(value))
     part = mail.get_body(preferencelist=("plain", "html"))
     body = part.get_content() if part else ""
+    if part and not part.get_content_charset() and "\ufffd" in body:
+        body = (part.get_payload(decode=True) or b"").decode("utf-8", errors="replace")
     if part and part.get_content_type() == "text/html":
         parser = Text()
         parser.feed(body)

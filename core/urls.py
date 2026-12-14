@@ -11,6 +11,7 @@ from .outbox.views import drafts, editor
 from .views import confirm, htmx
 
 urlpatterns = [
+    path("mail/<int:pk>/company/", business.resolve_company),
     path("unpaid/", business.late),
     path("remind/<int:pk>/", business.remind),
     path("clients/<int:pk>/contacts/", business.contacts),

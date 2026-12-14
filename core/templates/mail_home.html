@@ -33,6 +33,19 @@
 <time>{{ msg.sent_at|date:"d.m.Y H:i" }}</time>
 <h2>{{ msg.subject|default:"Без темы" }}</h2>
 <b>{{ msg.sender }}</b>
+{% if msg.review_inns %}
+<div class="card" role="alert">
+<p class="risk">Возможно, письмо от другой организации</p>
+<p>ИНН в письме · {{ msg.review_inns|join:", " }}</p>
+<form action="/mail/{{ msg.pk }}/company/" method="post">{% csrf_token %}
+<label>Контрагент {{ resolution.customer }}</label><button>Выбрать</button></form>
+<details><summary>Создать контрагента</summary>
+<form action="/mail/{{ msg.pk }}/company/" method="post">{% csrf_token %}
+<label>Название <input name="name" required maxlength="250"></label>
+<label>ИНН <input name="inn" value="{% if msg.review_inns|length == 1 %}{{ msg.review_inns.0 }}{% endif %}" required pattern="[0-9]{10}([0-9]{2})?"></label>
+<button>Создать и привязать</button></form></details>
+</div>
+{% elif msg.manual_client_id %}<a href="/clients/{{ msg.manual_client_id }}/">{{ msg.manual_client.name }}</a>{% endif %}
 {% if msg.folder == "Тестовая отправка" %}<small>Тестовая копия · клиенту не отправлялась</small>{% endif %}
 {% if msg.recipients %}<p class="muted">Кому · {{ msg.recipients }}</p>{% endif %}
 {% if msg.cc %}<p class="muted">Копия · {{ msg.cc }}</p>{% endif %}

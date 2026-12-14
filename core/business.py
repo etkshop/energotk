@@ -10,8 +10,9 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
-from django.db.models import Count, Exists, Max, Min, OuterRef, Sum
+from django.db.models import Count, Exists, Max, Min, OuterRef, Q, Sum
 from django.db.models.functions import Coalesce
+from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -118,33 +119,95 @@ def company(thread, addresses):
 
 
 def remember(msg, sender_name=""):
+    from .invoices import parse
     from .management.commands.import_invoices import store
 
     if msg.conflict:
         return
-    company(
-        msg.thread,
+    addresses = (
         getaddresses([msg.recipients])
         if msg.is_outgoing
-        else [(sender_name, msg.sender)],
+        else [(sender_name, msg.sender)]
     )
-    if not msg.is_outgoing:
-        return
-    for part in msg.part_set.all():
-        if part.mime != "application/pdf" and not part.name.lower().endswith(".pdf"):
-            continue
-        raw = bytes(part.data)
-        if b"%PDF-" not in raw[:1024]:
-            continue
-        try:
-            with transaction.atomic():
-                store(part, sha256(raw).hexdigest(), {msg}, attachment=raw)
-        except Exception as exc:
-            LOG.warning("PDF #%s: %s", part.pk, type(exc).__name__)
+    numbers = set(
+        re.findall(
+            r"(?i)\bИНН(?:\s*/\s*КПП)?[\s:№–—-]*(\d{10}(?:\d{2})?)\b",
+            msg.subject + "\n" + msg.body,
+        )
+    )
+    attachments = []
+    if msg.is_outgoing:
+        for part in msg.part_set.all():
+            if part.mime != "application/pdf" and not part.name.lower().endswith(
+                ".pdf"
+            ):
+                continue
+            raw = bytes(part.data)
+            if b"%PDF-" not in raw[:1024]:
+                continue
+            try:
+                parsed = parse(raw)
+            except Exception as exc:
+                LOG.warning("PDF #%s: %s", part.pk, type(exc).__name__)
+                continue
+            if parsed[0].get("buyer_inn"):
+                numbers.add(parsed[0]["buyer_inn"])
+            attachments.append((part, raw, parsed))
+    if not msg.manual_client_id and not msg.review_inns:
+        domains_in_mail = {addr.lower().partition("@")[2] for _, addr in addresses}
+        known = (
+            Client.objects.filter(domain__in=domains_in_mail)
+            .exclude(inn="")
+            .values_list("inn", flat=True)
+        )
+        mismatches = sorted({n for inn in known for n in numbers if n != inn})
+        if mismatches:
+            msg.review_inns = mismatches
+            msg.save(update_fields=["review_inns"])
+        else:
+            company(msg.thread, addresses)
+    for part, raw, parsed in attachments:
+        store(part, sha256(raw).hexdigest(), {msg}, attachment=raw, parsed=parsed)
 
 
-def bind(invoice, thread):
+class Resolution(forms.Form):
+    customer = forms.ModelChoiceField(Client.objects.order_by("name"), required=False)
+    name = forms.CharField(max_length=250, required=False)
+    inn = forms.RegexField(r"^[0-9]{10}([0-9]{2})?$", required=False)
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def resolve_company(request, pk):
+    msg = get_object_or_404(Message.objects.select_for_update(), pk=pk)
+    form = Resolution(request.POST)
+    if not msg.review_inns or not form.is_valid():
+        return HttpResponseBadRequest("Проверьте выбор организации и ИНН.")
+    values = form.cleaned_data
+    customer = values["customer"]
+    if not customer:
+        if not values["name"] or not values["inn"]:
+            return HttpResponseBadRequest("Введите название и ИНН.")
+        customer = Client.objects.create(name=values["name"], inn=values["inn"])
+    msg.manual_client = customer
+    msg.review_inns = []
+    msg.save(update_fields=["manual_client", "review_inns"])
+    thread = msg.thread
+    if not thread.client_id and not thread.message_set.exclude(pk=msg.pk).exists():
+        thread.client = customer
+        thread.save(update_fields=["client"])
+    for doc in msg.document_set.filter(kind="invoice"):
+        bind(doc.invoice, thread, msg)
+    return redirect(f"/mail/{msg.pk}/")
+
+
+def bind(invoice, thread, source=None):
     customer = thread.client if thread else None
+    if source and source.review_inns:
+        customer = None
+    elif source and source.manual_client_id:
+        customer = source.manual_client
     if (
         customer
         and customer.inn
@@ -192,22 +255,30 @@ def totals(bill):
     return bill
 
 
-def panel(thread):
+def panel(thread, selected=None):
     if not thread:
         return {}
     customer = thread.client
+    if selected:
+        customer = None if selected.review_inns else selected.manual_client or customer
     bills = (
         Invoice.current()
         .filter(Exists(Document.objects.filter(invoice=OuterRef("pk"), kind="invoice")))
         .exclude(number="")
         .order_by("-issued", "-pk")
     )
-    linked = [totals(b) for b in bills.filter(thread=thread)]
+    scoped = bills.filter(thread=thread)
+    if selected and (selected.manual_client_id or selected.review_inns):
+        scoped = scoped.filter(document__source=selected)
+    linked = [totals(b) for b in scoped]
     context = dict(
         customer=customer, linked=linked, transport=carriers(thread.message_set.all())
     )
     if customer:
-        mail = Message.objects.filter(thread__client=customer)
+        mail = Message.objects.filter(
+            Q(manual_client=customer) | Q(thread__client=customer, manual_client=None),
+            review_inns=[],
+        )
         context.update(
             history=mail.aggregate(
                 first=Min("sent_at"), last=Max("sent_at"), count=Count("pk")

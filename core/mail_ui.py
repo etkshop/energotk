@@ -21,7 +21,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .business import panel, threshold, unpaid
+from .business import Resolution, panel, threshold, unpaid
 from .models import (
     Delivery,
     MailFlag,
@@ -272,7 +272,8 @@ def inbox(request, pk=None, letter=None, drafts=False):
         request,
         "mail_refresh.html" if partial else "mail_home.html",
         dict(
-            **(panel(current) if not partial else {}),
+            **(panel(current, selected) if not partial else {}),
+            resolution=Resolution(),
             overdue=unpaid(user).count(),
             days=threshold(user),
             rows=rows,

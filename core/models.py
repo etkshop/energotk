@@ -27,6 +27,8 @@ class Thread(m.Model):
 
 
 class Message(m.Model):
+    review_inns = m.JSONField(default=list, blank=True)
+    manual_client = m.ForeignKey(Client, m.PROTECT, null=True)
     imported_at = m.DateTimeField(default=timezone.now, editable=False)
     mime_loaded = m.BooleanField(default=False)
     recipients = m.TextField(blank=True)

@@ -160,3 +160,71 @@ def test_settings(client):
     assert RegionAssignment.objects.get().region == "Москва"
     assert Preferences.objects.get().data["skus"] == "SKU1\nSKU2"
     assert client.get("/unpaid/").context["days"] == 7
+
+
+@pytest.mark.parametrize("create", [False, True])
+def test_domain_conflict(client, create):
+    original = Client.objects.create(
+        name="First", domain="company.test", inn="1234567890"
+    )
+    raw = (
+        "From: user@company.test\nMessage-ID: <conflict@company.test>\n\nИНН: 123456789012"
+    ).encode()
+    msg = ingest(raw)
+    assert not msg.thread.client_id and not Contact.objects.exists()
+    assert (
+        "Возможно, письмо от другой организации"
+        in client.get(f"/mail/{msg.pk}/").content.decode()
+    )
+    data = dict(name="Other", inn="123456789012")
+    if not create:
+        data = {"customer": Client.objects.create(**data).pk}
+    assert client.post(f"/mail/{msg.pk}/company/", data).status_code == 302
+    msg = ingest(raw)
+    assert msg.manual_client.name == "Other" and not msg.review_inns
+    assert Client.objects.get(domain="company.test") == original
+    assert (
+        ingest(b"From: another@company.test\n\nHello").thread.client_id == original.pk
+    )
+
+
+def test_conflict_reply(client):
+    original = Client.objects.create(
+        name="First", domain="company.test", inn="1234567890"
+    )
+    parent = ingest(b"Message-ID: <first@test>\nFrom: a@company.test\n\nHi")
+    msg = ingest(
+        "In-Reply-To: <first@test>\nFrom: a@company.test\n\nИНН 0000000001".encode()
+    )
+    assert msg.review_inns
+    assert client.get(f"/mail/{msg.pk}/").context["customer"] is None
+    client.post(f"/mail/{msg.pk}/company/", dict(name="Second", inn="0000000001"))
+    parent.refresh_from_db()
+    assert parent.thread.client == original
+    assert client.get(f"/mail/{parent.pk}/").context["history"]["count"] == 1
+
+
+def test_pdf_mismatch(client):
+    Client.objects.create(name="First", domain="company.test", inn="0000000000")
+    pdf = next(Path("samples/invoices").glob("*УТ-10490 от 01.12.2026*.pdf"))
+    email = EmailMessage()
+    email["To"] = "b@company.test"
+    email.add_attachment(
+        pdf.read_bytes(), maintype="application", subtype="pdf", filename="test.pdf"
+    )
+    msg = ingest(email.as_bytes(), outgoing=True)
+    bill = Invoice.objects.get()
+    assert msg.review_inns == [bill.buyer_inn] and not bill.client_id
+    client.post(f"/mail/{msg.pk}/company/", dict(name="Second", inn=bill.buyer_inn))
+    bill.refresh_from_db()
+    assert bill.client.name == "Second"
+
+
+def test_same_inn():
+    company = Client.objects.create(
+        name="First", domain="company.test", inn="1234567890"
+    )
+    msg = ingest(
+        "From: a@company.test\nContent-Type: text/plain; charset=utf-8\n\nИНН 1234567890".encode()
+    )
+    assert msg.thread.client == company and not msg.review_inns

@@ -32,12 +32,12 @@ def sources(folder, targets):
 
 
 @transaction.atomic
-def store(path, digest, matches, *, require_number=False, attachment=None):
+def store(path, digest, matches, *, require_number=False, attachment=None, parsed=None):
 
     doc = Document.objects.filter(digest=digest).first()
     if not doc:
         data = attachment if attachment is not None else path.read_bytes()
-        fields, items, ocr = parse(data)
+        fields, items, ocr = parsed or parse(data)
         if attachment is not None and not all(
             fields.get(key) for key in ("number", "issued", "total", "buyer_inn")
         ):
@@ -78,7 +78,7 @@ def store(path, digest, matches, *, require_number=False, attachment=None):
         doc.save(update_fields=["source"])
         from core.business import bind
 
-        bind(doc.invoice, source.thread if source else None)
+        bind(doc.invoice, source.thread if source else None, source)
 
 
 class Command(BaseCommand):
